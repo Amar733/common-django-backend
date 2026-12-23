@@ -1,6 +1,14 @@
 from django.contrib import admin
 
-from .models import Exercise, Lesson, Module, User, UserLessonProgress
+from .models import (
+    Exercise,
+    Lesson,
+    Module,
+    User,
+    UserDailyActivity,
+    UserLessonProgress,
+    UserMistake,
+)
 
 
 class ExerciseInline(admin.TabularInline):
@@ -21,6 +29,8 @@ class UserAdmin(admin.ModelAdmin):
         'mobile',
         'current_level',
         'xp',
+        'current_streak',
+        'longest_streak',
         'created_at',
     )
     list_filter = ('current_level',)
@@ -42,6 +52,7 @@ class ModuleAdmin(admin.ModelAdmin):
 class LessonAdmin(admin.ModelAdmin):
     list_display = (
         'title',
+        'code',
         'module',
         'lesson_type',
         'order',
@@ -50,15 +61,15 @@ class LessonAdmin(admin.ModelAdmin):
     )
     list_filter = ('lesson_type', 'is_active', 'module__level')
     list_editable = ('order', 'xp_reward', 'is_active')
-    search_fields = ('title', 'summary')
+    search_fields = ('title', 'code', 'summary')
     inlines = (ExerciseInline,)
 
 
 @admin.register(Exercise)
 class ExerciseAdmin(admin.ModelAdmin):
-    list_display = ('prompt', 'lesson', 'question_type', 'order')
+    list_display = ('prompt', 'code', 'lesson', 'question_type', 'order')
     list_filter = ('question_type',)
-    search_fields = ('prompt', 'correct_answer')
+    search_fields = ('prompt', 'code', 'correct_answer')
 
 
 @admin.register(UserLessonProgress)
@@ -74,3 +85,16 @@ class UserLessonProgressAdmin(admin.ModelAdmin):
     )
     list_filter = ('is_completed',)
     readonly_fields = ('completed_at', 'updated_at')
+
+
+@admin.register(UserDailyActivity)
+class UserDailyActivityAdmin(admin.ModelAdmin):
+    list_display = ('user', 'date', 'xp_earned', 'lessons_completed', 'exercises_completed')
+    list_filter = ('date',)
+
+
+@admin.register(UserMistake)
+class UserMistakeAdmin(admin.ModelAdmin):
+    list_display = ('user', 'exercise', 'wrong_count', 'mastered', 'updated_at')
+    list_filter = ('mastered',)
+    readonly_fields = ('updated_at',)

@@ -1,0 +1,323 @@
+from bson import ObjectId
+from ninja import Router, Status
+from ninja.errors import HttpError
+from pymongo import ASCENDING, DESCENDING, ReturnDocument
+
+from projects.rms.apps.orders_api.schemas import CreateOrderIn, KotStatusIn, SettleOrderIn
+from projects.rms.core.auth import TenantAuth, require_roles
+from projects.rms.core.db import get_db, get_next_order_sequence
+from projects.rms.core.utils import now_utc, parse_object_id
+
+router = Router(auth=TenantAuth(), tags=["Orders & KDS"])
+
+
+def _biz_oid(request) -> ObjectId:
+    return parse_object_id(request.auth.businessId, "businessId")
+
+
+@router.get("/orders")
+def list_orders(request, status: str | None = None):
+    db = get_db()
+    biz_oid = _biz_oid(request)
+    query: dict = {"businessId": biz_oid}
+    if status:
+        query["status"] = status
+
+    orders = list(db.orders.find(query).sort("createdAt", DESCENDING).limit(100))
+    return {
+        "orders": [
+            {
+                "id": str(o["_id"]),
+                "orderNumber": o["orderNumber"],
+                "orderType": o.get("orderType", "DINE_IN"),
+                "status": o["status"],
+                "tableId": str(o["tableId"]) if o.get("tableId") else None,
+                "items": [
+                    {
+                        "id": str(i["_id"]),
+                        "menuItemId": str(i["menuItemId"]),
+                        "name": i["name"],
+                        "variantName": i.get("variantName"),
+                        "quantity": i["quantity"],
+                        "unitPrice": i["unitPrice"],
+                        "notes": i.get("notes"),
+                        "kotStatus": i.get("kotStatus", "PENDING"),
+                    }
+                    for i in o.get("items", [])
+                ],
+                "subtotal": o["subtotal"],
+                "discountAmount": o.get("discountAmount", 0),
+                "taxAmount": o.get("taxAmount", 0),
+                "totalAmount": o["totalAmount"],
+                "payments": o.get("payments", []),
+                "createdAt": o.get("createdAt"),
+                "closedAt": o.get("closedAt"),
+            }
+            for o in orders
+        ]
+    }
+
+
+@router.post("/orders", response={201: dict})
+def create_order(request, payload: CreateOrderIn):
+    db = get_db()
+    biz_oid = _biz_oid(request)
+
+    outlet = (
+        db.outlets.find_one({"_id": parse_object_id(request.auth.outletId, "outletId")})
+        if request.auth.outletId
+        else db.outlets.find_one({"businessId": biz_oid})
+    )
+    if not outlet:
+        raise HttpError(400, "Outlet not found")
+
+    tax_rate = float(outlet.get("taxRate", 5))
+    menu_oids = [parse_object_id(item.menuItemId, "menuItemId") for item in payload.items]
+    db_menu_items = list(
+        db.menuitems.find({"_id": {"$in": menu_oids}, "businessId": biz_oid})
+    )
+    menu_map = {str(m["_id"]): m for m in db_menu_items}
+
+    verified_items = []
+    for item in payload.items:
+        db_item = menu_map.get(item.menuItemId)
+        if not db_item:
+            raise HttpError(400, f"Menu item not found: {item.name}")
+        if not db_item.get("inStock", True):
+            raise HttpError(400, f"{db_item['name']} is currently out of stock")
+
+        variant_delta = 0.0
+        if item.variantName:
+            for variant in db_item.get("variants", []):
+                if variant.get("name") == item.variantName:
+                    variant_delta = float(variant.get("priceDelta", 0))
+                    break
+
+        unit_price = max(0.0, float(db_item["price"]) + variant_delta)
+        verified_items.append(
+            {
+                "_id": ObjectId(),
+                "menuItemId": db_item["_id"],
+                "name": db_item["name"],
+                "variantName": item.variantName,
+                "quantity": item.quantity,
+                "unitPrice": unit_price,
+                "notes": item.notes,
+                "kotStatus": "PENDING",
+            }
+        )
+
+    table_oid = None
+    if payload.tableId:
+        table_oid = parse_object_id(payload.tableId, "tableId")
+        if not db.diningtables.find_one({"_id": table_oid, "businessId": biz_oid}, {"_id": 1}):
+            raise HttpError(400, "Selected table not found")
+
+    subtotal = sum(i["unitPrice"] * i["quantity"] for i in verified_items)
+    taxable = max(0.0, subtotal - payload.discountAmount)
+    tax_amount = round((taxable * tax_rate) / 100.0, 2)
+    total_amount = round(taxable + tax_amount, 2)
+
+    prefix = outlet.get("invoicePrefix") or "INV"
+    seq = get_next_order_sequence(db, outlet["_id"])
+    order_number = f"{prefix}-{seq:04d}"
+    while db.orders.find_one({"outletId": outlet["_id"], "orderNumber": order_number}, {"_id": 1}):
+        seq = get_next_order_sequence(db, outlet["_id"])
+        order_number = f"{prefix}-{seq:04d}"
+
+    now = now_utc()
+    order_doc = {
+        "_id": ObjectId(),
+        "businessId": biz_oid,
+        "outletId": outlet["_id"],
+        "tableId": table_oid,
+        "createdById": parse_object_id(request.auth.userId, "userId"),
+        "orderNumber": order_number,
+        "orderType": payload.orderType,
+        "status": "KOT_SENT",
+        "items": verified_items,
+        "subtotal": subtotal,
+        "discountAmount": payload.discountAmount,
+        "taxAmount": tax_amount,
+        "totalAmount": total_amount,
+        "payments": [],
+        "closedAt": None,
+        "createdAt": now,
+        "updatedAt": now,
+    }
+    db.orders.insert_one(order_doc)
+
+    if table_oid:
+        db.diningtables.update_one(
+            {"_id": table_oid, "businessId": biz_oid},
+            {
+                "$set": {
+                    "status": "OCCUPIED",
+                    "activeOrderId": order_doc["_id"],
+                    "updatedAt": now,
+                }
+            },
+        )
+
+    return Status(
+        201,
+        {
+            "order": {
+                "id": str(order_doc["_id"]),
+                "orderNumber": order_doc["orderNumber"],
+                "orderType": order_doc["orderType"],
+                "status": order_doc["status"],
+                "subtotal": order_doc["subtotal"],
+                "discountAmount": order_doc["discountAmount"],
+                "taxAmount": order_doc["taxAmount"],
+                "totalAmount": order_doc["totalAmount"],
+                "items": [
+                    {
+                        "id": str(i["_id"]),
+                        "name": i["name"],
+                        "quantity": i["quantity"],
+                        "unitPrice": i["unitPrice"],
+                        "kotStatus": i["kotStatus"],
+                    }
+                    for i in verified_items
+                ],
+                "createdAt": order_doc["createdAt"],
+            }
+        },
+    )
+
+
+@router.post("/orders/{order_id}/settle")
+def settle_order(request, order_id: str, payload: SettleOrderIn):
+    db = get_db()
+    biz_oid = _biz_oid(request)
+    order_oid = parse_object_id(order_id, "orderId")
+
+    order = db.orders.find_one({"_id": order_oid, "businessId": biz_oid})
+    if not order:
+        raise HttpError(404, "Order not found")
+
+    if order["status"] in ("PAID", "CANCELLED"):
+        raise HttpError(400, f"Order is already {order['status'].lower()}")
+
+    paid_total = sum(p.amount for p in payload.payments)
+    if paid_total + 0.01 < float(order["totalAmount"]):
+        raise HttpError(400, "Payment amount is less than order total")
+
+    now = now_utc()
+    payments_docs = [
+        {
+            "method": p.method,
+            "amount": p.amount,
+            "reference": p.reference,
+            "paidAt": now,
+        }
+        for p in payload.payments
+    ]
+
+    db.orders.update_one(
+        {"_id": order_oid, "businessId": biz_oid},
+        {
+            "$set": {
+                "payments": payments_docs,
+                "status": "PAID",
+                "closedAt": now,
+                "updatedAt": now,
+            }
+        },
+    )
+
+    if order.get("tableId"):
+        db.diningtables.update_one(
+            {"_id": order["tableId"], "businessId": biz_oid},
+            {"$set": {"status": "AVAILABLE", "activeOrderId": None, "updatedAt": now}},
+        )
+
+    return {"ok": True, "status": "PAID", "orderNumber": order["orderNumber"]}
+
+
+@router.patch("/orders/{order_id}/cancel")
+def cancel_order(request, order_id: str):
+    require_roles(request, "OWNER", "MANAGER")
+    db = get_db()
+    biz_oid = _biz_oid(request)
+    order_oid = parse_object_id(order_id, "orderId")
+    now = now_utc()
+
+    order = db.orders.find_one_and_update(
+        {"_id": order_oid, "businessId": biz_oid},
+        {"$set": {"status": "CANCELLED", "closedAt": now, "updatedAt": now}},
+        return_document=ReturnDocument.AFTER,
+    )
+    if not order:
+        raise HttpError(404, "Order not found")
+
+    if order.get("tableId"):
+        db.diningtables.update_one(
+            {"_id": order["tableId"], "businessId": biz_oid},
+            {"$set": {"status": "AVAILABLE", "activeOrderId": None, "updatedAt": now}},
+        )
+
+    return {"ok": True, "status": order["status"]}
+
+
+@router.get("/kds")
+def list_kds_tickets(request):
+    db = get_db()
+    biz_oid = _biz_oid(request)
+    active_kot_statuses = ("PENDING", "PREPARING", "READY")
+
+    orders = list(
+        db.orders.find(
+            {
+                "businessId": biz_oid,
+                "status": {"$in": ["OPEN", "KOT_SENT", "BILLED"]},
+                "items.kotStatus": {"$in": list(active_kot_statuses)},
+            }
+        ).sort("createdAt", ASCENDING)
+    )
+
+    return {
+        "tickets": [
+            {
+                "id": str(o["_id"]),
+                "orderNumber": o["orderNumber"],
+                "orderType": o.get("orderType", "DINE_IN"),
+                "createdAt": o.get("createdAt"),
+                "items": [
+                    {
+                        "id": str(i["_id"]),
+                        "name": i["name"],
+                        "quantity": i["quantity"],
+                        "notes": i.get("notes"),
+                        "kotStatus": i.get("kotStatus", "PENDING"),
+                    }
+                    for i in o.get("items", [])
+                    if i.get("kotStatus") in active_kot_statuses
+                ],
+            }
+            for o in orders
+        ]
+    }
+
+
+@router.patch("/kds/{order_id}/items/{item_id}")
+def update_kds_item_status(request, order_id: str, item_id: str, payload: KotStatusIn):
+    db = get_db()
+    biz_oid = _biz_oid(request)
+    order_oid = parse_object_id(order_id, "orderId")
+    item_oid = parse_object_id(item_id, "itemId")
+
+    order = db.orders.find_one_and_update(
+        {
+            "_id": order_oid,
+            "businessId": biz_oid,
+            "items._id": item_oid,
+        },
+        {"$set": {"items.$.kotStatus": payload.kotStatus, "updatedAt": now_utc()}},
+        return_document=ReturnDocument.AFTER,
+    )
+    if not order:
+        raise HttpError(404, "Order or item not found")
+
+    return {"ok": True, "kotStatus": payload.kotStatus}

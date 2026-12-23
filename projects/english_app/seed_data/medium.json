@@ -1,0 +1,3452 @@
+{
+  "modules": [
+    {
+      "level": "medium",
+      "order": 1,
+      "slug": "past-future-storytelling",
+      "title": "Past & Future Storytelling",
+      "description": "Tell clear stories about life experiences, finished past events, and future plans.",
+      "lessons": [
+        {
+          "code": "med-m1-l1",
+          "order": 1,
+          "title": "Simple Past vs Present Perfect",
+          "lesson_type": "grammar",
+          "xp_reward": 15,
+          "summary": "Choose between finished past actions and unspecified life experiences.",
+          "content": {
+            "explanation": "Use simple past when the time is finished and stated (yesterday, in 2024). Use present perfect (have/has + past participle) for life experience or actions connected to now.",
+            "examples": [
+              "I visited Paris in 2024.",
+              "I have visited Paris twice.",
+              "She has just finished the report."
+            ],
+            "vocabulary": [
+              {
+                "term": "already",
+                "meaning": "Before now, sooner than expected",
+                "example": "I have already eaten lunch."
+              },
+              {
+                "term": "yet",
+                "meaning": "Up to now (used in negatives and questions)",
+                "example": "Have you finished yet?"
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m1-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence uses a specific past time?",
+              "options": [
+                "I have seen it.",
+                "I saw it yesterday.",
+                "I have never seen it."
+              ],
+              "correct_answer": "I saw it yesterday.",
+              "explanation": "'Yesterday' requires simple past."
+            },
+            {
+              "code": "med-m1-l1-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Which fits a life experience with no exact date?",
+              "options": [
+                "I went to Tokyo.",
+                "I have been to Tokyo.",
+                "I go to Tokyo last year."
+              ],
+              "correct_answer": "I have been to Tokyo.",
+              "explanation": "Present perfect expresses life experience."
+            },
+            {
+              "code": "med-m1-l1-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: She ___ (visit) Japan twice in her life.",
+              "options": [],
+              "correct_answer": "has visited",
+              "explanation": "Use 'has visited' for a repeated life experience."
+            },
+            {
+              "code": "med-m1-l1-e4",
+              "order": 4,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Have you sent the invoice ___?",
+              "options": [],
+              "correct_answer": "yet",
+              "explanation": "Use 'yet' at the end of present perfect questions."
+            },
+            {
+              "code": "med-m1-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: I have already finished the report you asked for.",
+              "speech_text": "I have already finished the report you asked for.",
+              "options": [],
+              "correct_answer": "I have already finished the report you asked for",
+              "explanation": "Notice 'already' sits between 'have' and 'finished'."
+            },
+            {
+              "code": "med-m1-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I visited Mumbai last year and I have never forgotten it.",
+              "speech_text": "I visited Mumbai last year and I have never forgotten it.",
+              "options": [],
+              "correct_answer": "I visited Mumbai last year and I have never forgotten it",
+              "explanation": "Contrast simple past 'visited' with present perfect 'have never forgotten'."
+            },
+            {
+              "code": "med-m1-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "2024",
+                "Paris",
+                "in",
+                "I",
+                "visited"
+              ],
+              "correct_answer": "I visited Paris in 2024",
+              "accepted_answers": [
+                "I visited Paris in 2024."
+              ],
+              "explanation": "Correct order: I visited Paris in 2024."
+            },
+            {
+              "code": "med-m1-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"already\": \"Before now, sooner than expected\", \"yet\": \"Up to now (used in negatives and questions)\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "already",
+                    "right": "Before now, sooner than expected"
+                  },
+                  {
+                    "left": "yet",
+                    "right": "Up to now (used in negatives and questions)"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m1-l2",
+          "order": 2,
+          "title": "Talking About Weekend Plans",
+          "lesson_type": "practice",
+          "xp_reward": 15,
+          "summary": "Distinguish 'going to' for prior plans and 'will' for spontaneous decisions.",
+          "content": {
+            "explanation": "Use 'going to' when you decided before speaking. Use 'will' for instant decisions, offers, promises, and opinions about the future.",
+            "examples": [
+              "I am going to visit my cousin this weekend.",
+              "Oh, the phone is ringing—I'll answer it.",
+              "It's going to rain; look at those clouds."
+            ],
+            "vocabulary": [
+              {
+                "term": "prior plan",
+                "meaning": "A plan made before the moment of speaking",
+                "example": "We're going to hike on Saturday."
+              },
+              {
+                "term": "promise",
+                "meaning": "A firm commitment to do something",
+                "example": "I will email you by noon."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m1-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence shows a plan made earlier?",
+              "options": [
+                "I will buy lunch.",
+                "I am going to visit a museum on Saturday.",
+                "Wait, I'll check my bag."
+              ],
+              "correct_answer": "I am going to visit a museum on Saturday.",
+              "explanation": "'Going to' introduces an existing intention."
+            },
+            {
+              "code": "med-m1-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: I just remembered her birthday, so I ___ call her now.",
+              "options": [],
+              "correct_answer": "will",
+              "accepted_answers": [
+                "'ll"
+              ],
+              "explanation": "Use 'will' for a decision made at the moment."
+            },
+            {
+              "code": "med-m1-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which is a polite offer?",
+              "options": [
+                "I am going to carry your bag.",
+                "I'll carry your bag for you.",
+                "I carried your bag."
+              ],
+              "correct_answer": "I'll carry your bag for you.",
+              "explanation": "Offers normally use 'will' ('I'll')."
+            },
+            {
+              "code": "med-m1-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Look at those dark clouds! It ___ rain soon.",
+              "options": [
+                "is going to",
+                "rained",
+                "was"
+              ],
+              "correct_answer": "is going to",
+              "explanation": "Use 'going to' for predictions based on visible evidence."
+            },
+            {
+              "code": "med-m1-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: We are going to leave early to avoid traffic.",
+              "speech_text": "We are going to leave early to avoid traffic.",
+              "options": [],
+              "correct_answer": "We are going to leave early to avoid traffic",
+              "explanation": "Notice 'going to' signals an arranged plan."
+            },
+            {
+              "code": "med-m1-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Don't worry, I will send you the updated schedule tonight.",
+              "speech_text": "Don't worry, I will send you the updated schedule tonight.",
+              "options": [],
+              "correct_answer": "Dont worry I will send you the updated schedule tonight",
+              "accepted_answers": [
+                "Do not worry I will send you the updated schedule tonight"
+              ],
+              "explanation": "Use a reassuring, confident tone for promises."
+            },
+            {
+              "code": "med-m1-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "going",
+                "I",
+                "this",
+                "weekend",
+                "visit",
+                "cousin",
+                "am",
+                "my",
+                "to"
+              ],
+              "correct_answer": "I am going to visit my cousin this weekend",
+              "accepted_answers": [
+                "I am going to visit my cousin this weekend."
+              ],
+              "explanation": "Correct order: I am going to visit my cousin this weekend."
+            },
+            {
+              "code": "med-m1-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"prior plan\": \"A plan made before the moment of speaking\", \"promise\": \"A firm commitment to do something\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "prior plan",
+                    "right": "A plan made before the moment of speaking"
+                  },
+                  {
+                    "left": "promise",
+                    "right": "A firm commitment to do something"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m1-l3",
+          "order": 3,
+          "title": "Past Continuous in Stories",
+          "lesson_type": "grammar",
+          "xp_reward": 15,
+          "summary": "Set the scene with was/were + -ing and interrupt it with simple past.",
+          "content": {
+            "explanation": "Use past continuous (was/were + verb-ing) for background actions in progress, and simple past for the shorter event that interrupted them.",
+            "examples": [
+              "I was cooking when the lights went out.",
+              "While they were walking, it started to drizzle."
+            ],
+            "vocabulary": [
+              {
+                "term": "while",
+                "meaning": "During the time that something was happening",
+                "example": "While I was reading, he arrived."
+              },
+              {
+                "term": "when",
+                "meaning": "At the moment that (often before simple past)",
+                "example": "I was sleeping when you called."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m1-l3-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Complete: I ___ (walk) home when I saw my old coach.",
+              "options": [],
+              "correct_answer": "was walking",
+              "explanation": "Use past continuous for the longer background action."
+            },
+            {
+              "code": "med-m1-l3-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Choose the right combination:",
+              "options": [
+                "While she drove, her phone was ringing.",
+                "While she was driving, her phone rang.",
+                "While she drives, her phone rang."
+              ],
+              "correct_answer": "While she was driving, her phone rang.",
+              "explanation": "Long action = past continuous; sudden event = simple past."
+            },
+            {
+              "code": "med-m1-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: They ___ (wait) for the train at 7 PM.",
+              "options": [],
+              "correct_answer": "were waiting",
+              "explanation": "Use 'were' with 'they'."
+            },
+            {
+              "code": "med-m1-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which connector usually introduces the longer action?",
+              "options": [
+                "while",
+                "ago",
+                "since"
+              ],
+              "correct_answer": "while",
+              "explanation": "'While' pairs naturally with past continuous."
+            },
+            {
+              "code": "med-m1-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: I was preparing dinner when the power went out.",
+              "speech_text": "I was preparing dinner when the power went out.",
+              "options": [],
+              "correct_answer": "I was preparing dinner when the power went out",
+              "explanation": "Notice the contrast between ongoing and sudden action."
+            },
+            {
+              "code": "med-m1-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: While we were discussing the plan, a client called.",
+              "speech_text": "While we were discussing the plan, a client called.",
+              "options": [],
+              "correct_answer": "While we were discussing the plan a client called",
+              "explanation": "Pause gently at the comma."
+            },
+            {
+              "code": "med-m1-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "lights",
+                "cooking",
+                "the",
+                "I",
+                "was",
+                "went",
+                "out",
+                "when"
+              ],
+              "correct_answer": "I was cooking when the lights went out",
+              "accepted_answers": [
+                "I was cooking when the lights went out."
+              ],
+              "explanation": "Correct order: I was cooking when the lights went out."
+            },
+            {
+              "code": "med-m1-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"while\": \"During the time that something was happening\", \"when\": \"At the moment that (often before simple past)\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "while",
+                    "right": "During the time that something was happening"
+                  },
+                  {
+                    "left": "when",
+                    "right": "At the moment that (often before simple past)"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m1-l4",
+          "order": 4,
+          "title": "A Memorable Road Trip",
+          "lesson_type": "reading",
+          "xp_reward": 18,
+          "summary": "Read a short travel story and trace cause, sequence, and reflection.",
+          "content": {
+            "explanation": "Good stories connect background details (past continuous), key events (simple past), and lasting impressions (present perfect).",
+            "passage": "Two summers ago, my friends and I rented a small car to drive into the mountains. While we were climbing a narrow road, a sudden fog rolled in and we could barely see the signs. We pulled over at a tiny roadside tea stall owned by an elderly couple. They served us ginger tea and told us stories about the valley until the sky cleared. We have taken many trips since then, but that unexpected stop remains our favorite memory.",
+            "vocabulary": [
+              {
+                "term": "pull over",
+                "meaning": "Drive to the side of the road and stop",
+                "example": "We pulled over to check the map."
+              },
+              {
+                "term": "unexpected",
+                "meaning": "Not planned or predicted",
+                "example": "It was an unexpected surprise."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m1-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Why did the friends stop the car?",
+              "options": [
+                "They ran out of fuel.",
+                "A sudden fog reduced visibility.",
+                "They arrived at their hotel."
+              ],
+              "correct_answer": "A sudden fog reduced visibility.",
+              "explanation": "The fog rolled in so they could barely see the signs."
+            },
+            {
+              "code": "med-m1-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What does 'pulled over' mean in the story?",
+              "options": [
+                "Spoke loudly",
+                "Drove to the side and stopped",
+                "Turned around immediately"
+              ],
+              "correct_answer": "Drove to the side and stopped",
+              "explanation": "To pull over means to stop beside the road."
+            },
+            {
+              "code": "med-m1-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "The elderly couple served them ___ tea.",
+              "options": [],
+              "correct_answer": "ginger",
+              "explanation": "They drank ginger tea until the fog cleared."
+            },
+            {
+              "code": "med-m1-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which tense appears in 'We have taken many trips since then'?",
+              "options": [
+                "Simple past",
+                "Present perfect",
+                "Past continuous"
+              ],
+              "correct_answer": "Present perfect",
+              "explanation": "'Have taken' connects the past to now."
+            },
+            {
+              "code": "med-m1-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: That unexpected stop remains our favorite travel memory.",
+              "speech_text": "That unexpected stop remains our favorite travel memory.",
+              "options": [],
+              "correct_answer": "That unexpected stop remains our favorite travel memory",
+              "explanation": "Listen to the stress on 'unexpected' and 'favorite'."
+            },
+            {
+              "code": "med-m1-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: We have taken many trips, but that afternoon was unforgettable.",
+              "speech_text": "We have taken many trips, but that afternoon was unforgettable.",
+              "options": [],
+              "correct_answer": "We have taken many trips but that afternoon was unforgettable",
+              "explanation": "Break 'unforgettable' into clear syllables: un-for-GET-a-ble."
+            },
+            {
+              "code": "med-m1-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "many",
+                "that",
+                "trips",
+                "was",
+                "afternoon",
+                "We",
+                "taken",
+                "unforgettable",
+                "have",
+                "but"
+              ],
+              "correct_answer": "We have taken many trips but that afternoon was unforgettable",
+              "accepted_answers": [
+                "We have taken many trips, but that afternoon was unforgettable."
+              ],
+              "explanation": "Correct order: We have taken many trips but that afternoon was unforgettable."
+            },
+            {
+              "code": "med-m1-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"pull over\": \"Drive to the side of the road and stop\", \"unexpected\": \"Not planned or predicted\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "pull over",
+                    "right": "Drive to the side of the road and stop"
+                  },
+                  {
+                    "left": "unexpected",
+                    "right": "Not planned or predicted"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "medium",
+      "order": 2,
+      "slug": "workplace-travel-communication",
+      "title": "Workplace & Travel Communication",
+      "description": "Handle meetings, email etiquette, airports, and hotel requests politely.",
+      "lessons": [
+        {
+          "code": "med-m2-l1",
+          "order": 1,
+          "title": "Office & Meeting Expressions",
+          "lesson_type": "vocabulary",
+          "xp_reward": 15,
+          "summary": "Use clear, courteous phrases to run and participate in meetings.",
+          "content": {
+            "explanation": "Strong workplace English is direct, respectful, and action-oriented. Ask clarifying questions and summarize next steps.",
+            "examples": [
+              "Could you clarify that point?",
+              "Let's move to the next item on the agenda.",
+              "I'll follow up by email after this call."
+            ],
+            "vocabulary": [
+              {
+                "term": "agenda",
+                "meaning": "List of topics planned for a meeting",
+                "example": "I shared the agenda this morning."
+              },
+              {
+                "term": "follow up",
+                "meaning": "Check in or send more info afterward",
+                "example": "I'll follow up on Friday."
+              },
+              {
+                "term": "action item",
+                "meaning": "Specific task assigned during a meeting",
+                "example": "Please note your action items."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m2-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which phrase asks for clarification politely?",
+              "options": [
+                "Could you explain that again?",
+                "Do it again.",
+                "You make no sense."
+              ],
+              "correct_answer": "Could you explain that again?",
+              "explanation": "'Could you...?' keeps the tone respectful and professional."
+            },
+            {
+              "code": "med-m2-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: The meeting ___ at 10 AM sharp.",
+              "options": [],
+              "correct_answer": "starts",
+              "accepted_answers": [
+                "begins"
+              ],
+              "explanation": "Use simple present for fixed schedules."
+            },
+            {
+              "code": "med-m2-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "What is an 'action item'?",
+              "options": [
+                "A coffee break",
+                "A specific task assigned after discussion",
+                "A travel ticket"
+              ],
+              "correct_answer": "A specific task assigned after discussion",
+              "explanation": "Action items clarify who does what next."
+            },
+            {
+              "code": "med-m2-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'let's wrap up' mean?",
+              "options": [
+                "Start over",
+                "Finish the meeting",
+                "Invite more people"
+              ],
+              "correct_answer": "Finish the meeting",
+              "explanation": "'Wrap up' means bring to a close."
+            },
+            {
+              "code": "med-m2-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Let us move to the next item on the agenda.",
+              "speech_text": "Let us move to the next item on the agenda.",
+              "options": [],
+              "correct_answer": "Let us move to the next item on the agenda",
+              "accepted_answers": [
+                "Let's move to the next item on the agenda"
+              ],
+              "explanation": "Useful transition phrase when leading a call."
+            },
+            {
+              "code": "med-m2-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Could you clarify the deadline for this action item?",
+              "speech_text": "Could you clarify the deadline for this action item?",
+              "options": [],
+              "correct_answer": "Could you clarify the deadline for this action item",
+              "explanation": "Polite, crisp question for team standups."
+            },
+            {
+              "code": "med-m2-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "point",
+                "Could",
+                "clarify",
+                "you",
+                "that"
+              ],
+              "correct_answer": "Could you clarify that point",
+              "accepted_answers": [
+                "Could you clarify that point?"
+              ],
+              "explanation": "Correct order: Could you clarify that point."
+            },
+            {
+              "code": "med-m2-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"agenda\": \"List of topics planned for a meeting\", \"follow up\": \"Check in or send more info afterward\", \"action item\": \"Specific task assigned during a meeting\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "agenda",
+                    "right": "List of topics planned for a meeting"
+                  },
+                  {
+                    "left": "follow up",
+                    "right": "Check in or send more info afterward"
+                  },
+                  {
+                    "left": "action item",
+                    "right": "Specific task assigned during a meeting"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m2-l2",
+          "order": 2,
+          "title": "Polite Requests & Email Etiquette",
+          "lesson_type": "reading",
+          "xp_reward": 18,
+          "summary": "Read a formal workplace email and identify structure and tone.",
+          "content": {
+            "explanation": "A strong email has a clear subject, brief context, one specific request with a deadline, and a polite closing.",
+            "passage": "Subject: Q3 Budget Slides — Feedback Needed\n\nDear Priya,\n\nI hope your week is going well. I have attached the draft slides for Thursday's budget review. Could you please review the marketing expenses on slide four and share any corrections by Wednesday at 3 PM? Please let me know if you need the raw spreadsheet as well.\n\nThank you for your help.\n\nKind regards,\nArjun",
+            "vocabulary": [
+              {
+                "term": "attached",
+                "meaning": "Included as a file with an email",
+                "example": "Please find the invoice attached."
+              },
+              {
+                "term": "Kind regards",
+                "meaning": "Professional yet warm email closing",
+                "example": "Kind regards, Arjun."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m2-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which closing suits a formal email best?",
+              "options": [
+                "Yours sincerely",
+                "See ya",
+                "Catch you later"
+              ],
+              "correct_answer": "Yours sincerely",
+              "explanation": "Formal emails use closings like 'Yours sincerely' or 'Kind regards'."
+            },
+            {
+              "code": "med-m2-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete the polite request: ___ you please send the report by Friday?",
+              "options": [],
+              "correct_answer": "Could",
+              "accepted_answers": [
+                "could",
+                "Would",
+                "would"
+              ],
+              "explanation": "'Could' or 'Would' softens a request."
+            },
+            {
+              "code": "med-m2-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "When does Arjun need Priya's corrections?",
+              "options": [
+                "Tuesday morning",
+                "Wednesday at 3 PM",
+                "Friday evening"
+              ],
+              "correct_answer": "Wednesday at 3 PM",
+              "explanation": "He clearly specifies Wednesday at 3 PM."
+            },
+            {
+              "code": "med-m2-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which part of Arjun's email states the attached file?",
+              "options": [
+                "The draft slides",
+                "The travel plan",
+                "The meeting invite"
+              ],
+              "correct_answer": "The draft slides",
+              "explanation": "He attached the draft slides for Thursday's review."
+            },
+            {
+              "code": "med-m2-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Please let me know if you need the updated file.",
+              "speech_text": "Please let me know if you need the updated file.",
+              "options": [],
+              "correct_answer": "Please let me know if you need the updated file",
+              "explanation": "A helpful, polite closing sentence for emails."
+            },
+            {
+              "code": "med-m2-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I have attached the document and look forward to your feedback.",
+              "speech_text": "I have attached the document and look forward to your feedback.",
+              "options": [],
+              "correct_answer": "I have attached the document and look forward to your feedback",
+              "explanation": "'Look forward to' is always followed by a noun or -ing verb."
+            },
+            {
+              "code": "med-m2-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "the",
+                "feedback",
+                "your",
+                "attached",
+                "look",
+                "document",
+                "to",
+                "I",
+                "and",
+                "have",
+                "forward"
+              ],
+              "correct_answer": "I have attached the document and look forward to your feedback",
+              "accepted_answers": [
+                "I have attached the document and look forward to your feedback."
+              ],
+              "explanation": "Correct order: I have attached the document and look forward to your feedback."
+            },
+            {
+              "code": "med-m2-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"attached\": \"Included as a file with an email\", \"Kind regards\": \"Professional yet warm email closing\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "attached",
+                    "right": "Included as a file with an email"
+                  },
+                  {
+                    "left": "Kind regards",
+                    "right": "Professional yet warm email closing"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m2-l3",
+          "order": 3,
+          "title": "At the Airport & Check-In",
+          "lesson_type": "listening",
+          "xp_reward": 15,
+          "summary": "Follow a flight check-in conversation and handle common travel terms.",
+          "content": {
+            "explanation": "At check-in, listen for boarding time, gate number, baggage allowance, and seat preference (window or aisle).",
+            "dialogue": [
+              {
+                "speaker": "Agent",
+                "line": "Good evening. May I see your passport and booking reference?"
+              },
+              {
+                "speaker": "Riya",
+                "line": "Here you go. Could I have a window seat if one is available?"
+              },
+              {
+                "speaker": "Agent",
+                "line": "Certainly—I've put you in 14A. Boarding starts at gate 7 at 8:20."
+              },
+              {
+                "speaker": "Riya",
+                "line": "Thank you. Do I need to collect my luggage during the layover?"
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "layover",
+                "meaning": "Short stop between connecting flights",
+                "example": "We have a two-hour layover in Doha."
+              },
+              {
+                "term": "aisle / window seat",
+                "meaning": "Seat beside the walkway or the window",
+                "example": "I prefer an aisle seat on long flights."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m2-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What seat did Riya request?",
+              "options": [
+                "Middle seat",
+                "Window seat",
+                "Aisle seat"
+              ],
+              "correct_answer": "Window seat",
+              "explanation": "She asked for a window seat."
+            },
+            {
+              "code": "med-m2-l3-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What is a 'layover'?",
+              "options": [
+                "A refund",
+                "A stop between connecting flights",
+                "An extra suitcase"
+              ],
+              "correct_answer": "A stop between connecting flights",
+              "explanation": "It's the wait time between two flights."
+            },
+            {
+              "code": "med-m2-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: What time does ___ start at gate 7?",
+              "options": [],
+              "correct_answer": "boarding",
+              "explanation": "'Boarding' means getting onto the plane."
+            },
+            {
+              "code": "med-m2-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which document shows your seat and gate?",
+              "options": [
+                "Boarding pass",
+                "Receipt",
+                "Menu"
+              ],
+              "correct_answer": "Boarding pass",
+              "explanation": "Your boarding pass lists flight, seat, and gate details."
+            },
+            {
+              "code": "med-m2-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Boarding has been delayed by thirty minutes.",
+              "speech_text": "Boarding has been delayed by thirty minutes.",
+              "options": [],
+              "correct_answer": "Boarding has been delayed by thirty minutes",
+              "accepted_answers": [
+                "Boarding has been delayed by 30 minutes"
+              ],
+              "explanation": "Key airport announcement phrase to recognize fast."
+            },
+            {
+              "code": "med-m2-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Excuse me, where is the baggage claim area?",
+              "speech_text": "Excuse me, where is the baggage claim area?",
+              "options": [],
+              "correct_answer": "Excuse me where is the baggage claim area",
+              "explanation": "Essential question after landing."
+            },
+            {
+              "code": "med-m2-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "area",
+                "is",
+                "where",
+                "the",
+                "baggage",
+                "me",
+                "Excuse",
+                "claim"
+              ],
+              "correct_answer": "Excuse me where is the baggage claim area",
+              "accepted_answers": [
+                "Excuse me, where is the baggage claim area?"
+              ],
+              "explanation": "Correct order: Excuse me where is the baggage claim area."
+            },
+            {
+              "code": "med-m2-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"layover\": \"Short stop between connecting flights\", \"aisle / window seat\": \"Seat beside the walkway or the window\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "layover",
+                    "right": "Short stop between connecting flights"
+                  },
+                  {
+                    "left": "aisle / window seat",
+                    "right": "Seat beside the walkway or the window"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m2-l4",
+          "order": 4,
+          "title": "Hotel Check-In & Requests",
+          "lesson_type": "practice",
+          "xp_reward": 15,
+          "summary": "Ask about Wi-Fi, breakfast, early check-in, and room issues smoothly.",
+          "content": {
+            "explanation": "Use 'I have a reservation under...' when checking in, and 'Would it be possible to...?' for special requests.",
+            "examples": [
+              "I have a reservation under Mehta.",
+              "Is breakfast included in the rate?",
+              "Would it be possible to get a late checkout?"
+            ],
+            "vocabulary": [
+              {
+                "term": "reservation",
+                "meaning": "An advance booking",
+                "example": "We have a reservation for two nights."
+              },
+              {
+                "term": "checkout",
+                "meaning": "Time when you leave and return the key",
+                "example": "Checkout is at 11 AM."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m2-l4-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Complete: I have a ___ under the name Kumar.",
+              "options": [],
+              "correct_answer": "reservation",
+              "accepted_answers": [
+                "booking"
+              ],
+              "explanation": "Use 'reservation' or 'booking' at reception."
+            },
+            {
+              "code": "med-m2-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "How do you ask politely to leave later than 11 AM?",
+              "options": [
+                "I leave at 2 PM.",
+                "Would it be possible to request a late checkout?",
+                "Give me late room."
+              ],
+              "correct_answer": "Would it be possible to request a late checkout?",
+              "explanation": "'Would it be possible to...?' is very polite."
+            },
+            {
+              "code": "med-m2-l4-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which sentence reports a room problem politely?",
+              "options": [
+                "The air conditioning isn't working properly.",
+                "Your hotel is broken.",
+                "Fix cold now."
+              ],
+              "correct_answer": "The air conditioning isn't working properly.",
+              "explanation": "State the issue calmly and clearly."
+            },
+            {
+              "code": "med-m2-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'Is breakfast included?' mean?",
+              "options": [
+                "Is breakfast free with the room price?",
+                "Can I buy lunch outside?",
+                "Do rooms have kitchens?"
+              ],
+              "correct_answer": "Is breakfast free with the room price?",
+              "explanation": "It checks whether breakfast is already part of your rate."
+            },
+            {
+              "code": "med-m2-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Could you send an extra towel to room four twelve?",
+              "speech_text": "Could you send an extra towel to room four twelve?",
+              "options": [],
+              "correct_answer": "Could you send an extra towel to room four twelve",
+              "accepted_answers": [
+                "Could you send an extra towel to room 412"
+              ],
+              "explanation": "Hotel room numbers are often read digit by digit or in pairs."
+            },
+            {
+              "code": "med-m2-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Thank you, could you also share the Wi-Fi password?",
+              "speech_text": "Thank you, could you also share the Wi-Fi password?",
+              "options": [],
+              "correct_answer": "Thank you could you also share the Wi-Fi password",
+              "accepted_answers": [
+                "Thank you could you also share the wifi password"
+              ],
+              "explanation": "Polite follow-up question right after check-in."
+            },
+            {
+              "code": "med-m2-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "under",
+                "I",
+                "reservation",
+                "Mehta",
+                "a",
+                "have"
+              ],
+              "correct_answer": "I have a reservation under Mehta",
+              "accepted_answers": [
+                "I have a reservation under Mehta."
+              ],
+              "explanation": "Correct order: I have a reservation under Mehta."
+            },
+            {
+              "code": "med-m2-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"reservation\": \"An advance booking\", \"checkout\": \"Time when you leave and return the key\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "reservation",
+                    "right": "An advance booking"
+                  },
+                  {
+                    "left": "checkout",
+                    "right": "Time when you leave and return the key"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "medium",
+      "order": 3,
+      "slug": "opinions-agree-disagree",
+      "title": "Opinions, Agreeing & Disagreeing",
+      "description": "Share ideas clearly, give reasons, and disagree respectfully.",
+      "lessons": [
+        {
+          "code": "med-m3-l1",
+          "order": 1,
+          "title": "Expressing Your Opinion",
+          "lesson_type": "vocabulary",
+          "xp_reward": 15,
+          "summary": "Go beyond 'I think' with natural opinion starters.",
+          "content": {
+            "explanation": "Use phrases like 'In my view', 'From my experience', and 'I tend to think' to sound balanced and articulate.",
+            "examples": [
+              "In my view, remote work saves commuting time.",
+              "From my experience, daily practice beats cramming."
+            ],
+            "vocabulary": [
+              {
+                "term": "In my view",
+                "meaning": "In my opinion",
+                "example": "In my view, quality matters most."
+              },
+              {
+                "term": "on the other hand",
+                "meaning": "Introduces a contrasting point",
+                "example": "It is fast; on the other hand, it is costly."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m3-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which phrase naturally introduces a contrasting point?",
+              "options": [
+                "For example",
+                "On the other hand",
+                "As a result"
+              ],
+              "correct_answer": "On the other hand",
+              "explanation": "'On the other hand' presents the opposite side."
+            },
+            {
+              "code": "med-m3-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: ___ my opinion, clear writing is essential.",
+              "options": [],
+              "correct_answer": "In",
+              "accepted_answers": [
+                "in"
+              ],
+              "explanation": "Always say 'in my opinion' (not 'on' or 'for')."
+            },
+            {
+              "code": "med-m3-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which sentence sounds most balanced?",
+              "options": [
+                "Everyone knows I'm right.",
+                "From my experience, shorter meetings are more productive.",
+                "Long meetings are stupid."
+              ],
+              "correct_answer": "From my experience, shorter meetings are more productive.",
+              "explanation": "Grounding views in experience sounds thoughtful."
+            },
+            {
+              "code": "med-m3-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which connector gives a reason?",
+              "options": [
+                "since",
+                "however",
+                "meanwhile"
+              ],
+              "correct_answer": "since",
+              "explanation": "'Since' can mean 'because'."
+            },
+            {
+              "code": "med-m3-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: In my view hybrid work offers the best balance.",
+              "speech_text": "In my view, hybrid work offers the best balance.",
+              "options": [],
+              "correct_answer": "In my view hybrid work offers the best balance",
+              "explanation": "Notice the brief pause after 'In my view'."
+            },
+            {
+              "code": "med-m3-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: From my experience, consistent practice builds real fluency.",
+              "speech_text": "From my experience, consistent practice builds real fluency.",
+              "options": [],
+              "correct_answer": "From my experience consistent practice builds real fluency",
+              "explanation": "Emphasize 'consistent' and 'fluency'."
+            },
+            {
+              "code": "med-m3-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "saves",
+                "my",
+                "remote",
+                "work",
+                "time",
+                "In",
+                "commuting",
+                "view"
+              ],
+              "correct_answer": "In my view remote work saves commuting time",
+              "accepted_answers": [
+                "In my view, remote work saves commuting time."
+              ],
+              "explanation": "Correct order: In my view remote work saves commuting time."
+            },
+            {
+              "code": "med-m3-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"In my view\": \"In my opinion\", \"on the other hand\": \"Introduces a contrasting point\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "In my view",
+                    "right": "In my opinion"
+                  },
+                  {
+                    "left": "on the other hand",
+                    "right": "Introduces a contrasting point"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m3-l2",
+          "order": 2,
+          "title": "Disagreeing Politely",
+          "lesson_type": "listening",
+          "xp_reward": 15,
+          "summary": "Push back on ideas without damaging the relationship.",
+          "content": {
+            "explanation": "Acknowledge the other person's point first ('I see your point, ...'), then state your alternative ('...however, I wonder if...').",
+            "dialogue": [
+              {
+                "speaker": "Elena",
+                "line": "I think we should launch the app this week."
+              },
+              {
+                "speaker": "Omar",
+                "line": "I see your point, and the team has worked hard. However, I'm concerned we haven't tested payments enough."
+              },
+              {
+                "speaker": "Elena",
+                "line": "That's a fair concern. What if we launch next Tuesday instead?"
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "I see your point",
+                "meaning": "Shows you understand their reasoning",
+                "example": "I see your point, though I'd check costs first."
+              },
+              {
+                "term": "fair concern",
+                "meaning": "A valid and reasonable worry",
+                "example": "That's a fair concern—let's test it."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m3-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which reply disagrees most politely?",
+              "options": [
+                "That's completely wrong.",
+                "I see your point, however I have a different concern.",
+                "You didn't think about this."
+              ],
+              "correct_answer": "I see your point, however I have a different concern.",
+              "explanation": "Acknowledging before contrasting keeps discussions constructive."
+            },
+            {
+              "code": "med-m3-l2-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "In the dialogue, what worried Omar?",
+              "options": [
+                "Insufficient payment testing",
+                "Office location",
+                "Logo colors"
+              ],
+              "correct_answer": "Insufficient payment testing",
+              "explanation": "Omar wanted more testing on payments."
+            },
+            {
+              "code": "med-m3-l2-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: That is a ___ concern, let's review it.",
+              "options": [],
+              "correct_answer": "fair",
+              "accepted_answers": [
+                "valid",
+                "good"
+              ],
+              "explanation": "'A fair concern' validates the speaker."
+            },
+            {
+              "code": "med-m3-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "How did Elena propose moving forward?",
+              "options": [
+                "Cancel the app",
+                "Launch next Tuesday instead",
+                "Ignore testing"
+              ],
+              "correct_answer": "Launch next Tuesday instead",
+              "explanation": "She suggested delaying until next Tuesday."
+            },
+            {
+              "code": "med-m3-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: I understand your view but I see one risk.",
+              "speech_text": "I understand your view, but I see one risk.",
+              "options": [],
+              "correct_answer": "I understand your view but I see one risk",
+              "explanation": "Calm, firm, and respectful disagreement."
+            },
+            {
+              "code": "med-m3-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I appreciate the idea; however, we may need more time.",
+              "speech_text": "I appreciate the idea; however, we may need more time.",
+              "options": [],
+              "correct_answer": "I appreciate the idea however we may need more time",
+              "explanation": "Stress 'however' softly as a bridge."
+            },
+            {
+              "code": "med-m3-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "however",
+                "idea",
+                "time",
+                "appreciate",
+                "the",
+                "more",
+                "need",
+                "may",
+                "I",
+                "we"
+              ],
+              "correct_answer": "I appreciate the idea however we may need more time",
+              "accepted_answers": [
+                "I appreciate the idea; however, we may need more time."
+              ],
+              "explanation": "Correct order: I appreciate the idea however we may need more time."
+            },
+            {
+              "code": "med-m3-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"I see your point\": \"Shows you understand their reasoning\", \"fair concern\": \"A valid and reasonable worry\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "I see your point",
+                    "right": "Shows you understand their reasoning"
+                  },
+                  {
+                    "left": "fair concern",
+                    "right": "A valid and reasonable worry"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m3-l3",
+          "order": 3,
+          "title": "Comparatives & Superlatives",
+          "lesson_type": "grammar",
+          "xp_reward": 15,
+          "summary": "Compare options accurately using -er/-est, more/most, and as...as.",
+          "content": {
+            "explanation": "Short adjectives take -er/-est (faster, fastest). Long adjectives take more/most (more reliable, most efficient). Remember irregulars: better/best, worse/worst.",
+            "examples": [
+              "This option is cheaper than the previous one.",
+              "She is the most organized person on the team.",
+              "Today is not as humid as yesterday."
+            ],
+            "vocabulary": [
+              {
+                "term": "as ... as",
+                "meaning": "Shows two things are equal",
+                "example": "This route is as fast as the highway."
+              },
+              {
+                "term": "much better",
+                "meaning": "Significantly improved",
+                "example": "The audio is much better now."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m3-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Choose the correct comparative form:",
+              "options": [
+                "more easier",
+                "easier",
+                "easiest than"
+              ],
+              "correct_answer": "easier",
+              "explanation": "Never combine 'more' with an -er adjective."
+            },
+            {
+              "code": "med-m3-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: This laptop is ___ (reliable) than my old one.",
+              "options": [],
+              "correct_answer": "more reliable",
+              "explanation": "Long adjectives use 'more' for comparatives."
+            },
+            {
+              "code": "med-m3-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: That was the ___ (good) presentation of the year.",
+              "options": [],
+              "correct_answer": "best",
+              "explanation": "The superlative of 'good' is 'best'."
+            },
+            {
+              "code": "med-m3-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which sentence shows equal speed?",
+              "options": [
+                "Plan A is as fast as Plan B.",
+                "Plan A is faster as Plan B.",
+                "Plan A is fast than Plan B."
+              ],
+              "correct_answer": "Plan A is as fast as Plan B.",
+              "explanation": "Use 'as + adjective + as' for equal comparison."
+            },
+            {
+              "code": "med-m3-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: This route is shorter and far more convenient.",
+              "speech_text": "This route is shorter and far more convenient.",
+              "options": [],
+              "correct_answer": "This route is shorter and far more convenient",
+              "explanation": "Hear 'shorter' (-er) paired with 'more convenient'."
+            },
+            {
+              "code": "med-m3-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: It is the most practical solution for our budget.",
+              "speech_text": "It is the most practical solution for our budget.",
+              "options": [],
+              "correct_answer": "It is the most practical solution for our budget",
+              "explanation": "Smooth stress on 'most practical' and 'budget'."
+            },
+            {
+              "code": "med-m3-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "previous",
+                "is",
+                "cheaper",
+                "one",
+                "option",
+                "than",
+                "the",
+                "This"
+              ],
+              "correct_answer": "This option is cheaper than the previous one",
+              "accepted_answers": [
+                "This option is cheaper than the previous one."
+              ],
+              "explanation": "Correct order: This option is cheaper than the previous one."
+            },
+            {
+              "code": "med-m3-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"as ... as\": \"Shows two things are equal\", \"much better\": \"Significantly improved\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "as ... as",
+                    "right": "Shows two things are equal"
+                  },
+                  {
+                    "left": "much better",
+                    "right": "Significantly improved"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m3-l4",
+          "order": 4,
+          "title": "Reading Two Product Reviews",
+          "lesson_type": "reading",
+          "xp_reward": 18,
+          "summary": "Compare pros and cons across two short customer reviews.",
+          "content": {
+            "explanation": "Contrast reviewers' priorities—battery life, sound, comfort, and value—to form a summary.",
+            "passage": "Review A: These headphones offer crisp sound and cancel office noise very well. The battery easily lasts two workdays. However, the ear cups feel slightly tight after three hours.\n\nReview B: While they aren't the cheapest pair on the market, the build quality justifies the price. I wear them for commuting and video calls, and the microphone picks up my voice clearly even near traffic.",
+            "vocabulary": [
+              {
+                "term": "justifies the price",
+                "meaning": "Is worth what you paid",
+                "example": "Its durability justifies the price."
+              },
+              {
+                "term": "crisp",
+                "meaning": "Clear and sharp (especially sound)",
+                "example": "The speaker has crisp audio."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m3-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What drawback does Review A mention?",
+              "options": [
+                "Weak battery",
+                "Ear cups feel tight after three hours",
+                "Poor microphone"
+              ],
+              "correct_answer": "Ear cups feel tight after three hours",
+              "explanation": "Review A notes tightness during long wear."
+            },
+            {
+              "code": "med-m3-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What impressed Reviewer B during commuting?",
+              "options": [
+                "Low price",
+                "Clear microphone near traffic",
+                "Bright colors"
+              ],
+              "correct_answer": "Clear microphone near traffic",
+              "explanation": "The mic picks up voice clearly near traffic."
+            },
+            {
+              "code": "med-m3-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "In Review A, the battery lasts ___ workdays.",
+              "options": [],
+              "correct_answer": "two",
+              "accepted_answers": [
+                "2"
+              ],
+              "explanation": "The review states 'two workdays'."
+            },
+            {
+              "code": "med-m3-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'justifies the price' mean?",
+              "options": [
+                "Costs too much",
+                "Is worth the money spent",
+                "Includes a coupon"
+              ],
+              "correct_answer": "Is worth the money spent",
+              "explanation": "Quality matches the higher cost."
+            },
+            {
+              "code": "med-m3-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Although they are pricey the sound quality is outstanding.",
+              "speech_text": "Although they are pricey, the sound quality is outstanding.",
+              "options": [],
+              "correct_answer": "Although they are pricey the sound quality is outstanding",
+              "explanation": "Note how 'although' contrasts price with quality."
+            },
+            {
+              "code": "med-m3-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Overall, the strong battery life justifies the higher price.",
+              "speech_text": "Overall, the strong battery life justifies the higher price.",
+              "options": [],
+              "correct_answer": "Overall the strong battery life justifies the higher price",
+              "explanation": "Useful summarizing sentence for recommendations."
+            },
+            {
+              "code": "med-m3-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "justifies",
+                "Overall",
+                "battery",
+                "life",
+                "the",
+                "price",
+                "strong",
+                "higher",
+                "the"
+              ],
+              "correct_answer": "Overall the strong battery life justifies the higher price",
+              "accepted_answers": [
+                "Overall, the strong battery life justifies the higher price."
+              ],
+              "explanation": "Correct order: Overall the strong battery life justifies the higher price."
+            },
+            {
+              "code": "med-m3-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"justifies the price\": \"Is worth what you paid\", \"crisp\": \"Clear and sharp (especially sound)\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "justifies the price",
+                    "right": "Is worth what you paid"
+                  },
+                  {
+                    "left": "crisp",
+                    "right": "Clear and sharp (especially sound)"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "medium",
+      "order": 4,
+      "slug": "advice-rules-modals",
+      "title": "Advice, Rules & Modal Verbs",
+      "description": "Use should, must, have to, might, and could accurately in real life.",
+      "lessons": [
+        {
+          "code": "med-m4-l1",
+          "order": 1,
+          "title": "Giving Advice with Should & Ought To",
+          "lesson_type": "grammar",
+          "xp_reward": 15,
+          "summary": "Offer helpful suggestions without sounding bossy.",
+          "content": {
+            "explanation": "Use 'should' or 'ought to' for advice, 'shouldn't' to warn against a bad choice, and 'If I were you, I would...' for gentle advice.",
+            "examples": [
+              "You should back up your files regularly.",
+              "You shouldn't skip breakfast before an exam."
+            ],
+            "vocabulary": [
+              {
+                "term": "back up",
+                "meaning": "Save an extra copy of files",
+                "example": "Always back up your photos."
+              },
+              {
+                "term": "worth trying",
+                "meaning": "Good enough to test",
+                "example": "That café is worth trying."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m4-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence gives polite advice?",
+              "options": [
+                "You should rest for a while.",
+                "You should to rest.",
+                "You resting now."
+              ],
+              "correct_answer": "You should rest for a while.",
+              "explanation": "Modal verbs like 'should' are followed directly by the base verb."
+            },
+            {
+              "code": "med-m4-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: You ___ drive if you feel sleepy.",
+              "options": [],
+              "correct_answer": "shouldn't",
+              "accepted_answers": [
+                "should not",
+                "mustn't"
+              ],
+              "explanation": "Use 'shouldn't' to advise against an unsafe action."
+            },
+            {
+              "code": "med-m4-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Choose the natural suggestion:",
+              "options": [
+                "If I were you, I'd call them first.",
+                "If I am you, I called them.",
+                "I were you, call."
+              ],
+              "correct_answer": "If I were you, I'd call them first.",
+              "explanation": "'If I were you, I'd...' is warm and indirect."
+            },
+            {
+              "code": "med-m4-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'worth trying' mean?",
+              "options": [
+                "Too expensive",
+                "A good idea to test",
+                "Not allowed"
+              ],
+              "correct_answer": "A good idea to test",
+              "explanation": "'Worth trying' recommends an experiment."
+            },
+            {
+              "code": "med-m4-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: You should back up your important files every week.",
+              "speech_text": "You should back up your important files every week.",
+              "options": [],
+              "correct_answer": "You should back up your important files every week",
+              "explanation": "Notice no 'to' after 'should'."
+            },
+            {
+              "code": "med-m4-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: It might be worth asking your manager for feedback.",
+              "speech_text": "It might be worth asking your manager for feedback.",
+              "options": [],
+              "correct_answer": "It might be worth asking your manager for feedback",
+              "explanation": "Gentle, diplomatic suggestion."
+            },
+            {
+              "code": "med-m4-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "up",
+                "should",
+                "regularly",
+                "your",
+                "files",
+                "You",
+                "back"
+              ],
+              "correct_answer": "You should back up your files regularly",
+              "accepted_answers": [
+                "You should back up your files regularly."
+              ],
+              "explanation": "Correct order: You should back up your files regularly."
+            },
+            {
+              "code": "med-m4-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"back up\": \"Save an extra copy of files\", \"worth trying\": \"Good enough to test\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "back up",
+                    "right": "Save an extra copy of files"
+                  },
+                  {
+                    "left": "worth trying",
+                    "right": "Good enough to test"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m4-l2",
+          "order": 2,
+          "title": "Obligation: Must vs Have To",
+          "lesson_type": "grammar",
+          "xp_reward": 15,
+          "summary": "Master the crucial difference between 'mustn't' and 'don't have to'.",
+          "content": {
+            "explanation": "'Mustn't' means forbidden (do NOT do it). 'Don't have to' means optional (no need to do it, though you can).",
+            "examples": [
+              "You must wear a helmet.",
+              "You mustn't smoke here.",
+              "You don't have to bring food—we'll order lunch."
+            ],
+            "vocabulary": [
+              {
+                "term": "mandatory",
+                "meaning": "Required by rule or law",
+                "example": "Safety training is mandatory."
+              },
+              {
+                "term": "optional",
+                "meaning": "Your choice; not required",
+                "example": "Friday's workshop is optional."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m4-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence means 'it is forbidden'?",
+              "options": [
+                "You don't have to park here.",
+                "You mustn't park here.",
+                "You could park here."
+              ],
+              "correct_answer": "You mustn't park here.",
+              "explanation": "'Mustn't' prohibits an action."
+            },
+            {
+              "code": "med-m4-l2-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Which sentence means 'it is optional'?",
+              "options": [
+                "You mustn't attend.",
+                "You don't have to attend.",
+                "You must attend."
+              ],
+              "correct_answer": "You don't have to attend.",
+              "explanation": "'Don't have to' means there is no obligation."
+            },
+            {
+              "code": "med-m4-l2-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: All visitors ___ sign in at reception.",
+              "options": [],
+              "correct_answer": "must",
+              "accepted_answers": [
+                "have to"
+              ],
+              "explanation": "Security rules require visitors to sign in."
+            },
+            {
+              "code": "med-m4-l2-e4",
+              "order": 4,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Tomorrow is a holiday, so I ___ wake up early.",
+              "options": [],
+              "correct_answer": "don't have to",
+              "accepted_answers": [
+                "do not have to"
+              ],
+              "explanation": "No alarm is required on a holiday."
+            },
+            {
+              "code": "med-m4-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: You do not have to print the ticket just show it.",
+              "speech_text": "You do not have to print the ticket; just show it.",
+              "options": [],
+              "correct_answer": "You do not have to print the ticket just show it",
+              "accepted_answers": [
+                "You don't have to print the ticket just show it"
+              ],
+              "explanation": "Printing is optional here."
+            },
+            {
+              "code": "med-m4-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Safety training is mandatory for all new staff.",
+              "speech_text": "Safety training is mandatory for all new staff.",
+              "options": [],
+              "correct_answer": "Safety training is mandatory for all new staff",
+              "explanation": "Stress 'MAN-da-to-ry' on the first syllable."
+            },
+            {
+              "code": "med-m4-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "helmet",
+                "wear",
+                "must",
+                "a",
+                "You"
+              ],
+              "correct_answer": "You must wear a helmet",
+              "accepted_answers": [
+                "You must wear a helmet."
+              ],
+              "explanation": "Correct order: You must wear a helmet."
+            },
+            {
+              "code": "med-m4-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"mandatory\": \"Required by rule or law\", \"optional\": \"Your choice; not required\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "mandatory",
+                    "right": "Required by rule or law"
+                  },
+                  {
+                    "left": "optional",
+                    "right": "Your choice; not required"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m4-l3",
+          "order": 3,
+          "title": "Possibility with Might & Could",
+          "lesson_type": "practice",
+          "xp_reward": 15,
+          "summary": "Sound natural when talking about uncertain plans or guesses.",
+          "content": {
+            "explanation": "Use 'might', 'may', or 'could' when something is possible but not certain (30–70% chance).",
+            "examples": [
+              "I might join you later.",
+              "She could be stuck in traffic.",
+              "It may take an extra day."
+            ],
+            "vocabulary": [
+              {
+                "term": "stuck in traffic",
+                "meaning": "Delayed by heavy road congestion",
+                "example": "Sorry I'm late—I got stuck in traffic."
+              },
+              {
+                "term": "might as well",
+                "meaning": "Suggests doing something since there's no better option",
+                "example": "It's sunny, so we might as well walk."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m4-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence shows uncertainty?",
+              "options": [
+                "He definitely arrives at 5.",
+                "He might arrive around 5.",
+                "He arrived at 5."
+              ],
+              "correct_answer": "He might arrive around 5.",
+              "explanation": "'Might' signals possibility without certainty."
+            },
+            {
+              "code": "med-m4-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Take an umbrella; it ___ rain this evening.",
+              "options": [],
+              "correct_answer": "might",
+              "accepted_answers": [
+                "may",
+                "could"
+              ],
+              "explanation": "Use might/may/could for weather possibilities."
+            },
+            {
+              "code": "med-m4-l3-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Why isn't Ben answering? He ___ in a meeting.",
+              "options": [
+                "could be",
+                "could been",
+                "can being"
+              ],
+              "correct_answer": "could be",
+              "explanation": "Use 'could be' for a present guess."
+            },
+            {
+              "code": "med-m4-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'stuck in traffic' mean?",
+              "options": [
+                "Driving very fast",
+                "Delayed by crowded roads",
+                "Buying a car"
+              ],
+              "correct_answer": "Delayed by crowded roads",
+              "explanation": "Common everyday reason for being late."
+            },
+            {
+              "code": "med-m4-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: She could be stuck in traffic near the bridge.",
+              "speech_text": "She could be stuck in traffic near the bridge.",
+              "options": [],
+              "correct_answer": "She could be stuck in traffic near the bridge",
+              "explanation": "Hear 'could be' blended smoothly."
+            },
+            {
+              "code": "med-m4-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: We might need to reschedule if the client runs late.",
+              "speech_text": "We might need to reschedule if the client runs late.",
+              "options": [],
+              "correct_answer": "We might need to reschedule if the client runs late",
+              "explanation": "Clear, flexible phrasing for work."
+            },
+            {
+              "code": "med-m4-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "I",
+                "might",
+                "you",
+                "join",
+                "later"
+              ],
+              "correct_answer": "I might join you later",
+              "accepted_answers": [
+                "I might join you later."
+              ],
+              "explanation": "Correct order: I might join you later."
+            },
+            {
+              "code": "med-m4-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"stuck in traffic\": \"Delayed by heavy road congestion\", \"might as well\": \"Suggests doing something since there's no better option\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "stuck in traffic",
+                    "right": "Delayed by heavy road congestion"
+                  },
+                  {
+                    "left": "might as well",
+                    "right": "Suggests doing something since there's no better option"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m4-l4",
+          "order": 4,
+          "title": "Health & Pharmacy Conversation",
+          "lesson_type": "listening",
+          "xp_reward": 18,
+          "summary": "Describe mild symptoms and understand pharmacist advice.",
+          "content": {
+            "explanation": "Describe symptoms with 'I have a sore throat / headache / fever' and listen carefully for dosage instructions.",
+            "dialogue": [
+              {
+                "speaker": "Customer",
+                "line": "Hi, I've had a sore throat and a mild cough since yesterday."
+              },
+              {
+                "speaker": "Pharmacist",
+                "line": "Do you have a fever as well?"
+              },
+              {
+                "speaker": "Customer",
+                "line": "No fever, just tired."
+              },
+              {
+                "speaker": "Pharmacist",
+                "line": "Take these lozenges every four hours and drink plenty of warm fluids. If it doesn't improve in three days, you should see a doctor."
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "mild",
+                "meaning": "Not severe",
+                "example": "It's just a mild headache."
+              },
+              {
+                "term": "sore throat",
+                "meaning": "Pain or irritation inside the throat",
+                "example": "Warm tea helps a sore throat."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m4-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "How long has the customer had a sore throat?",
+              "options": [
+                "For a month",
+                "Since yesterday",
+                "Since last week"
+              ],
+              "correct_answer": "Since yesterday",
+              "explanation": "They said 'since yesterday'."
+            },
+            {
+              "code": "med-m4-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "When should the customer see a doctor?",
+              "options": [
+                "Right away",
+                "If it doesn't improve in three days",
+                "Never"
+              ],
+              "correct_answer": "If it doesn't improve in three days",
+              "explanation": "The pharmacist advises waiting three days if no improvement."
+            },
+            {
+              "code": "med-m4-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: You should drink plenty of warm ___.",
+              "options": [],
+              "correct_answer": "fluids",
+              "accepted_answers": [
+                "water",
+                "drinks",
+                "liquids"
+              ],
+              "explanation": "The pharmacist recommends warm fluids."
+            },
+            {
+              "code": "med-m4-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'mild' mean?",
+              "options": [
+                "Very serious",
+                "Gentle / not severe",
+                "Permanent"
+              ],
+              "correct_answer": "Gentle / not severe",
+              "explanation": "Mild symptoms are light rather than severe."
+            },
+            {
+              "code": "med-m4-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Take one tablet after meals twice a day.",
+              "speech_text": "Take one tablet after meals twice a day.",
+              "options": [],
+              "correct_answer": "Take one tablet after meals twice a day",
+              "accepted_answers": [
+                "Take 1 tablet after meals twice a day"
+              ],
+              "explanation": "Important real-life medical instruction."
+            },
+            {
+              "code": "med-m4-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I have had a mild headache since this morning.",
+              "speech_text": "I have had a mild headache since this morning.",
+              "options": [],
+              "correct_answer": "I have had a mild headache since this morning",
+              "explanation": "Present perfect connects the symptom to now."
+            },
+            {
+              "code": "med-m4-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "this",
+                "have",
+                "a",
+                "headache",
+                "had",
+                "since",
+                "I",
+                "mild",
+                "morning"
+              ],
+              "correct_answer": "I have had a mild headache since this morning",
+              "accepted_answers": [
+                "I have had a mild headache since this morning."
+              ],
+              "explanation": "Correct order: I have had a mild headache since this morning."
+            },
+            {
+              "code": "med-m4-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"mild\": \"Not severe\", \"sore throat\": \"Pain or irritation inside the throat\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "mild",
+                    "right": "Not severe"
+                  },
+                  {
+                    "left": "sore throat",
+                    "right": "Pain or irritation inside the throat"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "medium",
+      "order": 5,
+      "slug": "practical-problem-solving",
+      "title": "Problem Solving & Everyday Fixes",
+      "description": "Report issues, explain delays, apologize sincerely, and suggest solutions.",
+      "lessons": [
+        {
+          "code": "med-m5-l1",
+          "order": 1,
+          "title": "Handling Delays & Apologies",
+          "lesson_type": "vocabulary",
+          "xp_reward": 15,
+          "summary": "Apologize clearly and give a realistic new timeline.",
+          "content": {
+            "explanation": "A professional apology has three parts: own the delay, briefly explain without excuses, and state the new time.",
+            "examples": [
+              "I apologize for the delay—I'll share the file by 4 PM.",
+              "Thank you for your patience while we sort this out."
+            ],
+            "vocabulary": [
+              {
+                "term": "sort out",
+                "meaning": "Resolve or fix a problem",
+                "example": "We'll sort out the billing issue today."
+              },
+              {
+                "term": "keep you posted",
+                "meaning": "Continue giving updates",
+                "example": "I'll keep you posted as we learn more."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m5-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which apology sounds most professional?",
+              "options": [
+                "Not my fault it's late.",
+                "I apologize for the delay and will send it by 4 PM.",
+                "Sorry maybe later."
+              ],
+              "correct_answer": "I apologize for the delay and will send it by 4 PM.",
+              "explanation": "Take ownership and offer a firm new deadline."
+            },
+            {
+              "code": "med-m5-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Thank you for your ___ while we fix this.",
+              "options": [],
+              "correct_answer": "patience",
+              "explanation": "'Thank you for your patience' is warm and professional."
+            },
+            {
+              "code": "med-m5-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "What does 'I'll keep you posted' mean?",
+              "options": [
+                "I'll send you mail",
+                "I'll update you regularly",
+                "I'll close the ticket"
+              ],
+              "correct_answer": "I'll update you regularly",
+              "explanation": "Common workplace idiom for ongoing updates."
+            },
+            {
+              "code": "med-m5-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'sort out' mean?",
+              "options": [
+                "Ignore",
+                "Resolve a problem",
+                "Delay further"
+              ],
+              "correct_answer": "Resolve a problem",
+              "explanation": "'Sort out' means fix or organize."
+            },
+            {
+              "code": "med-m5-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: I will keep you posted as soon as I hear back.",
+              "speech_text": "I will keep you posted as soon as I hear back.",
+              "options": [],
+              "correct_answer": "I will keep you posted as soon as I hear back",
+              "explanation": "Great phrase for customer and team follow-ups."
+            },
+            {
+              "code": "med-m5-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Sorry for the delay; we are sorting out the issue right now.",
+              "speech_text": "Sorry for the delay; we are sorting out the issue right now.",
+              "options": [],
+              "correct_answer": "Sorry for the delay we are sorting out the issue right now",
+              "explanation": "Keep your tone calm and reassuring."
+            },
+            {
+              "code": "med-m5-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "are",
+                "sorting",
+                "Sorry",
+                "we",
+                "the",
+                "for",
+                "out",
+                "now",
+                "issue",
+                "right",
+                "the",
+                "delay"
+              ],
+              "correct_answer": "Sorry for the delay we are sorting out the issue right now",
+              "accepted_answers": [
+                "Sorry for the delay; we are sorting out the issue right now."
+              ],
+              "explanation": "Correct order: Sorry for the delay we are sorting out the issue right now."
+            },
+            {
+              "code": "med-m5-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"sort out\": \"Resolve or fix a problem\", \"keep you posted\": \"Continue giving updates\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "sort out",
+                    "right": "Resolve or fix a problem"
+                  },
+                  {
+                    "left": "keep you posted",
+                    "right": "Continue giving updates"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m5-l2",
+          "order": 2,
+          "title": "Zero & First Conditionals",
+          "lesson_type": "grammar",
+          "xp_reward": 15,
+          "summary": "Explain real cause-and-effect outcomes with if/when.",
+          "content": {
+            "explanation": "Zero conditional = general facts (If you heat ice, it melts). First conditional = real future outcomes (If it rains, we will stay inside). Never use 'will' in the if-clause.",
+            "examples": [
+              "If we leave now, we'll catch the early train.",
+              "If you press this button, the screen resets."
+            ],
+            "vocabulary": [
+              {
+                "term": "unless",
+                "meaning": "If not",
+                "example": "We won't finish unless we focus."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m5-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Choose the correct first conditional:",
+              "options": [
+                "If it will rain, we'll stay home.",
+                "If it rains, we'll stay home.",
+                "If it rains, we stayed home."
+              ],
+              "correct_answer": "If it rains, we'll stay home.",
+              "explanation": "Use simple present in the 'if' clause, 'will' in the result."
+            },
+            {
+              "code": "med-m5-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: We will miss the flight ___ we leave right now.",
+              "options": [],
+              "correct_answer": "unless",
+              "explanation": "'Unless' means 'if not'."
+            },
+            {
+              "code": "med-m5-l2-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: If you ___ (restart) the router, the Wi-Fi usually recovers.",
+              "options": [],
+              "correct_answer": "restart",
+              "explanation": "Zero conditional uses simple present in both parts."
+            },
+            {
+              "code": "med-m5-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which sentence describes a general fact?",
+              "options": [
+                "If you mix red and blue, you get purple.",
+                "If she calls, I'll answer.",
+                "If I were taller, I'd dunk."
+              ],
+              "correct_answer": "If you mix red and blue, you get purple.",
+              "explanation": "Always-true facts use zero conditional."
+            },
+            {
+              "code": "med-m5-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: If we ship today the order will arrive on Friday.",
+              "speech_text": "If we ship today, the order will arrive on Friday.",
+              "options": [],
+              "correct_answer": "If we ship today the order will arrive on Friday",
+              "explanation": "Clear cause-and-effect sentence for logistics."
+            },
+            {
+              "code": "med-m5-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Unless we confirm tonight, the booking will expire.",
+              "speech_text": "Unless we confirm tonight, the booking will expire.",
+              "options": [],
+              "correct_answer": "Unless we confirm tonight the booking will expire",
+              "explanation": "Pronounce 'expire' with stress on the second syllable."
+            },
+            {
+              "code": "med-m5-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "we'll",
+                "leave",
+                "the",
+                "train",
+                "early",
+                "now",
+                "If",
+                "catch",
+                "we"
+              ],
+              "correct_answer": "If we leave now we'll catch the early train",
+              "accepted_answers": [
+                "If we leave now, we'll catch the early train."
+              ],
+              "explanation": "Correct order: If we leave now we'll catch the early train."
+            }
+          ]
+        },
+        {
+          "code": "med-m5-l3",
+          "order": 3,
+          "title": "Customer Support Call",
+          "lesson_type": "listening",
+          "xp_reward": 18,
+          "summary": "Understand a billing problem and confirm next steps over the phone.",
+          "content": {
+            "explanation": "When calling support, keep your account ID ready and confirm the resolution date before hanging up.",
+            "dialogue": [
+              {
+                "speaker": "Agent",
+                "line": "Thanks for calling billing support. How can I help today?"
+              },
+              {
+                "speaker": "Dev",
+                "line": "I was charged twice for my monthly subscription this morning."
+              },
+              {
+                "speaker": "Agent",
+                "line": "I'm sorry about that. I can see the duplicate charge and I'm issuing a refund now."
+              },
+              {
+                "speaker": "Dev",
+                "line": "Great, how many business days will the refund take?"
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "duplicate charge",
+                "meaning": "Being billed twice for the same thing",
+                "example": "There is a duplicate charge on my card."
+              },
+              {
+                "term": "refund",
+                "meaning": "Money returned to you",
+                "example": "The refund arrives in five business days."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m5-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What problem did Dev report?",
+              "options": [
+                "A broken phone",
+                "A duplicate charge",
+                "A forgotten password"
+              ],
+              "correct_answer": "A duplicate charge",
+              "explanation": "He was charged twice for his subscription."
+            },
+            {
+              "code": "med-m5-l3-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What is a 'refund'?",
+              "options": [
+                "An extra fee",
+                "Money returned to the customer",
+                "A receipt"
+              ],
+              "correct_answer": "Money returned to the customer",
+              "explanation": "Refunds pay back an incorrect or canceled charge."
+            },
+            {
+              "code": "med-m5-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: How many ___ days will the refund take?",
+              "options": [],
+              "correct_answer": "business",
+              "accepted_answers": [
+                "working"
+              ],
+              "explanation": "'Business days' means Monday–Friday excluding holidays."
+            },
+            {
+              "code": "med-m5-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does the agent do to fix the issue?",
+              "options": [
+                "Cancels Dev's phone line",
+                "Issues a refund",
+                "Asks Dev to call back next year"
+              ],
+              "correct_answer": "Issues a refund",
+              "explanation": "The agent confirms the duplicate and issues a refund."
+            },
+            {
+              "code": "med-m5-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Your refund will appear within five business days.",
+              "speech_text": "Your refund will appear within five business days.",
+              "options": [],
+              "correct_answer": "Your refund will appear within five business days",
+              "accepted_answers": [
+                "Your refund will appear within 5 business days"
+              ],
+              "explanation": "Standard billing confirmation sentence."
+            },
+            {
+              "code": "med-m5-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Could you email me a confirmation number for this refund?",
+              "speech_text": "Could you email me a confirmation number for this refund?",
+              "options": [],
+              "correct_answer": "Could you email me a confirmation number for this refund",
+              "explanation": "Smart habit on every support call."
+            },
+            {
+              "code": "med-m5-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "me",
+                "refund",
+                "a",
+                "confirmation",
+                "email",
+                "number",
+                "you",
+                "for",
+                "Could",
+                "this"
+              ],
+              "correct_answer": "Could you email me a confirmation number for this refund",
+              "accepted_answers": [
+                "Could you email me a confirmation number for this refund?"
+              ],
+              "explanation": "Correct order: Could you email me a confirmation number for this refund."
+            },
+            {
+              "code": "med-m5-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"duplicate charge\": \"Being billed twice for the same thing\", \"refund\": \"Money returned to you\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "duplicate charge",
+                    "right": "Being billed twice for the same thing"
+                  },
+                  {
+                    "left": "refund",
+                    "right": "Money returned to you"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m5-l4",
+          "order": 4,
+          "title": "Reading an Incident Summary",
+          "lesson_type": "reading",
+          "xp_reward": 18,
+          "summary": "Scan a short team update to spot impact, root cause, and fix.",
+          "content": {
+            "explanation": "Operational summaries usually answer three questions: What happened? Why did it happen? What prevents it next time?",
+            "passage": "Between 10:15 AM and 10:40 AM, customers experienced slow loading on the checkout page. The slowdown was caused by an expired cache configuration released during yesterday's update. Our engineering team rolled back the change at 10:38 AM, and performance returned to normal immediately. Going forward, automated checks will verify configuration files before every release.",
+            "vocabulary": [
+              {
+                "term": "rolled back",
+                "meaning": "Returned a system to an earlier working version",
+                "example": "They rolled back the buggy release."
+              },
+              {
+                "term": "going forward",
+                "meaning": "From this point into the future",
+                "example": "Going forward, we'll review changes earlier."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m5-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "How long did the checkout slowdown last?",
+              "options": [
+                "10 minutes",
+                "25 minutes",
+                "2 hours"
+              ],
+              "correct_answer": "25 minutes",
+              "explanation": "From 10:15 AM to 10:40 AM is 25 minutes."
+            },
+            {
+              "code": "med-m5-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "How did the team fix the issue?",
+              "options": [
+                "They shut down checkout",
+                "They rolled back the change",
+                "They hired new staff"
+              ],
+              "correct_answer": "They rolled back the change",
+              "explanation": "Rolling back restored normal speed."
+            },
+            {
+              "code": "med-m5-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Going ___, automated checks will verify files.",
+              "options": [],
+              "correct_answer": "forward",
+              "explanation": "'Going forward' means from now on."
+            },
+            {
+              "code": "med-m5-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What caused the slowdown?",
+              "options": [
+                "A power cut",
+                "An expired cache configuration",
+                "Too few servers"
+              ],
+              "correct_answer": "An expired cache configuration",
+              "explanation": "Stated directly in the second sentence."
+            },
+            {
+              "code": "med-m5-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Performance returned to normal immediately after the rollback.",
+              "speech_text": "Performance returned to normal immediately after the rollback.",
+              "options": [],
+              "correct_answer": "Performance returned to normal immediately after the rollback",
+              "explanation": "Notice the stress pattern on 'immediately'."
+            },
+            {
+              "code": "med-m5-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Going forward, we will test every release before launch.",
+              "speech_text": "Going forward, we will test every release before launch.",
+              "options": [],
+              "correct_answer": "Going forward we will test every release before launch",
+              "explanation": "Clear, reassuring statement of preventive action."
+            },
+            {
+              "code": "med-m5-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "will",
+                "launch",
+                "before",
+                "test",
+                "we",
+                "Going",
+                "release",
+                "forward",
+                "every"
+              ],
+              "correct_answer": "Going forward we will test every release before launch",
+              "accepted_answers": [
+                "Going forward, we will test every release before launch."
+              ],
+              "explanation": "Correct order: Going forward we will test every release before launch."
+            },
+            {
+              "code": "med-m5-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"rolled back\": \"Returned a system to an earlier working version\", \"going forward\": \"From this point into the future\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "rolled back",
+                    "right": "Returned a system to an earlier working version"
+                  },
+                  {
+                    "left": "going forward",
+                    "right": "From this point into the future"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "medium",
+      "order": 6,
+      "slug": "passive-voice-reporting",
+      "title": "Passive Voice & Clear Reporting",
+      "description": "Use passive voice and reported speech for formal updates and news.",
+      "lessons": [
+        {
+          "code": "med-m6-l1",
+          "order": 1,
+          "title": "Passive Voice Essentials",
+          "lesson_type": "grammar",
+          "xp_reward": 18,
+          "summary": "Shift focus from the person to the action using be + past participle.",
+          "content": {
+            "explanation": "Use passive voice when the action or result matters more than who performed it, or when the doer is unknown.",
+            "examples": [
+              "The report was submitted on time.",
+              "New features are released every month.",
+              "Your order has been shipped."
+            ],
+            "vocabulary": [
+              {
+                "term": "has been shipped",
+                "meaning": "Passive present perfect for a completed delivery dispatch",
+                "example": "Your package has been shipped."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m6-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence is in the passive voice?",
+              "options": [
+                "The team approved the budget.",
+                "The budget was approved yesterday.",
+                "We will approve the budget."
+              ],
+              "correct_answer": "The budget was approved yesterday.",
+              "explanation": "'Was approved' = be + past participle."
+            },
+            {
+              "code": "med-m6-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: English ___ (speak) in many countries.",
+              "options": [],
+              "correct_answer": "is spoken",
+              "explanation": "Present passive: is + past participle 'spoken'."
+            },
+            {
+              "code": "med-m6-l1-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: The contract was ___ (sign) last Tuesday.",
+              "options": [],
+              "correct_answer": "signed",
+              "explanation": "Past passive uses the past participle 'signed'."
+            },
+            {
+              "code": "med-m6-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "When is passive voice most useful?",
+              "options": [
+                "When the result matters more than the doer",
+                "Only in informal texts",
+                "To avoid naming dates"
+              ],
+              "correct_answer": "When the result matters more than the doer",
+              "explanation": "Common in status updates, news, and instructions."
+            },
+            {
+              "code": "med-m6-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: All applications must be submitted before Friday noon.",
+              "speech_text": "All applications must be submitted before Friday noon.",
+              "options": [],
+              "correct_answer": "All applications must be submitted before Friday noon",
+              "explanation": "Formal modal passive: must be + past participle."
+            },
+            {
+              "code": "med-m6-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: The updated invoice has been sent to your email address.",
+              "speech_text": "The updated invoice has been sent to your email address.",
+              "options": [],
+              "correct_answer": "The updated invoice has been sent to your email address",
+              "explanation": "Smooth linking across 'has been sent'."
+            },
+            {
+              "code": "med-m6-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "submitted",
+                "report",
+                "on",
+                "was",
+                "The",
+                "time"
+              ],
+              "correct_answer": "The report was submitted on time",
+              "accepted_answers": [
+                "The report was submitted on time."
+              ],
+              "explanation": "Correct order: The report was submitted on time."
+            }
+          ]
+        },
+        {
+          "code": "med-m6-l2",
+          "order": 2,
+          "title": "Reported Speech Basics",
+          "lesson_type": "grammar",
+          "xp_reward": 18,
+          "summary": "Pass along what someone said using say/tell and tense backshifting.",
+          "content": {
+            "explanation": "Use 'tell' with a person (She told me...) and 'say' without one (She said that...). Present tenses typically shift back to past.",
+            "examples": [
+              "Direct: 'I am ready.' → She said she was ready.",
+              "Direct: 'I'll call you.' → He told me he would call me."
+            ],
+            "vocabulary": [
+              {
+                "term": "told me",
+                "meaning": "Reported speech verb that requires a listener",
+                "example": "He told me the meeting moved."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m6-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Choose the correct sentence:",
+              "options": [
+                "She told that she was tired.",
+                "She told me that she was tired.",
+                "She said me that she was tired."
+              ],
+              "correct_answer": "She told me that she was tired.",
+              "explanation": "'Tell' needs an object (me/him/us); 'say' does not."
+            },
+            {
+              "code": "med-m6-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: He ___ he would join the call at three.",
+              "options": [],
+              "correct_answer": "said",
+              "explanation": "No person object follows, so use 'said'."
+            },
+            {
+              "code": "med-m6-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Report: 'I will finish tomorrow.'",
+              "options": [
+                "She said she would finish the next day.",
+                "She said she will finished tomorrow.",
+                "She told she would finish."
+              ],
+              "correct_answer": "She said she would finish the next day.",
+              "explanation": "'Will' shifts back to 'would' in reported speech."
+            },
+            {
+              "code": "med-m6-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which verb fits: They ___ us the train was delayed.",
+              "options": [
+                "said",
+                "told",
+                "spoke"
+              ],
+              "correct_answer": "told",
+              "explanation": "'Us' follows immediately, so 'told' is correct."
+            },
+            {
+              "code": "med-m6-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: She told me the presentation went smoothly.",
+              "speech_text": "She told me the presentation went smoothly.",
+              "options": [],
+              "correct_answer": "She told me the presentation went smoothly",
+              "explanation": "Notice 'told me' without needing 'that'."
+            },
+            {
+              "code": "med-m6-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: He said he would share the final notes by evening.",
+              "speech_text": "He said he would share the final notes by evening.",
+              "options": [],
+              "correct_answer": "He said he would share the final notes by evening",
+              "explanation": "Natural workplace summary of a promise."
+            },
+            {
+              "code": "med-m6-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "evening",
+                "notes",
+                "share",
+                "he",
+                "said",
+                "by",
+                "the",
+                "He",
+                "final",
+                "would"
+              ],
+              "correct_answer": "He said he would share the final notes by evening",
+              "accepted_answers": [
+                "He said he would share the final notes by evening."
+              ],
+              "explanation": "Correct order: He said he would share the final notes by evening."
+            }
+          ]
+        },
+        {
+          "code": "med-m6-l3",
+          "order": 3,
+          "title": "Phrasal Verbs for Daily Work",
+          "lesson_type": "vocabulary",
+          "xp_reward": 18,
+          "summary": "Use set up, put off, catch up, run out of, and figure out naturally.",
+          "content": {
+            "explanation": "Intermediate fluency relies heavily on everyday phrasal verbs rather than overly stiff formal words.",
+            "examples": [
+              "Let's set up a quick call.",
+              "We had to put off the trip.",
+              "Let's catch up over coffee."
+            ],
+            "vocabulary": [
+              {
+                "term": "put off",
+                "meaning": "Postpone to a later time",
+                "example": "Don't put off important tasks."
+              },
+              {
+                "term": "figure out",
+                "meaning": "Understand or solve something",
+                "example": "We'll figure out the error."
+              },
+              {
+                "term": "run out of",
+                "meaning": "Have none left",
+                "example": "We ran out of time."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m6-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does 'put off' mean?",
+              "options": [
+                "Postpone",
+                "Celebrate",
+                "Complete early"
+              ],
+              "correct_answer": "Postpone",
+              "explanation": "To put something off is to delay it."
+            },
+            {
+              "code": "med-m6-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: We ___ out of time during the Q&A.",
+              "options": [],
+              "correct_answer": "ran",
+              "accepted_answers": [
+                "run"
+              ],
+              "explanation": "'Run out of' means use up completely."
+            },
+            {
+              "code": "med-m6-l3-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which means 'solve or understand'?",
+              "options": [
+                "figure out",
+                "break down",
+                "drop off"
+              ],
+              "correct_answer": "figure out",
+              "explanation": "'Figure out' means find the answer."
+            },
+            {
+              "code": "med-m6-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Choose the right phrase: Let's ___ a meeting for Monday.",
+              "options": [
+                "set up",
+                "put up",
+                "run up"
+              ],
+              "correct_answer": "set up",
+              "explanation": "'Set up' means arrange or schedule."
+            },
+            {
+              "code": "med-m6-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Let us set up a quick call to catch up.",
+              "speech_text": "Let us set up a quick call to catch up.",
+              "options": [],
+              "correct_answer": "Let us set up a quick call to catch up",
+              "accepted_answers": [
+                "Let's set up a quick call to catch up"
+              ],
+              "explanation": "Two high-frequency phrasal verbs in one sentence."
+            },
+            {
+              "code": "med-m6-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Give me an hour and I will figure out the problem.",
+              "speech_text": "Give me an hour and I will figure out the problem.",
+              "options": [],
+              "correct_answer": "Give me an hour and I will figure out the problem",
+              "explanation": "Link 'figure out' smoothly."
+            },
+            {
+              "code": "med-m6-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "Let's",
+                "set",
+                "a",
+                "call",
+                "up",
+                "quick"
+              ],
+              "correct_answer": "Let's set up a quick call",
+              "accepted_answers": [
+                "Let's set up a quick call."
+              ],
+              "explanation": "Correct order: Let's set up a quick call."
+            },
+            {
+              "code": "med-m6-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"put off\": \"Postpone to a later time\", \"figure out\": \"Understand or solve something\", \"run out of\": \"Have none left\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "put off",
+                    "right": "Postpone to a later time"
+                  },
+                  {
+                    "left": "figure out",
+                    "right": "Understand or solve something"
+                  },
+                  {
+                    "left": "run out of",
+                    "right": "Have none left"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "med-m6-l4",
+          "order": 4,
+          "title": "Mid-Level News Briefing",
+          "lesson_type": "listening",
+          "xp_reward": 20,
+          "summary": "Combine passive voice, reported speech, and phrasal verbs in a news update.",
+          "content": {
+            "explanation": "Listen for the core fact first (what changed), then the source ('officials said'), and the future impact.",
+            "dialogue": [
+              {
+                "speaker": "Anchor",
+                "line": "A new metro extension was opened this morning to reduce airport traffic."
+              },
+              {
+                "speaker": "Reporter",
+                "line": "Officials said travel time could drop by twenty minutes during peak hours. Over fifty thousand riders are expected to use the line daily."
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "peak hours",
+                "meaning": "Busiest travel times of the day",
+                "example": "Traffic doubles during peak hours."
+              },
+              {
+                "term": "expected to",
+                "meaning": "Predicted to happen",
+                "example": "Sales are expected to grow."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "med-m6-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Why was the metro extension opened?",
+              "options": [
+                "For weekend concerts",
+                "To reduce airport traffic",
+                "To replace buses entirely"
+              ],
+              "correct_answer": "To reduce airport traffic",
+              "explanation": "Stated directly by the anchor."
+            },
+            {
+              "code": "med-m6-l4-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Travel time could drop by ___ minutes during peak hours.",
+              "options": [],
+              "correct_answer": "twenty",
+              "accepted_answers": [
+                "20"
+              ],
+              "explanation": "The reporter mentioned twenty minutes."
+            },
+            {
+              "code": "med-m6-l4-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "What are 'peak hours'?",
+              "options": [
+                "Quiet midnight hours",
+                "The busiest times of the day",
+                "Public holidays"
+              ],
+              "correct_answer": "The busiest times of the day",
+              "explanation": "Rush hours in the morning and evening."
+            },
+            {
+              "code": "med-m6-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which structure is 'was opened'?",
+              "options": [
+                "Active simple past",
+                "Passive simple past",
+                "Present perfect"
+              ],
+              "correct_answer": "Passive simple past",
+              "explanation": "'Was + past participle' focuses on the line."
+            },
+            {
+              "code": "med-m6-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Over fifty thousand riders are expected to use it daily.",
+              "speech_text": "Over fifty thousand riders are expected to use it daily.",
+              "options": [],
+              "correct_answer": "Over fifty thousand riders are expected to use it daily",
+              "accepted_answers": [
+                "Over 50000 riders are expected to use it daily",
+                "Over 50,000 riders are expected to use it daily"
+              ],
+              "explanation": "News-style passive projection."
+            },
+            {
+              "code": "med-m6-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: The new route is expected to ease congestion during peak hours.",
+              "speech_text": "The new route is expected to ease congestion during peak hours.",
+              "options": [],
+              "correct_answer": "The new route is expected to ease congestion during peak hours",
+              "explanation": "Clear stress on 'congestion' and 'peak hours'."
+            },
+            {
+              "code": "med-m6-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "The",
+                "ease",
+                "peak",
+                "during",
+                "route",
+                "expected",
+                "is",
+                "new",
+                "congestion",
+                "hours",
+                "to"
+              ],
+              "correct_answer": "The new route is expected to ease congestion during peak hours",
+              "accepted_answers": [
+                "The new route is expected to ease congestion during peak hours."
+              ],
+              "explanation": "Correct order: The new route is expected to ease congestion during peak hours."
+            },
+            {
+              "code": "med-m6-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"peak hours\": \"Busiest travel times of the day\", \"expected to\": \"Predicted to happen\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "peak hours",
+                    "right": "Busiest travel times of the day"
+                  },
+                  {
+                    "left": "expected to",
+                    "right": "Predicted to happen"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,8 @@ QUESTION_TYPE_CHOICES = [
     ('fill_blank', 'Fill in the Blank'),
     ('speaking', 'Speaking'),
     ('listening', 'Listening'),
+    ('word_order', 'Word Order'),
+    ('matching', 'Matching Pairs'),
 ]
 
 
@@ -38,6 +40,12 @@ class User(models.Model):
         default='beginner',
     )
     xp = models.PositiveIntegerField(default=0)
+    daily_xp_goal = models.PositiveIntegerField(default=30)
+    current_streak = models.PositiveIntegerField(default=0)
+    longest_streak = models.PositiveIntegerField(default=0)
+    last_active_date = models.DateField(null=True, blank=True)
+    placement_unlocked_level = models.CharField(max_length=20, blank=True, default='')
+    pin_hash = models.CharField(max_length=128, blank=True, default='')
     token = models.CharField(max_length=64, unique=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -77,6 +85,7 @@ class Lesson(models.Model):
         related_name='lessons',
     )
     title = models.CharField(max_length=255)
+    code = models.SlugField(max_length=120, unique=True, null=True, blank=True)
     lesson_type = models.CharField(
         max_length=20,
         choices=LESSON_TYPE_CHOICES,
@@ -108,9 +117,13 @@ class Exercise(models.Model):
         choices=QUESTION_TYPE_CHOICES,
         default='mcq',
     )
+    code = models.SlugField(max_length=150, unique=True, null=True, blank=True)
     prompt = models.TextField()
+    speech_text = models.TextField(blank=True)
     options = models.JSONField(default=list, blank=True)
     correct_answer = models.CharField(max_length=255)
+    accepted_answers = models.JSONField(default=list, blank=True)
+    metadata = models.JSONField(default=dict, blank=True)
     explanation = models.TextField(blank=True)
     order = models.PositiveIntegerField(default=1)
 
@@ -143,4 +156,49 @@ class UserLessonProgress(models.Model):
     class Meta:
         app_label = 'english_app'
         unique_together = ('user', 'lesson')
+
+
+class UserDailyActivity(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='daily_activities',
+    )
+    date = models.DateField(db_index=True)
+    xp_earned = models.PositiveIntegerField(default=0)
+    lessons_completed = models.PositiveIntegerField(default=0)
+    exercises_completed = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        app_label = 'english_app'
+        unique_together = ('user', 'date')
+        ordering = ['-date']
+
+    def __str__(self):
+        return f'{self.user.mobile} @ {self.date} ({self.xp_earned} XP)'
+
+
+class UserMistake(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='mistakes',
+    )
+    exercise = models.ForeignKey(
+        Exercise,
+        on_delete=models.CASCADE,
+        related_name='user_mistakes',
+    )
+    last_wrong_answer = models.TextField(blank=True)
+    wrong_count = models.PositiveIntegerField(default=1)
+    mastered = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        app_label = 'english_app'
+        unique_together = ('user', 'exercise')
+        ordering = ['mastered', '-updated_at']
+
+    def __str__(self):
+        return f'{self.user.mobile} - {self.exercise_id} (x{self.wrong_count})'
 

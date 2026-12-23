@@ -1,209 +1,263 @@
-from django.core.management.base import BaseCommand
+import json
+from pathlib import Path
 
-from projects.english_app.models import Exercise, Lesson, Module
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
+
+from projects.english_app.models import (
+    Exercise,
+    LESSON_TYPE_CHOICES,
+    Lesson,
+    Module,
+    QUESTION_TYPE_CHOICES,
+)
+
+LEVEL_FILES = (
+    ('beginner', 'beginner.json'),
+    ('medium', 'medium.json'),
+    ('expert', 'expert.json'),
+)
+
+VALID_LESSON_TYPES = {choice[0] for choice in LESSON_TYPE_CHOICES}
+VALID_QUESTION_TYPES = {choice[0] for choice in QUESTION_TYPE_CHOICES}
+DEFAULT_XP_BY_LEVEL = {
+    'beginner': 10,
+    'medium': 15,
+    'expert': 20,
+}
+
+
+def load_seed_modules(seed_dir=None):
+    base_dir = Path(seed_dir) if seed_dir else Path(__file__).resolve().parents[2] / 'seed_data'
+    all_modules = []
+    for level, filename in LEVEL_FILES:
+        file_path = base_dir / filename
+        if not file_path.exists():
+            raise CommandError(f'Missing seed data file: {file_path}')
+        try:
+            payload = json.loads(file_path.read_text(encoding='utf-8'))
+        except json.JSONDecodeError as exc:
+            raise CommandError(f'Invalid JSON in {file_path}: {exc}') from exc
+
+        modules = payload.get('modules')
+        if not isinstance(modules, list) or not modules:
+            raise CommandError(f'{file_path} must contain a non-empty "modules" list')
+
+        for module in modules:
+            module_level = module.get('level', level)
+            if module_level != level:
+                raise CommandError(
+                    f'Module "{module.get("slug")}" in {filename} has mismatched level "{module_level}"'
+                )
+            module['level'] = level
+            all_modules.append(module)
+    return all_modules
+
+
+def validate_seed_modules(modules):
+    seen_module_slugs = set()
+    seen_lesson_codes = set()
+    seen_exercise_codes = set()
+
+    for module in modules:
+        slug = str(module.get('slug', '')).strip()
+        if not slug:
+            raise CommandError(f'Module missing slug: {module}')
+        if slug in seen_module_slugs:
+            raise CommandError(f'Duplicate module slug: {slug}')
+        seen_module_slugs.add(slug)
+
+        if not module.get('title'):
+            raise CommandError(f'Module "{slug}" missing title')
+
+        lessons = module.get('lessons')
+        if not isinstance(lessons, list) or not lessons:
+            raise CommandError(f'Module "{slug}" must define a non-empty "lessons" list')
+
+        for lesson_order, lesson in enumerate(lessons, 1):
+            code = str(lesson.get('code', '')).strip()
+            if not code:
+                raise CommandError(f'Lesson #{lesson_order} in module "{slug}" missing code')
+            if code in seen_lesson_codes:
+                raise CommandError(f'Duplicate lesson code: {code}')
+            seen_lesson_codes.add(code)
+
+            lesson_type = lesson.get('lesson_type', 'grammar')
+            if lesson_type not in VALID_LESSON_TYPES:
+                raise CommandError(f'Lesson "{code}" has invalid lesson_type "{lesson_type}"')
+
+            content = lesson.get('content', {})
+            if not isinstance(content, dict):
+                raise CommandError(f'Lesson "{code}" content must be an object')
+            if lesson_type == 'reading' and not str(content.get('passage', '')).strip():
+                raise CommandError(f'Reading lesson "{code}" must include content.passage')
+
+            exercises = lesson.get('exercises')
+            if not isinstance(exercises, list) or not exercises:
+                raise CommandError(f'Lesson "{code}" must define a non-empty "exercises" list')
+
+            has_listening = False
+            has_speaking = False
+            for ex_order, ex in enumerate(exercises, 1):
+                ex_code = str(ex.get('code', '')).strip()
+                if not ex_code:
+                    raise CommandError(f'Exercise #{ex_order} in lesson "{code}" missing code')
+                if ex_code in seen_exercise_codes:
+                    raise CommandError(f'Duplicate exercise code: {ex_code}')
+                seen_exercise_codes.add(ex_code)
+
+                q_type = ex.get('question_type', 'mcq')
+                if q_type not in VALID_QUESTION_TYPES:
+                    raise CommandError(f'Exercise "{ex_code}" has invalid question_type "{q_type}"')
+                if q_type == 'listening':
+                    has_listening = True
+                if q_type == 'speaking':
+                    has_speaking = True
+
+                prompt = str(ex.get('prompt', '')).strip()
+                answer = str(ex.get('correct_answer', '')).strip()
+                if not prompt:
+                    raise CommandError(f'Exercise "{ex_code}" missing prompt')
+                if not answer:
+                    raise CommandError(f'Exercise "{ex_code}" missing correct_answer')
+
+                options = ex.get('options', [])
+                if not isinstance(options, list):
+                    raise CommandError(f'Exercise "{ex_code}" options must be a list')
+                metadata = ex.get('metadata', {})
+                if not isinstance(metadata, dict):
+                    raise CommandError(f'Exercise "{ex_code}" metadata must be an object')
+
+                if q_type == 'mcq' and not options:
+                    raise CommandError(f'MCQ exercise "{ex_code}" must have non-empty options')
+                if q_type == 'word_order' and len(options) < 2:
+                    raise CommandError(f'word_order exercise "{ex_code}" must have at least 2 word chips in options')
+                if q_type == 'matching':
+                    pairs = metadata.get('pairs')
+                    if not isinstance(pairs, list) or len(pairs) < 2:
+                        raise CommandError(f'matching exercise "{ex_code}" must define at least 2 metadata.pairs')
+                    for pair in pairs:
+                        if not isinstance(pair, dict) or not str(pair.get('left', '')).strip() or not str(pair.get('right', '')).strip():
+                            raise CommandError(f'matching exercise "{ex_code}" has invalid pair {pair}')
+                if q_type in ('mcq', 'fill_blank') and options and answer not in options:
+                    raise CommandError(
+                        f'Exercise "{ex_code}" correct_answer "{answer}" is not in options {options}'
+                    )
+
+                accepted = ex.get('accepted_answers', [])
+                if not isinstance(accepted, list):
+                    raise CommandError(f'Exercise "{ex_code}" accepted_answers must be a list')
+
+            if not has_listening:
+                raise CommandError(f'Lesson "{code}" must include at least one listening exercise')
+            if not has_speaking:
+                raise CommandError(f'Lesson "{code}" must include at least one speaking exercise')
 
 
 class Command(BaseCommand):
-    help = 'Seed starter English learning content'
+    help = 'Seed English learning curriculum from JSON files in seed_data/'
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            '--dry-run',
+            action='store_true',
+            help='Validate seed JSON files without modifying the database.',
+        )
 
     def handle(self, *args, **options):
-        curriculum = [
-            ('beginner', 1, 'Greetings & Everyday Basics', 'greetings-everyday-basics',
-             'Essential greetings and polite phrases for daily conversations.',
-             [
-                 ('Common Greetings & Polite Phrases', 'vocabulary',
-                  'Learn how to greet people and use simple polite expressions.',
-                  {'explanation': 'Use greetings that match the time and formality of the conversation.', 'examples': ['Good morning', 'Please', 'Thank you']},
-                  [
-                      ('mcq', 'Which greeting is appropriate in the morning?', ['Good night', 'Good morning', 'Goodbye'], 'Good morning', 'Good morning is used in the morning.', 1),
-                      ('fill_blank', 'Complete the polite phrase: ___ you.', ['Thank', 'Please', 'Sorry'], 'Thank', 'Thank you expresses gratitude.', 2),
-                      ('mcq', 'What does "How are you?" ask?', ['A name', 'A person\'s wellbeing', 'A location'], 'A person\'s wellbeing', 'The question asks how someone feels.', 3),
-                  ]),
-                 ('Subject Pronouns & To Be', 'grammar',
-                  'Use I, you, he, she, it, we, and they with am, is, and are.',
-                  {'explanation': 'Use am with I, is with he/she/it, and are with you/we/they.', 'examples': ['I am ready.', 'She is happy.', 'They are home.']},
-                  [
-                      ('fill_blank', 'Complete: I ___ ready.', ['am', 'is', 'are'], 'am', 'Use am with I.', 1),
-                      ('mcq', 'Choose the correct form: She ___ a teacher.', ['am', 'is', 'are'], 'is', 'Use is with she.', 2),
-                      ('mcq', 'Choose the correct form: We ___ friends.', ['am', 'is', 'are'], 'are', 'Use are with we.', 3),
-                  ]),
-             ]),
-            ('beginner', 2, 'Daily Routine & Simple Present', 'daily-routine-simple-present',
-             'Describe habits, routines, and a typical day.',
-             [
-                 ('Simple Present Tense', 'grammar',
-                  'Use simple present verbs for habits and facts.',
-                  {'explanation': 'Add -s or -es to many verbs with he, she, or it.', 'examples': ['I wake up early.', 'She works from home.']},
-                  [
-                      ('mcq', 'Choose the correct verb: He ___ coffee every morning.', ['drink', 'drinks', 'drinking'], 'drinks', 'Use drinks with he.', 1),
-                      ('fill_blank', 'Complete: They ___ to the park on Sundays.', ['go', 'goes'], 'go', 'Use go with they.', 2),
-                      ('mcq', 'Which sentence describes a habit?', ['I am walking now.', 'I walk every day.', 'I walked yesterday.'], 'I walk every day.', 'Every day signals a simple-present habit.', 3),
-                  ]),
-                 ('A Day in the Life', 'reading',
-                  'Read a short routine and answer comprehension questions.',
-                  {'explanation': 'Look for time markers and repeated activities to understand a routine.', 'examples': ['At 7 AM, Mia wakes up.', 'In the evening, she reads.']},
-                  [
-                      ('mcq', 'What does Mia do at 7 AM?', ['She sleeps.', 'She wakes up.', 'She goes to bed.'], 'She wakes up.', 'The passage says she wakes up at 7 AM.', 1),
-                      ('fill_blank', 'Mia reads in the ___.', ['morning', 'evening', 'afternoon'], 'evening', 'The routine places reading in the evening.', 2),
-                  ]),
-             ]),
-            ('medium', 1, 'Past & Future Storytelling', 'past-future-storytelling',
-             'Tell stories about past experiences and future plans.',
-             [
-                 ('Simple Past vs Present Perfect', 'grammar',
-                  'Choose between finished past actions and life experiences.',
-                  {'explanation': 'Use simple past for a specific past time and present perfect for unspecified experience.', 'examples': ['I visited Paris in 2024.', 'I have visited Paris.']},
-                  [
-                      ('mcq', 'Which uses a specific past time?', ['I have seen it.', 'I saw it yesterday.', 'I have never seen it.'], 'I saw it yesterday.', 'Yesterday requires simple past.', 1),
-                      ('mcq', 'Which is suitable for a life experience?', ['I went to Tokyo.', 'I go to Tokyo.', 'I have been to Tokyo.'], 'I have been to Tokyo.', 'Present perfect describes experience without a specific time.', 2),
-                      ('fill_blank', 'Complete: She ___ Japan twice.', ['has visited', 'visited'], 'has visited', 'Present perfect works for a repeated experience.', 3),
-                  ]),
-                 ('Talking About Weekend Plans', 'practice',
-                  'Use going to and will to discuss plans and predictions.',
-                  {'explanation': 'Going to is common for prior plans; will is common for decisions made now or predictions.', 'examples': ['I am going to visit my cousin.', 'I will call you.']},
-                  [
-                      ('mcq', 'Which sentence describes an already-made plan?', ['I will buy lunch.', 'I am going to visit a museum.', 'It will rain.'], 'I am going to visit a museum.', 'Going to introduces a planned intention.', 1),
-                      ('fill_blank', 'Complete: I just decided, so I ___ call now.', ['am going to', 'will'], 'will', 'Will fits a decision made at the moment.', 2),
-                  ]),
-             ]),
-            ('medium', 2, 'Workplace & Travel Communication', 'workplace-travel-communication',
-             'Use clear vocabulary for meetings, travel, and requests.',
-             [
-                 ('Office & Meeting Expressions', 'vocabulary',
-                  'Use useful language for workplace meetings.',
-                  {'explanation': 'Professional phrases should be direct, polite, and action-focused.', 'examples': ['Could you clarify that?', 'Let us move to the next item.']},
-                  [
-                      ('mcq', 'Which phrase asks for clarification politely?', ['Could you explain that again?', 'Do it again.', 'I do not understand.'], 'Could you explain that again?', 'It is polite and clear.', 1),
-                      ('fill_blank', 'The meeting ___ at 10 AM.', ['starts', 'starting'], 'starts', 'Use the present tense for a scheduled event.', 2),
-                      ('mcq', 'What is an agenda?', ['A meeting plan', 'A vacation list', 'A payment'], 'A meeting plan', 'An agenda lists meeting topics.', 3),
-                  ]),
-                 ('Polite Requests & Email Etiquette', 'reading',
-                  'Write and interpret clear, courteous workplace messages.',
-                  {'explanation': 'A polite request includes context, a clear action, and a courteous closing.', 'examples': ['Could you send the report by Friday?', 'Thank you for your help.']},
-                  [
-                      ('mcq', 'Which closing is appropriate for a formal email?', ['Yours sincerely', 'See ya', 'Later'], 'Yours sincerely', 'It is standard for formal correspondence.', 1),
-                      ('fill_blank', 'The strongest polite request is: ___ you send the file today?', ['Could', 'Do'], 'Could', 'Could makes the request more courteous.', 2),
-                  ]),
-             ]),
-            ('expert', 1, 'Idioms, Phrasal Verbs & Nuance', 'idioms-phrasal-verbs-nuance',
-             'Understand nuanced expressions and conditional language.',
-             [
-                 ('High-Impact Phrasal Verbs', 'vocabulary',
-                  'Interpret and use common high-impact phrasal verbs.',
-                  {'explanation': 'Phrasal verbs may change meaning according to context and particle.', 'examples': ['carry out', 'look into', 'follow up']},
-                  [
-                      ('mcq', 'What does "look into" mean?', ['Ignore', 'Investigate', 'Close'], 'Investigate', 'To look into something means to investigate it.', 1),
-                      ('fill_blank', 'Please ___ the issue and report back.', ['look into', 'look after'], 'look into', 'Look into means investigate.', 2),
-                      ('mcq', 'What does "carry out" mean?', ['Perform', 'Leave', 'Cancel'], 'Perform', 'Carry out means complete or perform an action.', 3),
-                  ]),
-                 ('Conditionals & Subjunctive Mood', 'grammar',
-                  'Express hypotheses and formal recommendations.',
-                  {'explanation': 'Mixed conditional structures distinguish hypothetical conditions and outcomes.', 'examples': ['If I were you, I would wait.', 'If he had prepared, he would succeed.']},
-                  [
-                      ('mcq', 'Which sentence uses the subjunctive mood?', ['If I am you.', 'If I were you.', 'If I was you.'], 'If I were you.', 'Were is used in the traditional conditional/subjunctive construction.', 1),
-                      ('fill_blank', 'If she ___ prepared, the interview would be easier.', ['had', 'has'], 'had', 'Had prepares a past unreal condition.', 2),
-                  ]),
-             ]),
-            ('expert', 2, 'Persuasive & Executive Communication', 'persuasive-executive-communication',
-             'Build arguments, diplomatically challenge ideas, and communicate precisely.',
-             [
-                 ('Structuring Arguments & Tone', 'reading',
-                  'Use evidence and executive tone to persuade.',
-                  {'explanation': 'State the claim, support it with evidence, and explain the implication.', 'examples': ['We recommend...', 'The evidence suggests...']},
-                  [
-                      ('mcq', 'What should follow a clear claim?', ['Evidence', 'Silence', 'A joke'], 'Evidence', 'Evidence supports the claim.', 1),
-                      ('fill_blank', 'The data ___ further review before the launch.', ['supports', 'support'], 'supports', 'The singular subject data in this context takes supports.', 2),
-                      ('mcq', 'Which tone is most executive?', ['It might perhaps maybe work.', 'The evidence supports proceeding with phase one.', 'We guess this is okay.'], 'The evidence supports proceeding with phase one.', 'It is concise and evidence-based.', 3),
-                  ]),
-                 ('Hedging, Diplomacy & Precision', 'practice',
-                  'Soften claims without reducing clarity.',
-                  {'explanation': 'Use measured qualifiers such as tends to, appears to, and may indicate.', 'examples': ['The data appear to suggest...', 'We may need to reconsider.']},
-                  [
-                      ('mcq', 'Which sentence expresses a diplomatic concern?', ['This will fail.', 'It appears the timeline may need revision.', 'Fix it now.'], 'It appears the timeline may need revision.', 'It is measured and diplomatic.', 1),
-                      ('fill_blank', 'The results ___ to indicate a trend.', ['appear', 'appears'], 'appear', 'Results is plural, so use appear.', 2),
-                  ]),
-             ]),
-        ]
+        modules = load_seed_modules()
+        validate_seed_modules(modules)
 
-        module_count = 0
-        lesson_count = 0
-        exercise_count = 0
+        total_modules = len(modules)
+        total_lessons = sum(len(m['lessons']) for m in modules)
+        total_exercises = sum(len(l['exercises']) for m in modules for l in m['lessons'])
 
-        for level, order, title, slug, description, lessons in curriculum:
-            module, _ = Module.objects.update_or_create(
-                slug=slug,
-                defaults={
-                    'level': level,
-                    'title': title,
-                    'description': description,
-                    'order': order,
-                    'is_active': True,
-                },
-            )
-            module_count += 1
+        if options['dry_run']:
+            self.stdout.write(self.style.SUCCESS(
+                f'Validated {total_modules} modules, {total_lessons} lessons, and {total_exercises} exercises (dry run).'
+            ))
+            return
 
-            for lesson_order, (lesson_title, lesson_type, summary, content, exercises) in enumerate(lessons, 1):
-                lesson, _ = Lesson.objects.update_or_create(
-                    module=module,
-                    order=lesson_order,
+        with transaction.atomic():
+            for module_data in modules:
+                level = module_data['level']
+                module, _ = Module.objects.update_or_create(
+                    slug=module_data['slug'],
                     defaults={
-                        'title': lesson_title,
-                        'lesson_type': lesson_type,
-                        'summary': summary,
-                        'content': content,
-                        'xp_reward': 10,
+                        'level': level,
+                        'title': module_data['title'],
+                        'description': module_data.get('description', ''),
+                        'order': module_data['order'],
                         'is_active': True,
                     },
                 )
-                lesson_count += 1
 
-                for exercise_type, prompt, options, answer, explanation, exercise_order in exercises:
-                    Exercise.objects.update_or_create(
-                        lesson=lesson,
-                        order=exercise_order,
-                        defaults={
-                            'question_type': exercise_type,
-                            'prompt': prompt,
-                            'options': options,
-                            'correct_answer': answer,
-                            'explanation': explanation,
-                        },
-                    )
-                    exercise_count += 1
+                for lesson_order, lesson_data in enumerate(module_data['lessons'], 1):
+                    lesson_code = lesson_data['code']
+                    lesson_defaults = {
+                        'module': module,
+                        'title': lesson_data['title'],
+                        'lesson_type': lesson_data.get('lesson_type', 'grammar'),
+                        'summary': lesson_data.get('summary', ''),
+                        'content': lesson_data.get('content', {}),
+                        'order': lesson_data.get('order', lesson_order),
+                        'xp_reward': lesson_data.get('xp_reward', DEFAULT_XP_BY_LEVEL[level]),
+                        'is_active': True,
+                    }
+                    lesson = Lesson.objects.filter(code=lesson_code).first()
+                    if lesson is None:
+                        legacy_lesson = Lesson.objects.filter(
+                            module=module,
+                            order=lesson_defaults['order'],
+                            code__isnull=True,
+                        ).first()
+                        if legacy_lesson is not None:
+                            legacy_lesson.code = lesson_code
+                            for field, value in lesson_defaults.items():
+                                setattr(legacy_lesson, field, value)
+                            legacy_lesson.save()
+                            lesson = legacy_lesson
+                        else:
+                            lesson = Lesson.objects.create(code=lesson_code, **lesson_defaults)
+                    else:
+                        for field, value in lesson_defaults.items():
+                            setattr(lesson, field, value)
+                        lesson.save()
 
-        for level in ('beginner', 'medium', 'expert'):
-            first_lesson = (
-                Lesson.objects.filter(module__level=level, is_active=True)
-                .order_by('module__order', 'order', 'id')
-                .first()
-            )
-            if first_lesson is None:
-                continue
-
-            listening, _ = Exercise.objects.update_or_create(
-                lesson=first_lesson,
-                order=4,
-                defaults={
-                    'question_type': 'listening',
-                    'prompt': 'Listen and repeat: Good communication builds confidence.',
-                    'options': [],
-                    'correct_answer': 'Good communication builds confidence',
-                    'explanation': 'Listen for each word and repeat the sentence clearly.',
-                },
-            )
-            speaking, _ = Exercise.objects.update_or_create(
-                lesson=first_lesson,
-                order=5,
-                defaults={
-                    'question_type': 'speaking',
-                    'prompt': 'Say: Good communication builds confidence.',
-                    'options': [],
-                    'correct_answer': 'Good communication builds confidence',
-                    'explanation': 'Speak at a natural pace and include every key word.',
-                },
-            )
-            exercise_count += 2
+                    for ex_order, ex_data in enumerate(lesson_data['exercises'], 1):
+                        ex_code = ex_data['code']
+                        ex_defaults = {
+                            'lesson': lesson,
+                            'question_type': ex_data['question_type'],
+                            'prompt': ex_data['prompt'],
+                            'speech_text': ex_data.get('speech_text', ''),
+                            'options': ex_data.get('options', []),
+                            'correct_answer': ex_data['correct_answer'],
+                            'accepted_answers': ex_data.get('accepted_answers', []),
+                            'metadata': ex_data.get('metadata', {}),
+                            'explanation': ex_data.get('explanation', ''),
+                            'order': ex_data.get('order', ex_order),
+                        }
+                        exercise = Exercise.objects.filter(code=ex_code).first()
+                        if exercise is None:
+                            legacy_ex = Exercise.objects.filter(
+                                lesson=lesson,
+                                order=ex_defaults['order'],
+                                code__isnull=True,
+                            ).first()
+                            if legacy_ex is not None:
+                                legacy_ex.code = ex_code
+                                for field, value in ex_defaults.items():
+                                    setattr(legacy_ex, field, value)
+                                legacy_ex.save()
+                                exercise = legacy_ex
+                            else:
+                                Exercise.objects.create(code=ex_code, **ex_defaults)
+                        else:
+                            for field, value in ex_defaults.items():
+                                setattr(exercise, field, value)
+                            exercise.save()
 
         self.stdout.write(self.style.SUCCESS(
-            f'Seeded {module_count} modules, {lesson_count} lessons, and {exercise_count} exercises.'
+            f'Seeded {total_modules} modules, {total_lessons} lessons, and {total_exercises} exercises.'
         ))

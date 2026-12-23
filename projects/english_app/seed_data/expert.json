@@ -1,0 +1,3401 @@
+{
+  "modules": [
+    {
+      "level": "expert",
+      "order": 1,
+      "slug": "idioms-phrasal-verbs-nuance",
+      "title": "Idioms, Phrasal Verbs & Nuance",
+      "description": "Use high-impact phrasal verbs, idioms, and subtle conditional structures accurately.",
+      "lessons": [
+        {
+          "code": "exp-m1-l1",
+          "order": 1,
+          "title": "High-Impact Phrasal Verbs",
+          "lesson_type": "vocabulary",
+          "xp_reward": 20,
+          "summary": "Master precision phrasal verbs common in leadership and analysis.",
+          "content": {
+            "explanation": "Small particles completely alter meaning: look into (investigate), look after (care for), look forward to (anticipate).",
+            "examples": [
+              "We will look into the discrepancy immediately.",
+              "The team carried out a thorough audit.",
+              "Let's bring up that concern on Friday."
+            ],
+            "vocabulary": [
+              {
+                "term": "look into",
+                "meaning": "Investigate carefully",
+                "example": "I'll look into the failed payment."
+              },
+              {
+                "term": "carry out",
+                "meaning": "Execute or perform",
+                "example": "They carried out a survey."
+              },
+              {
+                "term": "rule out",
+                "meaning": "Eliminate as a possibility",
+                "example": "We can't rule out a delay."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m1-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does 'look into' mean?",
+              "options": [
+                "Ignore",
+                "Investigate",
+                "Cancel"
+              ],
+              "correct_answer": "Investigate",
+              "explanation": "'Look into' means examine or investigate."
+            },
+            {
+              "code": "exp-m1-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Please ___ the discrepancy and report back.",
+              "options": [],
+              "correct_answer": "look into",
+              "accepted_answers": [
+                "investigate"
+              ],
+              "explanation": "Use 'look into' for investigating an issue."
+            },
+            {
+              "code": "exp-m1-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "What does 'carry out' mean?",
+              "options": [
+                "Perform or execute",
+                "Abandon",
+                "Borrow"
+              ],
+              "correct_answer": "Perform or execute",
+              "explanation": "'Carry out' means complete a task or plan."
+            },
+            {
+              "code": "exp-m1-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "If you 'rule out' a cause, you ___ it.",
+              "options": [
+                "Eliminate",
+                "Confirm",
+                "Repeat"
+              ],
+              "correct_answer": "Eliminate",
+              "explanation": "Ruling something out excludes it from consideration."
+            },
+            {
+              "code": "exp-m1-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: We cannot rule out a short delay before launch.",
+              "speech_text": "We cannot rule out a short delay before launch.",
+              "options": [],
+              "correct_answer": "We cannot rule out a short delay before launch",
+              "accepted_answers": [
+                "We can't rule out a short delay before launch"
+              ],
+              "explanation": "Measured executive phrasing for risk."
+            },
+            {
+              "code": "exp-m1-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Our team will carry out a full review and look into the root cause.",
+              "speech_text": "Our team will carry out a full review and look into the root cause.",
+              "options": [],
+              "correct_answer": "Our team will carry out a full review and look into the root cause",
+              "explanation": "Fluent pairing of two advanced phrasal verbs."
+            },
+            {
+              "code": "exp-m1-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "look",
+                "the",
+                "discrepancy",
+                "We",
+                "into",
+                "will",
+                "immediately"
+              ],
+              "correct_answer": "We will look into the discrepancy immediately",
+              "accepted_answers": [
+                "We will look into the discrepancy immediately."
+              ],
+              "explanation": "Correct order: We will look into the discrepancy immediately."
+            },
+            {
+              "code": "exp-m1-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"look into\": \"Investigate carefully\", \"carry out\": \"Execute or perform\", \"rule out\": \"Eliminate as a possibility\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "look into",
+                    "right": "Investigate carefully"
+                  },
+                  {
+                    "left": "carry out",
+                    "right": "Execute or perform"
+                  },
+                  {
+                    "left": "rule out",
+                    "right": "Eliminate as a possibility"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m1-l2",
+          "order": 2,
+          "title": "Conditionals & Subjunctive Mood",
+          "lesson_type": "grammar",
+          "xp_reward": 20,
+          "summary": "Express hypothetical scenarios, regrets, and formal recommendations.",
+          "content": {
+            "explanation": "Use second conditional for unlikely present situations (If I were..., I would...), third conditional for past regrets (If he had..., he would have...), and the mandative subjunctive (recommend that he submit).",
+            "examples": [
+              "If I were leading the rollout, I would phase it gradually.",
+              "Had we tested earlier, we would have caught the flaw.",
+              "The board requested that she attend the briefing."
+            ],
+            "vocabulary": [
+              {
+                "term": "subjunctive",
+                "meaning": "Base verb used in formal recommendations (that he be / go)",
+                "example": "It is essential that he be informed."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m1-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence uses the traditional subjunctive mood?",
+              "options": [
+                "If I am you, I'd wait.",
+                "If I were you, I would wait.",
+                "If I was you, I wait."
+              ],
+              "correct_answer": "If I were you, I would wait.",
+              "explanation": "Use 'were' for hypothetical subjunctive conditions."
+            },
+            {
+              "code": "exp-m1-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: If she ___ prepared earlier, the interview would have gone smoothly.",
+              "options": [],
+              "correct_answer": "had",
+              "explanation": "Third conditional uses 'had + past participle'."
+            },
+            {
+              "code": "exp-m1-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Choose the formal subjunctive sentence:",
+              "options": [
+                "We recommend that he submits early.",
+                "We recommend that he submit early.",
+                "We recommend that he submitted early."
+              ],
+              "correct_answer": "We recommend that he submit early.",
+              "explanation": "After verbs like 'recommend', formal English uses the bare infinitive 'submit'."
+            },
+            {
+              "code": "exp-m1-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'Had we known...' mean?",
+              "options": [
+                "If we had known...",
+                "Now that we know...",
+                "Before we knew..."
+              ],
+              "correct_answer": "If we had known...",
+              "explanation": "Inversion drops 'if' for a polished formal tone."
+            },
+            {
+              "code": "exp-m1-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Had we tested sooner we would have avoided the outage.",
+              "speech_text": "Had we tested sooner, we would have avoided the outage.",
+              "options": [],
+              "correct_answer": "Had we tested sooner we would have avoided the outage",
+              "explanation": "Notice the crisp inverted conditional opening."
+            },
+            {
+              "code": "exp-m1-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: It is crucial that every stakeholder be briefed before Friday.",
+              "speech_text": "It is crucial that every stakeholder be briefed before Friday.",
+              "options": [],
+              "correct_answer": "It is crucial that every stakeholder be briefed before Friday",
+              "explanation": "Subjunctive 'be briefed' gives authoritative formality."
+            },
+            {
+              "code": "exp-m1-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "attend",
+                "briefing",
+                "that",
+                "The",
+                "requested",
+                "board",
+                "the",
+                "she"
+              ],
+              "correct_answer": "The board requested that she attend the briefing",
+              "accepted_answers": [
+                "The board requested that she attend the briefing."
+              ],
+              "explanation": "Correct order: The board requested that she attend the briefing."
+            }
+          ]
+        },
+        {
+          "code": "exp-m1-l3",
+          "order": 3,
+          "title": "Collocations That Sound Native",
+          "lesson_type": "vocabulary",
+          "xp_reward": 20,
+          "summary": "Pair verbs and nouns naturally (reach a consensus, mitigate risk, pose a threat).",
+          "content": {
+            "explanation": "Fluency isn't just big words—it's natural word partnerships. Say 'make a decision' (not 'do'), 'mitigate risk', and 'reach a consensus'.",
+            "examples": [
+              "We need to reach a consensus before noon.",
+              "These safeguards mitigate operational risk."
+            ],
+            "vocabulary": [
+              {
+                "term": "reach a consensus",
+                "meaning": "Arrive at general agreement",
+                "example": "After debate, the team reached a consensus."
+              },
+              {
+                "term": "mitigate risk",
+                "meaning": "Make a risk less severe",
+                "example": "Diversifying suppliers mitigates risk."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m1-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which collocation is most natural?",
+              "options": [
+                "do a consensus",
+                "reach a consensus",
+                "say a consensus"
+              ],
+              "correct_answer": "reach a consensus",
+              "explanation": "We 'reach' or 'build' a consensus."
+            },
+            {
+              "code": "exp-m1-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: We added automated alerts to ___ risk.",
+              "options": [],
+              "correct_answer": "mitigate",
+              "accepted_answers": [
+                "reduce",
+                "lower"
+              ],
+              "explanation": "'Mitigate risk' is the standard executive collocation."
+            },
+            {
+              "code": "exp-m1-l3-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which verb pairs naturally with 'a precedent'?",
+              "options": [
+                "set",
+                "cook",
+                "run"
+              ],
+              "correct_answer": "set",
+              "explanation": "To 'set a precedent' means create an example others follow."
+            },
+            {
+              "code": "exp-m1-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'bear in mind' mean?",
+              "options": [
+                "Forget quickly",
+                "Remember while deciding",
+                "Oppose loudly"
+              ],
+              "correct_answer": "Remember while deciding",
+              "explanation": "'Bear in mind' highlights a key constraint."
+            },
+            {
+              "code": "exp-m1-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Bear in mind that this decision sets a precedent.",
+              "speech_text": "Bear in mind that this decision sets a precedent.",
+              "options": [],
+              "correct_answer": "Bear in mind that this decision sets a precedent",
+              "explanation": "Two idiomatic collocations together."
+            },
+            {
+              "code": "exp-m1-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Our priority is to reach a consensus while mitigating risk.",
+              "speech_text": "Our priority is to reach a consensus while mitigating risk.",
+              "options": [],
+              "correct_answer": "Our priority is to reach a consensus while mitigating risk",
+              "explanation": "Smooth, authoritative rhythm."
+            },
+            {
+              "code": "exp-m1-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "noon",
+                "before",
+                "reach",
+                "a",
+                "We",
+                "need",
+                "to",
+                "consensus"
+              ],
+              "correct_answer": "We need to reach a consensus before noon",
+              "accepted_answers": [
+                "We need to reach a consensus before noon."
+              ],
+              "explanation": "Correct order: We need to reach a consensus before noon."
+            },
+            {
+              "code": "exp-m1-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"reach a consensus\": \"Arrive at general agreement\", \"mitigate risk\": \"Make a risk less severe\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "reach a consensus",
+                    "right": "Arrive at general agreement"
+                  },
+                  {
+                    "left": "mitigate risk",
+                    "right": "Make a risk less severe"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m1-l4",
+          "order": 4,
+          "title": "Reading Nuance in an Editorial",
+          "lesson_type": "reading",
+          "xp_reward": 22,
+          "summary": "Detect irony, subtle caveats, and implied stance in formal prose.",
+          "content": {
+            "explanation": "Advanced readers distinguish what a writer claims outright from what they imply with qualifiers like 'ostensibly' and 'falls short'.",
+            "passage": "While the city's transit overhaul was ostensibly designed to cut commute times, its early rollout tells a more complicated story. Commuters along the northern corridor have indeed shaved ten minutes off their morning ride; yet those in outlying districts now face an extra transfer that negates any gain. Until feeder buses are synchronized with the rail timetable, calling the overhaul an unqualified success remains premature.",
+            "vocabulary": [
+              {
+                "term": "ostensibly",
+                "meaning": "Apparently or supposedly (often hinting doubt)",
+                "example": "It was ostensibly a cost-saving measure."
+              },
+              {
+                "term": "negates",
+                "meaning": "Cancels out the effect of",
+                "example": "The delay negates the earlier savings."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m1-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does 'ostensibly' signal about the author's tone?",
+              "options": [
+                "Unquestioning praise",
+                "Slight skepticism about the stated goal",
+                "Total confusion"
+              ],
+              "correct_answer": "Slight skepticism about the stated goal",
+              "explanation": "'Ostensibly' contrasts stated intent with real outcome."
+            },
+            {
+              "code": "exp-m1-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Who actually benefited so far?",
+              "options": [
+                "Northern corridor commuters",
+                "Outlying district riders",
+                "Freight drivers"
+              ],
+              "correct_answer": "Northern corridor commuters",
+              "explanation": "They saved ten minutes each morning."
+            },
+            {
+              "code": "exp-m1-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Calling the overhaul an unqualified success remains ___.",
+              "options": [],
+              "correct_answer": "premature",
+              "explanation": "Too early to claim full success."
+            },
+            {
+              "code": "exp-m1-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'negates any gain' mean?",
+              "options": [
+                "Doubles the savings",
+                "Cancels out the benefit",
+                "Explains the price"
+              ],
+              "correct_answer": "Cancels out the benefit",
+              "explanation": "The extra transfer erases the time saved."
+            },
+            {
+              "code": "exp-m1-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Calling the rollout an unqualified success remains premature.",
+              "speech_text": "Calling the rollout an unqualified success remains premature.",
+              "options": [],
+              "correct_answer": "Calling the rollout an unqualified success remains premature",
+              "explanation": "Strong editorial judgment without harsh language."
+            },
+            {
+              "code": "exp-m1-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: While progress is visible, the extra transfer negates the gain.",
+              "speech_text": "While progress is visible, the extra transfer negates the gain.",
+              "options": [],
+              "correct_answer": "While progress is visible the extra transfer negates the gain",
+              "explanation": "Pause briefly at the comma to heighten contrast."
+            },
+            {
+              "code": "exp-m1-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "transfer",
+                "the",
+                "extra",
+                "progress",
+                "the",
+                "visible",
+                "negates",
+                "gain",
+                "While",
+                "is"
+              ],
+              "correct_answer": "While progress is visible the extra transfer negates the gain",
+              "accepted_answers": [
+                "While progress is visible, the extra transfer negates the gain."
+              ],
+              "explanation": "Correct order: While progress is visible the extra transfer negates the gain."
+            },
+            {
+              "code": "exp-m1-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"ostensibly\": \"Apparently or supposedly (often hinting doubt)\", \"negates\": \"Cancels out the effect of\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "ostensibly",
+                    "right": "Apparently or supposedly (often hinting doubt)"
+                  },
+                  {
+                    "left": "negates",
+                    "right": "Cancels out the effect of"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "order": 2,
+      "slug": "persuasive-executive-communication",
+      "title": "Persuasive & Executive Communication",
+      "description": "Structure compelling arguments, hedge diplomatically, and command high-stakes rooms.",
+      "lessons": [
+        {
+          "code": "exp-m2-l1",
+          "order": 1,
+          "title": "Structuring Arguments & Tone",
+          "lesson_type": "reading",
+          "xp_reward": 20,
+          "summary": "Build persuasive arguments with claim, evidence, and implication.",
+          "content": {
+            "explanation": "Lead with your recommendation, back it with concrete evidence, and conclude with the strategic implication.",
+            "passage": "We recommend expanding into Region B in Q2 rather than Q4. Pilot campaigns generated a 34% conversion lift at half the customer-acquisition cost of our mature markets. Moreover, our primary competitor has not yet localized support there. Delaying until Q4 risks forfeiting first-mover advantage while yielding no meaningful reduction in operational cost.",
+            "vocabulary": [
+              {
+                "term": "forfeiting",
+                "meaning": "Giving up or losing an advantage",
+                "example": "Delaying risks forfeiting market share."
+              },
+              {
+                "term": "yielding",
+                "meaning": "Producing or delivering a result",
+                "example": "The experiment is yielding strong data."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m2-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What should immediately follow a clear claim?",
+              "options": [
+                "Evidence",
+                "Silence",
+                "An apology"
+              ],
+              "correct_answer": "Evidence",
+              "explanation": "Evidence anchors persuasion."
+            },
+            {
+              "code": "exp-m2-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: The data ___ proceeding with a phased launch.",
+              "options": [],
+              "correct_answer": "supports",
+              "accepted_answers": [
+                "support"
+              ],
+              "explanation": "In business writing, 'data supports' treats data as a collective body."
+            },
+            {
+              "code": "exp-m2-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which sentence has the strongest executive tone?",
+              "options": [
+                "Maybe it could sort of work.",
+                "The evidence supports proceeding with phase one.",
+                "We guess this is okay."
+              ],
+              "correct_answer": "The evidence supports proceeding with phase one.",
+              "explanation": "Concise, concrete, and evidence-backed."
+            },
+            {
+              "code": "exp-m2-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'forfeiting first-mover advantage' warn against?",
+              "options": [
+                "Spending less",
+                "Losing the benefit of entering first",
+                "Hiring locally"
+              ],
+              "correct_answer": "Losing the benefit of entering first",
+              "explanation": "Delay hands the lead to competitors."
+            },
+            {
+              "code": "exp-m2-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Delaying risks forfeiting our first mover advantage.",
+              "speech_text": "Delaying risks forfeiting our first-mover advantage.",
+              "options": [],
+              "correct_answer": "Delaying risks forfeiting our first mover advantage",
+              "accepted_answers": [
+                "Delaying risks forfeiting our first-mover advantage"
+              ],
+              "explanation": "Compact, high-impact strategic statement."
+            },
+            {
+              "code": "exp-m2-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: We recommend launching phase one now based on strong pilot data.",
+              "speech_text": "We recommend launching phase one now based on strong pilot data.",
+              "options": [],
+              "correct_answer": "We recommend launching phase one now based on strong pilot data",
+              "explanation": "Lead decisively with 'We recommend'."
+            },
+            {
+              "code": "exp-m2-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "phase",
+                "launching",
+                "data",
+                "We",
+                "recommend",
+                "pilot",
+                "one",
+                "on",
+                "now",
+                "strong",
+                "based"
+              ],
+              "correct_answer": "We recommend launching phase one now based on strong pilot data",
+              "accepted_answers": [
+                "We recommend launching phase one now based on strong pilot data."
+              ],
+              "explanation": "Correct order: We recommend launching phase one now based on strong pilot data."
+            },
+            {
+              "code": "exp-m2-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"forfeiting\": \"Giving up or losing an advantage\", \"yielding\": \"Producing or delivering a result\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "forfeiting",
+                    "right": "Giving up or losing an advantage"
+                  },
+                  {
+                    "left": "yielding",
+                    "right": "Producing or delivering a result"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m2-l2",
+          "order": 2,
+          "title": "Hedging, Diplomacy & Precision",
+          "lesson_type": "practice",
+          "xp_reward": 20,
+          "summary": "Calibrate certainty carefully so claims stay credible and diplomatic.",
+          "content": {
+            "explanation": "Use measured qualifiers—appears to, tends to, may indicate—when evidence is partial, without sounding indecisive.",
+            "examples": [
+              "It appears the timeline may need modest revision.",
+              "Early indicators suggest strong retention."
+            ],
+            "vocabulary": [
+              {
+                "term": "hedging",
+                "meaning": "Using cautious language to match the strength of evidence",
+                "example": "Hedging avoids overpromising."
+              },
+              {
+                "term": "modest",
+                "meaning": "Relatively small or moderate",
+                "example": "We expect a modest gain this quarter."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m2-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence expresses a diplomatic concern?",
+              "options": [
+                "This will definitely fail.",
+                "It appears the timeline may need revision.",
+                "Fix it now."
+              ],
+              "correct_answer": "It appears the timeline may need revision.",
+              "explanation": "Calm and evidence-measured."
+            },
+            {
+              "code": "exp-m2-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: The results ___ to indicate an upward trend.",
+              "options": [],
+              "correct_answer": "appear",
+              "accepted_answers": [
+                "seem",
+                "tend"
+              ],
+              "explanation": "Plural 'results' takes 'appear'."
+            },
+            {
+              "code": "exp-m2-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Why is hedging valuable in leadership?",
+              "options": [
+                "To confuse teams",
+                "To align claims with actual certainty",
+                "To avoid all decisions"
+              ],
+              "correct_answer": "To align claims with actual certainty",
+              "explanation": "Credibility grows when tone matches evidence."
+            },
+            {
+              "code": "exp-m2-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which phrase hedges WITHOUT sounding weak?",
+              "options": [
+                "I don't know maybe possibly.",
+                "Early indicators suggest strong demand.",
+                "Perhaps stuff happens."
+              ],
+              "correct_answer": "Early indicators suggest strong demand.",
+              "explanation": "Specific subject + measured verb."
+            },
+            {
+              "code": "exp-m2-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Early indicators suggest demand will remain resilient.",
+              "speech_text": "Early indicators suggest demand will remain resilient.",
+              "options": [],
+              "correct_answer": "Early indicators suggest demand will remain resilient",
+              "explanation": "Notice the confident yet measured verb 'suggest'."
+            },
+            {
+              "code": "exp-m2-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: It appears we may need a modest adjustment to the forecast.",
+              "speech_text": "It appears we may need a modest adjustment to the forecast.",
+              "options": [],
+              "correct_answer": "It appears we may need a modest adjustment to the forecast",
+              "explanation": "Diplomatic phrasing for boardroom updates."
+            },
+            {
+              "code": "exp-m2-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "It",
+                "timeline",
+                "revision",
+                "appears",
+                "may",
+                "need",
+                "the",
+                "modest"
+              ],
+              "correct_answer": "It appears the timeline may need modest revision",
+              "accepted_answers": [
+                "It appears the timeline may need modest revision."
+              ],
+              "explanation": "Correct order: It appears the timeline may need modest revision."
+            },
+            {
+              "code": "exp-m2-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"hedging\": \"Using cautious language to match the strength of...\", \"modest\": \"Relatively small or moderate\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "hedging",
+                    "right": "Using cautious language to match the strength of..."
+                  },
+                  {
+                    "left": "modest",
+                    "right": "Relatively small or moderate"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m2-l3",
+          "order": 3,
+          "title": "Handling Tough Pushback",
+          "lesson_type": "listening",
+          "xp_reward": 22,
+          "summary": "Stay composed when stakeholders challenge your proposal.",
+          "content": {
+            "explanation": "Use the Acknowledge → Clarify → Reframe loop: validate the concern, isolate the core metric, and propose a bounded test.",
+            "dialogue": [
+              {
+                "speaker": "VP",
+                "line": "I'm skeptical this redesign will improve retention enough to justify six weeks of work."
+              },
+              {
+                "speaker": "Lead",
+                "line": "That's a fair challenge. What if we validate the core flow with ten percent of traffic first and review the numbers in two weeks?"
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "skeptical",
+                "meaning": "Doubtful about a claim",
+                "example": "Investors were skeptical of the timeline."
+              },
+              {
+                "term": "bounded test",
+                "meaning": "Small, low-risk experiment with clear limits",
+                "example": "Let's run a bounded test first."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m2-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "How did the lead respond to skepticism?",
+              "options": [
+                "Got defensive",
+                "Proposed a smaller 2-week test",
+                "Dropped the idea entirely"
+              ],
+              "correct_answer": "Proposed a smaller 2-week test",
+              "explanation": "De-risking the decision wins alignment."
+            },
+            {
+              "code": "exp-m2-l3-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What does 'skeptical' mean?",
+              "options": [
+                "Enthusiastic",
+                "Having doubts",
+                "Uninterested"
+              ],
+              "correct_answer": "Having doubts",
+              "explanation": "Skeptical listeners need proof."
+            },
+            {
+              "code": "exp-m2-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Let us ___ the core flow with ten percent of traffic first.",
+              "options": [],
+              "correct_answer": "validate",
+              "accepted_answers": [
+                "test"
+              ],
+              "explanation": "'Validate' means confirm with evidence."
+            },
+            {
+              "code": "exp-m2-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which opener defuses tension fastest?",
+              "options": [
+                "You missed the point.",
+                "That's a fair challenge.",
+                "Actually, listen to me."
+              ],
+              "correct_answer": "That's a fair challenge.",
+              "explanation": "It signals openness before reframing."
+            },
+            {
+              "code": "exp-m2-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Let us test our assumption before committing six weeks.",
+              "speech_text": "Let us test our assumption before committing six weeks.",
+              "options": [],
+              "correct_answer": "Let us test our assumption before committing six weeks",
+              "accepted_answers": [
+                "Let's test our assumption before committing 6 weeks",
+                "Let's test our assumption before committing six weeks"
+              ],
+              "explanation": "Turns debate into joint inquiry."
+            },
+            {
+              "code": "exp-m2-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I hear your concern; let us revisit the metric in two weeks.",
+              "speech_text": "I hear your concern; let us revisit the metric in two weeks.",
+              "options": [],
+              "correct_answer": "I hear your concern let us revisit the metric in two weeks",
+              "explanation": "Composed, executive response."
+            },
+            {
+              "code": "exp-m2-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "your",
+                "in",
+                "weeks",
+                "I",
+                "concern",
+                "the",
+                "us",
+                "hear",
+                "metric",
+                "revisit",
+                "two",
+                "let"
+              ],
+              "correct_answer": "I hear your concern let us revisit the metric in two weeks",
+              "accepted_answers": [
+                "I hear your concern; let us revisit the metric in two weeks."
+              ],
+              "explanation": "Correct order: I hear your concern let us revisit the metric in two weeks."
+            },
+            {
+              "code": "exp-m2-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"skeptical\": \"Doubtful about a claim\", \"bounded test\": \"Small, low-risk experiment with clear limits\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "skeptical",
+                    "right": "Doubtful about a claim"
+                  },
+                  {
+                    "left": "bounded test",
+                    "right": "Small, low-risk experiment with clear limits"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m2-l4",
+          "order": 4,
+          "title": "Executive Summaries That Stick",
+          "lesson_type": "practice",
+          "xp_reward": 22,
+          "summary": "Distill dense updates into three crisp sentences for busy leaders.",
+          "content": {
+            "explanation": "Use the BLUF pattern (Bottom Line Up Front): Decision/Outcome → Key Driver → Next Ask.",
+            "examples": [
+              "Q3 revenue beat forecast by 8%, driven by enterprise renewals; we are asking for headcount approval for two onboarding specialists."
+            ],
+            "vocabulary": [
+              {
+                "term": "BLUF",
+                "meaning": "Bottom Line Up Front — putting the conclusion first",
+                "example": "Busy executives prefer BLUF memos."
+              },
+              {
+                "term": "headcount",
+                "meaning": "Number of employees",
+                "example": "We requested extra headcount for support."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m2-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does BLUF stand for?",
+              "options": [
+                "Bottom Line Up Front",
+                "Business Logic Under Fire",
+                "Brief Letter Under Review"
+              ],
+              "correct_answer": "Bottom Line Up Front",
+              "explanation": "Put the main takeaway in the very first sentence."
+            },
+            {
+              "code": "exp-m2-l4-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: We are requesting approval for two additional ___.",
+              "options": [],
+              "correct_answer": "headcount",
+              "accepted_answers": [
+                "hires",
+                "roles"
+              ],
+              "explanation": "Common staffing term in executive summaries."
+            },
+            {
+              "code": "exp-m2-l4-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which sentence follows BLUF?",
+              "options": [
+                "First, let me recap January...",
+                "Q3 beat forecast by 8%, driven by renewals.",
+                "Here is a 12-page history."
+              ],
+              "correct_answer": "Q3 beat forecast by 8%, driven by renewals.",
+              "explanation": "States the outcome immediately."
+            },
+            {
+              "code": "exp-m2-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What belongs at the end of a BLUF update?",
+              "options": [
+                "A clear next ask or decision needed",
+                "Unrelated trivia",
+                "Repeated greetings"
+              ],
+              "correct_answer": "A clear next ask or decision needed",
+              "explanation": "Tell leaders what you need from them."
+            },
+            {
+              "code": "exp-m2-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Revenue beat forecast by eight percent driven by renewals.",
+              "speech_text": "Revenue beat forecast by eight percent, driven by renewals.",
+              "options": [],
+              "correct_answer": "Revenue beat forecast by eight percent driven by renewals",
+              "accepted_answers": [
+                "Revenue beat forecast by 8% driven by renewals"
+              ],
+              "explanation": "Classic earnings-summary cadence."
+            },
+            {
+              "code": "exp-m2-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: In summary, the rollout is on track and requires no extra budget.",
+              "speech_text": "In summary, the rollout is on track and requires no extra budget.",
+              "options": [],
+              "correct_answer": "In summary the rollout is on track and requires no extra budget",
+              "explanation": "Crisp closing sentence for leadership reviews."
+            },
+            {
+              "code": "exp-m2-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "the",
+                "requires",
+                "rollout",
+                "In",
+                "and",
+                "no",
+                "extra",
+                "track",
+                "is",
+                "summary",
+                "on",
+                "budget"
+              ],
+              "correct_answer": "In summary the rollout is on track and requires no extra budget",
+              "accepted_answers": [
+                "In summary, the rollout is on track and requires no extra budget."
+              ],
+              "explanation": "Correct order: In summary the rollout is on track and requires no extra budget."
+            },
+            {
+              "code": "exp-m2-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"BLUF\": \"Bottom Line Up Front — putting the conclusion first\", \"headcount\": \"Number of employees\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "BLUF",
+                    "right": "Bottom Line Up Front — putting the conclusion first"
+                  },
+                  {
+                    "left": "headcount",
+                    "right": "Number of employees"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "order": 3,
+      "slug": "idioms-natural-speech",
+      "title": "Idioms & Natural Spoken Fluency",
+      "description": "Decode figurative idioms used in everyday conversation, podcasts, and business.",
+      "lessons": [
+        {
+          "code": "exp-m3-l1",
+          "order": 1,
+          "title": "Idioms for Strategy & Decisions",
+          "lesson_type": "vocabulary",
+          "xp_reward": 20,
+          "summary": "Understand cut corners, move the needle, get the ball rolling, and back to square one.",
+          "content": {
+            "explanation": "Idioms communicate vivid meaning quickly, but never overuse them—one well-placed idiom per point hits harder.",
+            "examples": [
+              "Cutting corners on testing always backfires.",
+              "This feature won't move the needle on retention."
+            ],
+            "vocabulary": [
+              {
+                "term": "cut corners",
+                "meaning": "Do something cheaply or carelessly to save time/money",
+                "example": "Don't cut corners on safety."
+              },
+              {
+                "term": "move the needle",
+                "meaning": "Make a noticeable, measurable impact",
+                "example": "We need initiatives that move the needle."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m3-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does 'cut corners' mean?",
+              "options": [
+                "Take a shortcut that hurts quality",
+                "Design a round room",
+                "Work overtime"
+              ],
+              "correct_answer": "Take a shortcut that hurts quality",
+              "explanation": "Usually carries a negative warning."
+            },
+            {
+              "code": "exp-m3-l1-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What does 'move the needle' mean?",
+              "options": [
+                "Sew faster",
+                "Create meaningful measurable progress",
+                "Change topics"
+              ],
+              "correct_answer": "Create meaningful measurable progress",
+              "explanation": "Popular in product and business teams."
+            },
+            {
+              "code": "exp-m3-l1-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Let's get the ___ rolling with a quick prototype.",
+              "options": [],
+              "correct_answer": "ball",
+              "explanation": "'Get the ball rolling' means start an activity."
+            },
+            {
+              "code": "exp-m3-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "If a setback puts you 'back to square one', you must ___.",
+              "options": [
+                "Start again from the beginning",
+                "Take a vacation",
+                "Promote the team"
+              ],
+              "correct_answer": "Start again from the beginning",
+              "explanation": "Board-game metaphor for restarting."
+            },
+            {
+              "code": "exp-m3-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Cutting corners on quality rarely saves time in the long run.",
+              "speech_text": "Cutting corners on quality rarely saves time in the long run.",
+              "options": [],
+              "correct_answer": "Cutting corners on quality rarely saves time in the long run",
+              "explanation": "Hear 'in the long run' as a single chunk."
+            },
+            {
+              "code": "exp-m3-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Let us focus on work that genuinely moves the needle.",
+              "speech_text": "Let us focus on work that genuinely moves the needle.",
+              "options": [],
+              "correct_answer": "Let us focus on work that genuinely moves the needle",
+              "explanation": "Stress 'genuinely' and 'needle'."
+            },
+            {
+              "code": "exp-m3-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "on",
+                "corners",
+                "always",
+                "Cutting",
+                "testing",
+                "backfires"
+              ],
+              "correct_answer": "Cutting corners on testing always backfires",
+              "accepted_answers": [
+                "Cutting corners on testing always backfires."
+              ],
+              "explanation": "Correct order: Cutting corners on testing always backfires."
+            },
+            {
+              "code": "exp-m3-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"cut corners\": \"Do something cheaply or carelessly to save time/money\", \"move the needle\": \"Make a noticeable, measurable impact\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "cut corners",
+                    "right": "Do something cheaply or carelessly to save time/money"
+                  },
+                  {
+                    "left": "move the needle",
+                    "right": "Make a noticeable, measurable impact"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m3-l2",
+          "order": 2,
+          "title": "Idioms for Communication & Trust",
+          "lesson_type": "vocabulary",
+          "xp_reward": 20,
+          "summary": "Learn on the same page, read between the lines, and break the ice.",
+          "content": {
+            "explanation": "Use these idioms to describe alignment, hidden meaning, and starting warm conversations.",
+            "examples": [
+              "Let's make sure we're on the same page.",
+              "Read between the lines of their email."
+            ],
+            "vocabulary": [
+              {
+                "term": "on the same page",
+                "meaning": "Sharing the same understanding",
+                "example": "Are we all on the same page?"
+              },
+              {
+                "term": "read between the lines",
+                "meaning": "Infer what is implied but not stated outright",
+                "example": "Reading between the lines, they want a lower quote."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m3-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does 'on the same page' mean?",
+              "options": [
+                "Reading the same novel",
+                "Having a shared understanding",
+                "Sitting nearby"
+              ],
+              "correct_answer": "Having a shared understanding",
+              "explanation": "Very common in team alignment."
+            },
+            {
+              "code": "exp-m3-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: A light joke helped break the ___ at the workshop.",
+              "options": [],
+              "correct_answer": "ice",
+              "explanation": "'Break the ice' eases initial awkwardness."
+            },
+            {
+              "code": "exp-m3-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "What does 'read between the lines' mean?",
+              "options": [
+                "Read aloud",
+                "Understand an implied message",
+                "Proofread grammar"
+              ],
+              "correct_answer": "Understand an implied message",
+              "explanation": "Look past the literal words."
+            },
+            {
+              "code": "exp-m3-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "If someone 'beats around the bush', they ___.",
+              "options": [
+                "Avoid getting to the main point",
+                "Speak very bluntly",
+                "Take notes"
+              ],
+              "correct_answer": "Avoid getting to the main point",
+              "explanation": "Indirect hesitation instead of directness."
+            },
+            {
+              "code": "exp-m3-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Before we finalize let us ensure everyone is on the same page.",
+              "speech_text": "Before we finalize, let us ensure everyone is on the same page.",
+              "options": [],
+              "correct_answer": "Before we finalize let us ensure everyone is on the same page",
+              "explanation": "Clean alignment check before decisions."
+            },
+            {
+              "code": "exp-m3-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Reading between the lines, they seem open to a compromise.",
+              "speech_text": "Reading between the lines, they seem open to a compromise.",
+              "options": [],
+              "correct_answer": "Reading between the lines they seem open to a compromise",
+              "explanation": "Great mix of idiom and diplomacy."
+            },
+            {
+              "code": "exp-m3-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "page",
+                "on",
+                "we're",
+                "Let's",
+                "make",
+                "the",
+                "sure",
+                "same"
+              ],
+              "correct_answer": "Let's make sure we're on the same page",
+              "accepted_answers": [
+                "Let's make sure we're on the same page."
+              ],
+              "explanation": "Correct order: Let's make sure we're on the same page."
+            },
+            {
+              "code": "exp-m3-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"on the same page\": \"Sharing the same understanding\", \"read between the lines\": \"Infer what is implied but not stated outright\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "on the same page",
+                    "right": "Sharing the same understanding"
+                  },
+                  {
+                    "left": "read between the lines",
+                    "right": "Infer what is implied but not stated outright"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m3-l3",
+          "order": 3,
+          "title": "Podcast-Style Rapid Comprehension",
+          "lesson_type": "listening",
+          "xp_reward": 22,
+          "summary": "Track nuance, idioms, and shifting perspectives in natural spoken commentary.",
+          "content": {
+            "explanation": "In fast speech, function words compress ('kind of', 'ought to'). Anchor on stressed content words and idiom boundaries.",
+            "dialogue": [
+              {
+                "speaker": "Host",
+                "line": "At first glance, the partnership looked like a slam dunk."
+              },
+              {
+                "speaker": "Guest",
+                "line": "Right—on paper it checked every box. What threw a wrench in the works was cultural misalignment between the two engineering leads."
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "on paper",
+                "meaning": "In theory or according to the numbers",
+                "example": "It looks ideal on paper."
+              },
+              {
+                "term": "throw a wrench in the works",
+                "meaning": "Disrupt a plan unexpectedly",
+                "example": "A supply delay threw a wrench in the works."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m3-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does 'on paper' mean?",
+              "options": [
+                "Printed on glossy stock",
+                "In theory before real-world testing",
+                "Officially canceled"
+              ],
+              "correct_answer": "In theory before real-world testing",
+              "explanation": "Contrasts plans with reality."
+            },
+            {
+              "code": "exp-m3-l3-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What disrupted the partnership?",
+              "options": [
+                "Cultural misalignment",
+                "Office rent",
+                "Missing patents"
+              ],
+              "correct_answer": "Cultural misalignment",
+              "explanation": "Misalignment between the engineering leads."
+            },
+            {
+              "code": "exp-m3-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: A last-minute bug threw a ___ in the works.",
+              "options": [],
+              "correct_answer": "wrench",
+              "accepted_answers": [
+                "spanner"
+              ],
+              "explanation": "US uses 'wrench', UK often uses 'spanner'."
+            },
+            {
+              "code": "exp-m3-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What is a 'slam dunk'?",
+              "options": [
+                "A guaranteed success",
+                "A risky gamble",
+                "A small refund"
+              ],
+              "correct_answer": "A guaranteed success",
+              "explanation": "Basketball metaphor for an easy win."
+            },
+            {
+              "code": "exp-m3-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: On paper the merger looked like a sure success.",
+              "speech_text": "On paper, the merger looked like a sure success.",
+              "options": [],
+              "correct_answer": "On paper the merger looked like a sure success",
+              "explanation": "Subtle cue that a 'but' is coming next."
+            },
+            {
+              "code": "exp-m3-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: It checked every box on paper, yet execution proved far harder.",
+              "speech_text": "It checked every box on paper, yet execution proved far harder.",
+              "options": [],
+              "correct_answer": "It checked every box on paper yet execution proved far harder",
+              "explanation": "Notice how 'yet' sharpens the contrast."
+            },
+            {
+              "code": "exp-m3-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "checked",
+                "yet",
+                "proved",
+                "every",
+                "It",
+                "box",
+                "paper",
+                "harder",
+                "far",
+                "execution",
+                "on"
+              ],
+              "correct_answer": "It checked every box on paper yet execution proved far harder",
+              "accepted_answers": [
+                "It checked every box on paper, yet execution proved far harder."
+              ],
+              "explanation": "Correct order: It checked every box on paper yet execution proved far harder."
+            },
+            {
+              "code": "exp-m3-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"on paper\": \"In theory or according to the numbers\", \"throw a wrench in the works\": \"Disrupt a plan unexpectedly\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "on paper",
+                    "right": "In theory or according to the numbers"
+                  },
+                  {
+                    "left": "throw a wrench in the works",
+                    "right": "Disrupt a plan unexpectedly"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m3-l4",
+          "order": 4,
+          "title": "Register Shifting: Casual to Formal",
+          "lesson_type": "practice",
+          "xp_reward": 22,
+          "summary": "Translate blunt casual remarks into polished executive alternatives.",
+          "content": {
+            "explanation": "Mastery means knowing BOTH registers—chatting warmly with peers and writing crisply to executives.",
+            "examples": [
+              "Casual: 'That plan won't fly.' → Formal: 'That approach may not be viable.'",
+              "Casual: 'Heads up!' → Formal: 'Please note a potential risk.'"
+            ],
+            "vocabulary": [
+              {
+                "term": "viable",
+                "meaning": "Capable of working successfully",
+                "example": "We found a more viable timeline."
+              },
+              {
+                "term": "heads up",
+                "meaning": "Friendly advance warning",
+                "example": "Quick heads up—the call moved to 3 PM."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m3-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Formal equivalent of 'We messed up the timeline':",
+              "options": [
+                "We blew it.",
+                "We encountered a scheduling error.",
+                "Oops, sorry."
+              ],
+              "correct_answer": "We encountered a scheduling error.",
+              "explanation": "Objective and professional framing."
+            },
+            {
+              "code": "exp-m3-l4-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete the formal synonym for 'workable': We need a ___ plan.",
+              "options": [],
+              "correct_answer": "viable",
+              "accepted_answers": [
+                "feasible"
+              ],
+              "explanation": "'Viable' and 'feasible' fit formal proposals."
+            },
+            {
+              "code": "exp-m3-l4-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Casual equivalent of 'Please note a potential delay':",
+              "options": [
+                "Quick heads up—we might slip.",
+                "Pursuant to prior notice.",
+                "I formally dissent."
+              ],
+              "correct_answer": "Quick heads up—we might slip.",
+              "explanation": "'Heads up' is natural among close teammates."
+            },
+            {
+              "code": "exp-m3-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Why does register shifting matter?",
+              "options": [
+                "Matching tone builds trust with each audience",
+                "Longer words are always better",
+                "Casual English is wrong"
+              ],
+              "correct_answer": "Matching tone builds trust with each audience",
+              "explanation": "Adaptability is the mark of fluency."
+            },
+            {
+              "code": "exp-m3-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: That approach may not be commercially viable at scale.",
+              "speech_text": "That approach may not be commercially viable at scale.",
+              "options": [],
+              "correct_answer": "That approach may not be commercially viable at scale",
+              "explanation": "Crisp executive phrasing."
+            },
+            {
+              "code": "exp-m3-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Just a quick heads up, we are exploring a more viable option.",
+              "speech_text": "Just a quick heads up, we are exploring a more viable option.",
+              "options": [],
+              "correct_answer": "Just a quick heads up we are exploring a more viable option",
+              "explanation": "Smooth blend of warm peer tone and clear precision."
+            },
+            {
+              "code": "exp-m3-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "are",
+                "up",
+                "option",
+                "we",
+                "exploring",
+                "quick",
+                "a",
+                "Just",
+                "more",
+                "a",
+                "heads",
+                "viable"
+              ],
+              "correct_answer": "Just a quick heads up we are exploring a more viable option",
+              "accepted_answers": [
+                "Just a quick heads up, we are exploring a more viable option."
+              ],
+              "explanation": "Correct order: Just a quick heads up we are exploring a more viable option."
+            },
+            {
+              "code": "exp-m3-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"viable\": \"Capable of working successfully\", \"heads up\": \"Friendly advance warning\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "viable",
+                    "right": "Capable of working successfully"
+                  },
+                  {
+                    "left": "heads up",
+                    "right": "Friendly advance warning"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "order": 4,
+      "slug": "emphasis-inversion-style",
+      "title": "Emphasis, Inversion & Rhetoric",
+      "description": "Use cleft sentences, inversion, and concise rhythm for memorable communication.",
+      "lessons": [
+        {
+          "code": "exp-m4-l1",
+          "order": 1,
+          "title": "Negative Inversion for Impact",
+          "lesson_type": "grammar",
+          "xp_reward": 22,
+          "summary": "Emphasize key points with Not only..., Rarely..., and Under no circumstances...",
+          "content": {
+            "explanation": "Starting with a negative adverb inverts the subject and auxiliary verb: 'Not only did we save time, we also improved accuracy.'",
+            "examples": [
+              "Rarely have I seen such swift alignment.",
+              "Under no circumstances should keys be shared."
+            ],
+            "vocabulary": [
+              {
+                "term": "Not only ... but also",
+                "meaning": "Highlights two strong linked points",
+                "example": "Not only is it faster, but it's also safer."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m4-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Choose the grammatically correct inversion:",
+              "options": [
+                "Not only we finished early, but we saved costs.",
+                "Not only did we finish early, but we also saved costs.",
+                "Not only finished we early."
+              ],
+              "correct_answer": "Not only did we finish early, but we also saved costs.",
+              "explanation": "Invert auxiliary 'did' before subject 'we'."
+            },
+            {
+              "code": "exp-m4-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Rarely ___ I seen a launch run this smoothly.",
+              "options": [],
+              "correct_answer": "have",
+              "explanation": "Present perfect inversion: Rarely + have + I + seen."
+            },
+            {
+              "code": "exp-m4-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "What does 'Under no circumstances' mean?",
+              "options": [
+                "Sometimes",
+                "Never / in no situation",
+                "Only on weekends"
+              ],
+              "correct_answer": "Never / in no situation",
+              "explanation": "Strong formal prohibition."
+            },
+            {
+              "code": "exp-m4-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Complete: Little ___ they realize how quickly demand would grow.",
+              "options": [
+                "do",
+                "did",
+                "done"
+              ],
+              "correct_answer": "did",
+              "explanation": "Narrative past inversion uses 'did'."
+            },
+            {
+              "code": "exp-m4-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Not only did costs drop but quality improved noticeably.",
+              "speech_text": "Not only did costs drop, but quality improved noticeably.",
+              "options": [],
+              "correct_answer": "Not only did costs drop but quality improved noticeably",
+              "explanation": "Notice the rhetorical rhythm."
+            },
+            {
+              "code": "exp-m4-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Rarely have we seen such strong alignment across teams.",
+              "speech_text": "Rarely have we seen such strong alignment across teams.",
+              "options": [],
+              "correct_answer": "Rarely have we seen such strong alignment across teams",
+              "explanation": "Deliberate emphasis on 'Rarely' and 'alignment'."
+            },
+            {
+              "code": "exp-m4-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "seen",
+                "have",
+                "I",
+                "swift",
+                "such",
+                "Rarely",
+                "alignment"
+              ],
+              "correct_answer": "Rarely have I seen such swift alignment",
+              "accepted_answers": [
+                "Rarely have I seen such swift alignment."
+              ],
+              "explanation": "Correct order: Rarely have I seen such swift alignment."
+            }
+          ]
+        },
+        {
+          "code": "exp-m4-l2",
+          "order": 2,
+          "title": "Cleft Sentences for Focus",
+          "lesson_type": "grammar",
+          "xp_reward": 22,
+          "summary": "Spotlight the exact idea that matters using 'What matters is...' and 'It was... that...'.",
+          "content": {
+            "explanation": "Cleft sentences split one clause into two to highlight a focal point: 'What convinced investors was the retention curve.'",
+            "examples": [
+              "What matters most is reliability.",
+              "It was customer feedback that sparked the pivot."
+            ],
+            "vocabulary": [
+              {
+                "term": "pivot",
+                "meaning": "Strategic shift in direction",
+                "example": "Early data drove a smart pivot."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m4-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence uses a cleft structure?",
+              "options": [
+                "Reliability matters most.",
+                "What matters most is reliability.",
+                "We like reliability."
+              ],
+              "correct_answer": "What matters most is reliability.",
+              "explanation": "'What ... is ...' draws spotlight focus to the ending."
+            },
+            {
+              "code": "exp-m4-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: It was the pilot data ___ changed the board's mind.",
+              "options": [],
+              "correct_answer": "that",
+              "accepted_answers": [
+                "which"
+              ],
+              "explanation": "Standard 'It was X that Y' emphasis."
+            },
+            {
+              "code": "exp-m4-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Why do speakers use cleft sentences?",
+              "options": [
+                "To hide meaning",
+                "To spotlight one crucial piece of information",
+                "To shorten every sentence"
+              ],
+              "correct_answer": "To spotlight one crucial piece of information",
+              "explanation": "Ideal for presentations and interviews."
+            },
+            {
+              "code": "exp-m4-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Choose the cleanest cleft:",
+              "options": [
+                "What I need is clarity.",
+                "What I need clarity is.",
+                "I what need is clarity."
+              ],
+              "correct_answer": "What I need is clarity.",
+              "explanation": "Place the emphasized noun right after 'is'."
+            },
+            {
+              "code": "exp-m4-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: What sets this product apart is its simplicity.",
+              "speech_text": "What sets this product apart is its simplicity.",
+              "options": [],
+              "correct_answer": "What sets this product apart is its simplicity",
+              "explanation": "Memorable pitch line using a cleft."
+            },
+            {
+              "code": "exp-m4-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: What convinced the team was consistent customer feedback.",
+              "speech_text": "What convinced the team was consistent customer feedback.",
+              "options": [],
+              "correct_answer": "What convinced the team was consistent customer feedback",
+              "explanation": "Pause lightly right before 'was'."
+            },
+            {
+              "code": "exp-m4-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "matters",
+                "reliability",
+                "most",
+                "What",
+                "is"
+              ],
+              "correct_answer": "What matters most is reliability",
+              "accepted_answers": [
+                "What matters most is reliability."
+              ],
+              "explanation": "Correct order: What matters most is reliability."
+            }
+          ]
+        },
+        {
+          "code": "exp-m4-l3",
+          "order": 3,
+          "title": "Cutting Wordiness & Fluff",
+          "lesson_type": "practice",
+          "xp_reward": 22,
+          "summary": "Replace bloated phrases with sharp, confident prose.",
+          "content": {
+            "explanation": "Swap 'due to the fact that' → 'because', 'in order to' → 'to', 'at this point in time' → 'now'.",
+            "examples": [
+              "Wordy: 'At this point in time we are unable to...' → Crisp: 'Currently, we cannot...'"
+            ],
+            "vocabulary": [
+              {
+                "term": "concise",
+                "meaning": "Expressing much in few words",
+                "example": "Keep your slides concise."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m4-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Best concise replacement for 'due to the fact that':",
+              "options": [
+                "because",
+                "on account of the reality",
+                "as a factor of"
+              ],
+              "correct_answer": "because",
+              "explanation": "One crisp word beats five bloated ones."
+            },
+            {
+              "code": "exp-m4-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Replace 'at this point in time' with one word:",
+              "options": [],
+              "correct_answer": "now",
+              "accepted_answers": [
+                "currently",
+                "today"
+              ],
+              "explanation": "Direct and easy to read."
+            },
+            {
+              "code": "exp-m4-l3-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which sentence is sharpest?",
+              "options": [
+                "We held a meeting in order to make a decision on pricing.",
+                "We met to decide pricing.",
+                "A decision-making meeting was held by us."
+              ],
+              "correct_answer": "We met to decide pricing.",
+              "explanation": "Active verb + zero filler."
+            },
+            {
+              "code": "exp-m4-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'concise' mean?",
+              "options": [
+                "Clear and brief",
+                "Vague and long",
+                "Overly technical"
+              ],
+              "correct_answer": "Clear and brief",
+              "explanation": "Maximum clarity per word."
+            },
+            {
+              "code": "exp-m4-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Concise writing respects your reader's time and attention.",
+              "speech_text": "Concise writing respects your reader's time and attention.",
+              "options": [],
+              "correct_answer": "Concise writing respects your readers time and attention",
+              "accepted_answers": [
+                "Concise writing respects your reader's time and attention"
+              ],
+              "explanation": "Core principle of executive communication."
+            },
+            {
+              "code": "exp-m4-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: We met early to finalize pricing before the announcement.",
+              "speech_text": "We met early to finalize pricing before the announcement.",
+              "options": [],
+              "correct_answer": "We met early to finalize pricing before the announcement",
+              "explanation": "No wasted words."
+            },
+            {
+              "code": "exp-m4-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "the",
+                "early",
+                "before",
+                "met",
+                "pricing",
+                "finalize",
+                "We",
+                "announcement",
+                "to"
+              ],
+              "correct_answer": "We met early to finalize pricing before the announcement",
+              "accepted_answers": [
+                "We met early to finalize pricing before the announcement."
+              ],
+              "explanation": "Correct order: We met early to finalize pricing before the announcement."
+            }
+          ]
+        },
+        {
+          "code": "exp-m4-l4",
+          "order": 4,
+          "title": "Analyzing a Keynote Opening",
+          "lesson_type": "reading",
+          "xp_reward": 24,
+          "summary": "See how contrast, rhythm, and specificity hook an audience fast.",
+          "content": {
+            "explanation": "Strong keynote openings avoid clichés ('Today I'm going to talk about...') and jump straight into a sharp tension or vivid contrast.",
+            "passage": "Every organization claims to value speed. Yet when you sit inside a weekly review, speed is rarely what slows teams down—ambiguity is. Teams spend hours debating priorities they assumed everyone already understood. What unlocks genuine momentum is not working longer hours, but agreeing on what we will stop doing this quarter.",
+            "vocabulary": [
+              {
+                "term": "ambiguity",
+                "meaning": "Lack of clarity; open to multiple interpretations",
+                "example": "Ambiguity stalls execution."
+              },
+              {
+                "term": "momentum",
+                "meaning": "Driving force gained by steady progress",
+                "example": "Clear goals build momentum."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m4-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "According to the speaker, what really slows teams down?",
+              "options": [
+                "Short deadlines",
+                "Ambiguity",
+                "Remote work"
+              ],
+              "correct_answer": "Ambiguity",
+              "explanation": "Lack of shared clarity creates repeated debate."
+            },
+            {
+              "code": "exp-m4-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What rhetorical device appears in 'is not working longer hours, but agreeing...'?",
+              "options": [
+                "Contrast",
+                "Rhyme",
+                "Apology"
+              ],
+              "correct_answer": "Contrast",
+              "explanation": "Contrasting what fails with what succeeds is memorable."
+            },
+            {
+              "code": "exp-m4-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Clear priorities unlock genuine ___.",
+              "options": [],
+              "correct_answer": "momentum",
+              "explanation": "Stated in the final sentence."
+            },
+            {
+              "code": "exp-m4-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'ambiguity' mean?",
+              "options": [
+                "Extreme precision",
+                "Unclear or double meaning",
+                "Fast execution"
+              ],
+              "correct_answer": "Unclear or double meaning",
+              "explanation": "When people interpret the same instruction differently."
+            },
+            {
+              "code": "exp-m4-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Speed rarely fails teams ambiguity does.",
+              "speech_text": "Speed rarely fails teams; ambiguity does.",
+              "options": [],
+              "correct_answer": "Speed rarely fails teams ambiguity does",
+              "explanation": "Short punchy contrast."
+            },
+            {
+              "code": "exp-m4-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: True momentum starts with deciding what we will stop doing.",
+              "speech_text": "True momentum starts with deciding what we will stop doing.",
+              "options": [],
+              "correct_answer": "True momentum starts with deciding what we will stop doing",
+              "explanation": "Emphasize 'stop doing' at the close."
+            },
+            {
+              "code": "exp-m4-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "what",
+                "starts",
+                "True",
+                "stop",
+                "doing",
+                "momentum",
+                "with",
+                "we",
+                "deciding",
+                "will"
+              ],
+              "correct_answer": "True momentum starts with deciding what we will stop doing",
+              "accepted_answers": [
+                "True momentum starts with deciding what we will stop doing."
+              ],
+              "explanation": "Correct order: True momentum starts with deciding what we will stop doing."
+            },
+            {
+              "code": "exp-m4-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"ambiguity\": \"Lack of clarity; open to multiple interpretations\", \"momentum\": \"Driving force gained by steady progress\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "ambiguity",
+                    "right": "Lack of clarity; open to multiple interpretations"
+                  },
+                  {
+                    "left": "momentum",
+                    "right": "Driving force gained by steady progress"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "order": 5,
+      "slug": "negotiations-conflict",
+      "title": "Negotiations & Difficult Conversations",
+      "description": "Navigate trade-offs, push for fair terms, and turn conflict into agreement.",
+      "lessons": [
+        {
+          "code": "exp-m5-l1",
+          "order": 1,
+          "title": "Anchoring & Conditional Trade-Offs",
+          "lesson_type": "vocabulary",
+          "xp_reward": 22,
+          "summary": "Make conditional concessions ('If we..., would you...?') instead of giving away value.",
+          "content": {
+            "explanation": "Strong negotiators trade rather than cave: link every concession to something you receive in return.",
+            "examples": [
+              "We could extend the timeline if you absorb the expedited shipping cost.",
+              "Provided we lock in an annual term, we can honor a 10% discount."
+            ],
+            "vocabulary": [
+              {
+                "term": "concession",
+                "meaning": "Something given up to reach an agreement",
+                "example": "Make concessions only in exchange for value."
+              },
+              {
+                "term": "provided that",
+                "meaning": "On the condition that",
+                "example": "We agree, provided that scope stays fixed."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m5-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which offer trades value instead of giving it away?",
+              "options": [
+                "Sure, here's 15% off.",
+                "Provided we sign an annual term, we can offer 10% off.",
+                "Take whatever price you like."
+              ],
+              "correct_answer": "Provided we sign an annual term, we can offer 10% off.",
+              "explanation": "Conditions protect your margin."
+            },
+            {
+              "code": "exp-m5-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: We can expedite delivery ___ that scope remains unchanged.",
+              "options": [],
+              "correct_answer": "provided",
+              "accepted_answers": [
+                "assuming"
+              ],
+              "explanation": "'Provided that' introduces a formal condition."
+            },
+            {
+              "code": "exp-m5-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "What is a 'concession'?",
+              "options": [
+                "A threat",
+                "Something yielded to reach a deal",
+                "A complaint"
+              ],
+              "correct_answer": "Something yielded to reach a deal",
+              "explanation": "Part of mutual give-and-take."
+            },
+            {
+              "code": "exp-m5-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which phrase invites creative alternatives?",
+              "options": [
+                "Take it or leave it.",
+                "What flexibility do you have on delivery?",
+                "No chance."
+              ],
+              "correct_answer": "What flexibility do you have on delivery?",
+              "explanation": "Open questions reveal hidden trade-offs."
+            },
+            {
+              "code": "exp-m5-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Provided we lock in the scope we can meet your deadline.",
+              "speech_text": "Provided we lock in the scope, we can meet your deadline.",
+              "options": [],
+              "correct_answer": "Provided we lock in the scope we can meet your deadline",
+              "explanation": "Textbook conditional negotiation."
+            },
+            {
+              "code": "exp-m5-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: What flexibility do you have if we commit to an annual plan?",
+              "speech_text": "What flexibility do you have if we commit to an annual plan?",
+              "options": [],
+              "correct_answer": "What flexibility do you have if we commit to an annual plan",
+              "explanation": "Polite, confident, and open-ended."
+            },
+            {
+              "code": "exp-m5-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "flexibility",
+                "plan",
+                "have",
+                "commit",
+                "you",
+                "if",
+                "annual",
+                "What",
+                "do",
+                "to",
+                "an",
+                "we"
+              ],
+              "correct_answer": "What flexibility do you have if we commit to an annual plan",
+              "accepted_answers": [
+                "What flexibility do you have if we commit to an annual plan?"
+              ],
+              "explanation": "Correct order: What flexibility do you have if we commit to an annual plan."
+            },
+            {
+              "code": "exp-m5-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"concession\": \"Something given up to reach an agreement\", \"provided that\": \"On the condition that\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "concession",
+                    "right": "Something given up to reach an agreement"
+                  },
+                  {
+                    "left": "provided that",
+                    "right": "On the condition that"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m5-l2",
+          "order": 2,
+          "title": "De-Escalating a Tense Client Call",
+          "lesson_type": "listening",
+          "xp_reward": 24,
+          "summary": "Calm frustration with empathy, ownership, and concrete timelines.",
+          "content": {
+            "explanation": "Never argue emotions. Name the frustration, take clear ownership, and commit to a verifiable next step.",
+            "dialogue": [
+              {
+                "speaker": "Client",
+                "line": "This is the second delay this quarter—our board is asking tough questions."
+              },
+              {
+                "speaker": "Director",
+                "line": "I completely understand why that puts you in a difficult spot. You're right to expect better predictability from us. Here is our exact recovery plan, and I will personally confirm each milestone with you daily."
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "puts you in a difficult spot",
+                "meaning": "Places someone under awkward pressure",
+                "example": "I know the delay puts you in a difficult spot."
+              },
+              {
+                "term": "predictability",
+                "meaning": "Consistency people can rely on",
+                "example": "Clients value predictability."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m5-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What did the director do first?",
+              "options": [
+                "Blamed another team",
+                "Acknowledged the client's pressure",
+                "Hung up politely"
+              ],
+              "correct_answer": "Acknowledged the client's pressure",
+              "explanation": "Empathy lowers tension immediately."
+            },
+            {
+              "code": "exp-m5-l2-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "How did the director rebuild trust?",
+              "options": [
+                "Offered daily personal milestone updates",
+                "Promised perfection forever",
+                "Asked the client to wait quietly"
+              ],
+              "correct_answer": "Offered daily personal milestone updates",
+              "explanation": "Visible accountability restores confidence."
+            },
+            {
+              "code": "exp-m5-l2-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: You're right to expect better ___ from us.",
+              "options": [],
+              "correct_answer": "predictability",
+              "accepted_answers": [
+                "reliability",
+                "communication"
+              ],
+              "explanation": "Key trust word in client accounts."
+            },
+            {
+              "code": "exp-m5-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'puts you in a difficult spot' mean?",
+              "options": [
+                "Gives you a bonus",
+                "Creates uncomfortable pressure",
+                "Cancels your seat"
+              ],
+              "correct_answer": "Creates uncomfortable pressure",
+              "explanation": "Validates the client's position with their board."
+            },
+            {
+              "code": "exp-m5-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: I will personally confirm each milestone with you daily.",
+              "speech_text": "I will personally confirm each milestone with you daily.",
+              "options": [],
+              "correct_answer": "I will personally confirm each milestone with you daily",
+              "explanation": "High-trust executive commitment."
+            },
+            {
+              "code": "exp-m5-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I understand why this puts you in a difficult spot, and I own the fix.",
+              "speech_text": "I understand why this puts you in a difficult spot, and I own the fix.",
+              "options": [],
+              "correct_answer": "I understand why this puts you in a difficult spot and I own the fix",
+              "explanation": "Measured, calm, and accountable."
+            },
+            {
+              "code": "exp-m5-l2-match1",
+              "order": 7,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"puts you in a difficult spot\": \"Places someone under awkward pressure\", \"predictability\": \"Consistency people can rely on\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "puts you in a difficult spot",
+                    "right": "Places someone under awkward pressure"
+                  },
+                  {
+                    "left": "predictability",
+                    "right": "Consistency people can rely on"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m5-l3",
+          "order": 3,
+          "title": "Constructive Feedback Framework",
+          "lesson_type": "practice",
+          "xp_reward": 22,
+          "summary": "Separate behavior from identity using Situation → Behavior → Impact.",
+          "content": {
+            "explanation": "Avoid vague labels ('You're careless'). State the specific moment, the observable action, and its impact on the team.",
+            "examples": [
+              "In yesterday's demo (S), the pricing slide changed last minute (B), which left sales unsure how to answer questions (I)."
+            ],
+            "vocabulary": [
+              {
+                "term": "observable",
+                "meaning": "Based on visible facts rather than assumptions",
+                "example": "Stick to observable behavior."
+              },
+              {
+                "term": "align on",
+                "meaning": "Agree jointly about",
+                "example": "Let's align on expectations."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m5-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which feedback statement is most constructive?",
+              "options": [
+                "You never prepare.",
+                "Sharing the deck 24 hours early helps the team review thoughtfully.",
+                "You're disorganized."
+              ],
+              "correct_answer": "Sharing the deck 24 hours early helps the team review thoughtfully.",
+              "explanation": "Specific, actionable, and forward-looking."
+            },
+            {
+              "code": "exp-m5-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Let's ___ on expectations before the next sprint.",
+              "options": [],
+              "correct_answer": "align",
+              "accepted_answers": [
+                "agree"
+              ],
+              "explanation": "'Align on' focuses on shared clarity."
+            },
+            {
+              "code": "exp-m5-l3-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Why avoid absolute words like 'always' and 'never'?",
+              "options": [
+                "They trigger defensiveness",
+                "They are misspelled",
+                "They sound too polite"
+              ],
+              "correct_answer": "They trigger defensiveness",
+              "explanation": "Specific moments feel fairer and easier to fix."
+            },
+            {
+              "code": "exp-m5-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "In Situation-Behavior-Impact, what comes last?",
+              "options": [
+                "Impact",
+                "Insult",
+                "Guess"
+              ],
+              "correct_answer": "Impact",
+              "explanation": "Explain why the behavior mattered."
+            },
+            {
+              "code": "exp-m5-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Sharing updates earlier gives the team room to respond.",
+              "speech_text": "Sharing updates earlier gives the team room to respond.",
+              "options": [],
+              "correct_answer": "Sharing updates earlier gives the team room to respond",
+              "explanation": "Frames the change around team benefit."
+            },
+            {
+              "code": "exp-m5-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Going forward, let us align on final numbers twenty-four hours ahead.",
+              "speech_text": "Going forward, let us align on final numbers twenty-four hours ahead.",
+              "options": [],
+              "correct_answer": "Going forward let us align on final numbers twentyfour hours ahead",
+              "accepted_answers": [
+                "Going forward let us align on final numbers 24 hours ahead",
+                "Going forward let us align on final numbers twenty four hours ahead"
+              ],
+              "explanation": "Specific and easy to act on."
+            },
+            {
+              "code": "exp-m5-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "Going",
+                "let",
+                "numbers",
+                "final",
+                "on",
+                "twenty-four",
+                "ahead",
+                "hours",
+                "us",
+                "align",
+                "forward"
+              ],
+              "correct_answer": "Going forward let us align on final numbers twenty-four hours ahead",
+              "accepted_answers": [
+                "Going forward, let us align on final numbers twenty-four hours ahead."
+              ],
+              "explanation": "Correct order: Going forward let us align on final numbers twenty-four hours ahead."
+            },
+            {
+              "code": "exp-m5-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"observable\": \"Based on visible facts rather than assumptions\", \"align on\": \"Agree jointly about\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "observable",
+                    "right": "Based on visible facts rather than assumptions"
+                  },
+                  {
+                    "left": "align on",
+                    "right": "Agree jointly about"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m5-l4",
+          "order": 4,
+          "title": "Reading a Negotiation Memo",
+          "lesson_type": "reading",
+          "xp_reward": 24,
+          "summary": "Identify walk-away limits, levers, and non-price terms in a briefing.",
+          "content": {
+            "explanation": "Strong negotiators separate their ideal target from their walk-away point and prepare low-cost, high-value sweeteners.",
+            "passage": "Our target renewal rate is a 6% increase with a two-year commitment. If the client pushes back on price, we are authorized to hold the increase at 3% provided they expand seat volume by 20% or shift payment to annual upfront billing. Under no circumstances should we waive the implementation SLA cap. Onboarding workshops remain a low-cost concession we can offer to close before month-end.",
+            "vocabulary": [
+              {
+                "term": "walk-away point",
+                "meaning": "Hard limit beyond which you decline the deal",
+                "example": "Know your walk-away point beforehand."
+              },
+              {
+                "term": "upfront",
+                "meaning": "Paid in advance before services finish",
+                "example": "They offered annual upfront billing."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m5-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "When can the team lower the price increase to 3%?",
+              "options": [
+                "Whenever asked",
+                "If the client expands seats by 20% or pays annually upfront",
+                "Never"
+              ],
+              "correct_answer": "If the client expands seats by 20% or pays annually upfront",
+              "explanation": "Classic conditional trade-off."
+            },
+            {
+              "code": "exp-m5-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Which item is strictly non-negotiable?",
+              "options": [
+                "Onboarding workshops",
+                "The implementation SLA cap",
+                "Annual billing"
+              ],
+              "correct_answer": "The implementation SLA cap",
+              "explanation": "'Under no circumstances should we waive...' marks the hard line."
+            },
+            {
+              "code": "exp-m5-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Onboarding workshops are a low-cost ___ to close early.",
+              "options": [],
+              "correct_answer": "concession",
+              "explanation": "High perceived value, low internal cost."
+            },
+            {
+              "code": "exp-m5-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'annual upfront billing' mean?",
+              "options": [
+                "Paying monthly after use",
+                "Paying the full year in advance",
+                "Splitting over five years"
+              ],
+              "correct_answer": "Paying the full year in advance",
+              "explanation": "Improves cash flow immediately."
+            },
+            {
+              "code": "exp-m5-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: We can hold the increase at three percent with annual billing.",
+              "speech_text": "We can hold the increase at three percent with annual billing.",
+              "options": [],
+              "correct_answer": "We can hold the increase at three percent with annual billing",
+              "accepted_answers": [
+                "We can hold the increase at 3% with annual billing"
+              ],
+              "explanation": "Clean, calm trade-off statement."
+            },
+            {
+              "code": "exp-m5-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: We can include onboarding workshops if we finalize before month end.",
+              "speech_text": "We can include onboarding workshops if we finalize before month end.",
+              "options": [],
+              "correct_answer": "We can include onboarding workshops if we finalize before month end",
+              "explanation": "Creates fair urgency with a helpful incentive."
+            },
+            {
+              "code": "exp-m5-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "month",
+                "include",
+                "onboarding",
+                "we",
+                "can",
+                "before",
+                "if",
+                "finalize",
+                "We",
+                "end",
+                "workshops"
+              ],
+              "correct_answer": "We can include onboarding workshops if we finalize before month end",
+              "accepted_answers": [
+                "We can include onboarding workshops if we finalize before month end."
+              ],
+              "explanation": "Correct order: We can include onboarding workshops if we finalize before month end."
+            },
+            {
+              "code": "exp-m5-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"walk-away point\": \"Hard limit beyond which you decline the deal\", \"upfront\": \"Paid in advance before services finish\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "walk-away point",
+                    "right": "Hard limit beyond which you decline the deal"
+                  },
+                  {
+                    "left": "upfront",
+                    "right": "Paid in advance before services finish"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "order": 6,
+      "slug": "interviews-leadership-mastery",
+      "title": "Interviews & Leadership Mastery",
+      "description": "Tell high-impact career stories, answer tough interview questions, and close with presence.",
+      "lessons": [
+        {
+          "code": "exp-m6-l1",
+          "order": 1,
+          "title": "STAR Method Storytelling",
+          "lesson_type": "practice",
+          "xp_reward": 22,
+          "summary": "Frame achievements concisely using Situation, Task, Action, and Result.",
+          "content": {
+            "explanation": "Spend only 20% on context (S/T) and 80% on YOUR concrete actions and measurable outcome (A/R).",
+            "examples": [
+              "I led a three-person migration that cut page load times by 45% without downtime."
+            ],
+            "vocabulary": [
+              {
+                "term": "measurable outcome",
+                "meaning": "Result backed by a number or clear before/after",
+                "example": "End every story with a measurable outcome."
+              },
+              {
+                "term": "spearheaded",
+                "meaning": "Led an initiative from the front",
+                "example": "She spearheaded the redesign."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m6-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does the 'R' in STAR stand for?",
+              "options": [
+                "Reason",
+                "Result",
+                "Risk"
+              ],
+              "correct_answer": "Result",
+              "explanation": "Always finish with the concrete outcome."
+            },
+            {
+              "code": "exp-m6-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: She ___ a cross-functional rollout across four markets.",
+              "options": [],
+              "correct_answer": "spearheaded",
+              "accepted_answers": [
+                "led",
+                "managed"
+              ],
+              "explanation": "'Spearheaded' is a vivid leadership verb."
+            },
+            {
+              "code": "exp-m6-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Where should most of your speaking time go in STAR?",
+              "options": [
+                "Background history",
+                "Your actions and measurable results",
+                "Complaining about tools"
+              ],
+              "correct_answer": "Your actions and measurable results",
+              "explanation": "Interviewers hire for what you did and achieved."
+            },
+            {
+              "code": "exp-m6-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which result sounds strongest?",
+              "options": [
+                "Things got better.",
+                "Support tickets dropped by 32% within one quarter.",
+                "The team liked it."
+              ],
+              "correct_answer": "Support tickets dropped by 32% within one quarter.",
+              "explanation": "Numbers make impact undeniable."
+            },
+            {
+              "code": "exp-m6-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: That change reduced onboarding time by forty percent.",
+              "speech_text": "That change reduced onboarding time by forty percent.",
+              "options": [],
+              "correct_answer": "That change reduced onboarding time by forty percent",
+              "accepted_answers": [
+                "That change reduced onboarding time by 40%"
+              ],
+              "explanation": "Crisp quantified outcome."
+            },
+            {
+              "code": "exp-m6-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I spearheaded the redesign, which lifted conversions by eighteen percent.",
+              "speech_text": "I spearheaded the redesign, which lifted conversions by eighteen percent.",
+              "options": [],
+              "correct_answer": "I spearheaded the redesign which lifted conversions by eighteen percent",
+              "accepted_answers": [
+                "I spearheaded the redesign which lifted conversions by 18%"
+              ],
+              "explanation": "Deliver the percentage clearly and calmly."
+            },
+            {
+              "code": "exp-m6-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "eighteen",
+                "percent",
+                "lifted",
+                "spearheaded",
+                "redesign",
+                "which",
+                "the",
+                "by",
+                "I",
+                "conversions"
+              ],
+              "correct_answer": "I spearheaded the redesign which lifted conversions by eighteen percent",
+              "accepted_answers": [
+                "I spearheaded the redesign, which lifted conversions by eighteen percent."
+              ],
+              "explanation": "Correct order: I spearheaded the redesign which lifted conversions by eighteen percent."
+            },
+            {
+              "code": "exp-m6-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"measurable outcome\": \"Result backed by a number or clear before/after\", \"spearheaded\": \"Led an initiative from the front\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "measurable outcome",
+                    "right": "Result backed by a number or clear before/after"
+                  },
+                  {
+                    "left": "spearheaded",
+                    "right": "Led an initiative from the front"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m6-l2",
+          "order": 2,
+          "title": "Answering Curveball Questions",
+          "lesson_type": "listening",
+          "xp_reward": 24,
+          "summary": "Buy thinking time gracefully and answer failures or weaknesses with maturity.",
+          "content": {
+            "explanation": "Pause deliberately instead of rambling. Frame mistakes around reflection and the system you changed afterward.",
+            "dialogue": [
+              {
+                "speaker": "Interviewer",
+                "line": "Tell me about a time a project underperformed under your watch."
+              },
+              {
+                "speaker": "Candidate",
+                "line": "That's a great question. Early last year I underestimated integration complexity, which pushed our launch back two weeks. Since then, I run a joint spike with partner teams before locking dates—and our last four releases shipped on schedule."
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "under your watch",
+                "meaning": "While you were responsible",
+                "example": "The outage happened under his watch."
+              },
+              {
+                "term": "underestimated",
+                "meaning": "Guessed something would be smaller or easier than it was",
+                "example": "We underestimated the scope."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m6-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What made the candidate's answer effective?",
+              "options": [
+                "Blamed the partner team",
+                "Owned the mistake and showed the process fix",
+                "Claimed they never failed"
+              ],
+              "correct_answer": "Owned the mistake and showed the process fix",
+              "explanation": "Self-awareness + behavior change impresses leaders."
+            },
+            {
+              "code": "exp-m6-l2-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What does 'under your watch' mean?",
+              "options": [
+                "During your lunch break",
+                "While you were responsible",
+                "On your wrist"
+              ],
+              "correct_answer": "While you were responsible",
+              "explanation": "Refers to accountability during your leadership."
+            },
+            {
+              "code": "exp-m6-l2-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: We ___ how much testing the integration required.",
+              "options": [],
+              "correct_answer": "underestimated",
+              "explanation": "Means predicting less effort/time than reality."
+            },
+            {
+              "code": "exp-m6-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Best way to gain 2 seconds before answering a tough question?",
+              "options": [
+                "Say 'um' ten times",
+                "Pause briefly and say 'That's a great question—let me think of the clearest example.'",
+                "Change the topic"
+              ],
+              "correct_answer": "Pause briefly and say 'That's a great question—let me think of the clearest example.'",
+              "explanation": "Shows composure under pressure."
+            },
+            {
+              "code": "exp-m6-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Since then our last four releases have shipped on schedule.",
+              "speech_text": "Since then, our last four releases have shipped on schedule.",
+              "options": [],
+              "correct_answer": "Since then our last four releases have shipped on schedule",
+              "accepted_answers": [
+                "Since then our last 4 releases have shipped on schedule"
+              ],
+              "explanation": "Proof that the lesson stuck."
+            },
+            {
+              "code": "exp-m6-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I underestimated the risk early on, and I adjusted my planning process.",
+              "speech_text": "I underestimated the risk early on, and I adjusted my planning process.",
+              "options": [],
+              "correct_answer": "I underestimated the risk early on and I adjusted my planning process",
+              "explanation": "Own the fact without sounding apologetic or defensive."
+            },
+            {
+              "code": "exp-m6-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "planning",
+                "my",
+                "early",
+                "process",
+                "and",
+                "risk",
+                "underestimated",
+                "on",
+                "I",
+                "the",
+                "I",
+                "adjusted"
+              ],
+              "correct_answer": "I underestimated the risk early on and I adjusted my planning process",
+              "accepted_answers": [
+                "I underestimated the risk early on, and I adjusted my planning process."
+              ],
+              "explanation": "Correct order: I underestimated the risk early on and I adjusted my planning process."
+            },
+            {
+              "code": "exp-m6-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"under your watch\": \"While you were responsible\", \"underestimated\": \"Guessed something would be smaller or easier than it was\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "under your watch",
+                    "right": "While you were responsible"
+                  },
+                  {
+                    "left": "underestimated",
+                    "right": "Guessed something would be smaller or easier than it was"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m6-l3",
+          "order": 3,
+          "title": "Facilitating Inclusive Discussions",
+          "lesson_type": "vocabulary",
+          "xp_reward": 22,
+          "summary": "Bring quieter voices in, synthesize disagreement, and confirm decisions.",
+          "content": {
+            "explanation": "Great leaders spend less time speaking and more time drawing out perspective and crystallizing alignment.",
+            "examples": [
+              "I'd love to hear Maya's perspective before we decide.",
+              "Let me synthesize what I'm hearing so far."
+            ],
+            "vocabulary": [
+              {
+                "term": "synthesize",
+                "meaning": "Combine multiple ideas into one clear summary",
+                "example": "Let me synthesize those three points."
+              },
+              {
+                "term": "chime in",
+                "meaning": "Join a conversation politely",
+                "example": "Feel free to chime in anytime."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m6-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does 'synthesize' mean in a meeting?",
+              "options": [
+                "Repeat word-for-word",
+                "Combine viewpoints into one crisp summary",
+                "Cancel the debate"
+              ],
+              "correct_answer": "Combine viewpoints into one crisp summary",
+              "explanation": "Clarity helps groups decide."
+            },
+            {
+              "code": "exp-m6-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Feel free to ___ in if you see a gap.",
+              "options": [],
+              "correct_answer": "chime",
+              "explanation": "'Chime in' invites participation warmly."
+            },
+            {
+              "code": "exp-m6-l3-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "How do you invite a quieter colleague politely?",
+              "options": [
+                "Why aren't you talking?",
+                "I'd value your perspective on this, Alex.",
+                "You have to speak."
+              ],
+              "correct_answer": "I'd value your perspective on this, Alex.",
+              "explanation": "Warm, respectful, and low-pressure."
+            },
+            {
+              "code": "exp-m6-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which phrase confirms final alignment?",
+              "options": [
+                "Are we aligned on owners and next steps?",
+                "Okay bye.",
+                "Let's forget it."
+              ],
+              "correct_answer": "Are we aligned on owners and next steps?",
+              "explanation": "Ensures decisions turn into action."
+            },
+            {
+              "code": "exp-m6-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Before we decide I would value hearing one more perspective.",
+              "speech_text": "Before we decide, I would value hearing one more perspective.",
+              "options": [],
+              "correct_answer": "Before we decide I would value hearing one more perspective",
+              "explanation": "Inviting broader input before committing."
+            },
+            {
+              "code": "exp-m6-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Let me synthesize both viewpoints so we can align on next steps.",
+              "speech_text": "Let me synthesize both viewpoints so we can align on next steps.",
+              "options": [],
+              "correct_answer": "Let me synthesize both viewpoints so we can align on next steps",
+              "explanation": "Articulate facilitation phrasing."
+            },
+            {
+              "code": "exp-m6-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "I'd",
+                "hear",
+                "we",
+                "decide",
+                "before",
+                "love",
+                "to",
+                "Maya's",
+                "perspective"
+              ],
+              "correct_answer": "I'd love to hear Maya's perspective before we decide",
+              "accepted_answers": [
+                "I'd love to hear Maya's perspective before we decide."
+              ],
+              "explanation": "Correct order: I'd love to hear Maya's perspective before we decide."
+            },
+            {
+              "code": "exp-m6-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"synthesize\": \"Combine multiple ideas into one clear summary\", \"chime in\": \"Join a conversation politely\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "synthesize",
+                    "right": "Combine multiple ideas into one clear summary"
+                  },
+                  {
+                    "left": "chime in",
+                    "right": "Join a conversation politely"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "exp-m6-l4",
+          "order": 4,
+          "title": "Capstone: Articulating Vision & Impact",
+          "lesson_type": "reading",
+          "xp_reward": 25,
+          "summary": "Read a concise leadership vision statement and evaluate tone, clarity, and call to action.",
+          "content": {
+            "explanation": "Memorable vision statements pair an honest assessment of today with a vivid, achievable future and immediate first milestone.",
+            "passage": "Over the past year, our reliability improved dramatically, yet customers still describe onboarding as overly complex. Our mission for the next twelve months is straightforward: make every new team productive within their first afternoon. We will measure success not by the number of features we ship, but by how quickly customers achieve their first real outcome. Let's begin by removing the three highest-friction setup steps this quarter.",
+            "vocabulary": [
+              {
+                "term": "highest-friction",
+                "meaning": "Most frustrating or effortful step in a journey",
+                "example": "Eliminate the highest-friction form fields."
+              },
+              {
+                "term": "productive within their first afternoon",
+                "meaning": "Concrete, relatable time-to-value goal",
+                "example": "Clear milestones beat vague slogans."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "exp-m6-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What core problem does the statement acknowledge?",
+              "options": [
+                "Poor reliability",
+                "Overly complex onboarding",
+                "Too many customers"
+              ],
+              "correct_answer": "Overly complex onboarding",
+              "explanation": "Honesty about current gaps builds credibility."
+            },
+            {
+              "code": "exp-m6-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "How will success be measured?",
+              "options": [
+                "Number of features shipped",
+                "How fast customers achieve their first real outcome",
+                "Meeting attendance"
+              ],
+              "correct_answer": "How fast customers achieve their first real outcome",
+              "explanation": "Focuses on customer value over output."
+            },
+            {
+              "code": "exp-m6-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Let's remove the three highest-___ setup steps this quarter.",
+              "options": [],
+              "correct_answer": "friction",
+              "explanation": "Immediate, concrete first action."
+            },
+            {
+              "code": "exp-m6-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Why does 'productive within their first afternoon' beat 'be world-class'?",
+              "options": [
+                "It is vivid, specific, and measurable",
+                "It is longer",
+                "It avoids deadlines"
+              ],
+              "correct_answer": "It is vivid, specific, and measurable",
+              "explanation": "Specific goals rally teams."
+            },
+            {
+              "code": "exp-m6-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Measure success by outcomes rather than sheer feature volume.",
+              "speech_text": "Measure success by outcomes rather than sheer feature volume.",
+              "options": [],
+              "correct_answer": "Measure success by outcomes rather than sheer feature volume",
+              "explanation": "Memorable Expert capstone line."
+            },
+            {
+              "code": "exp-m6-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Our goal is simple: help every customer succeed from day one.",
+              "speech_text": "Our goal is simple: help every customer succeed from day one.",
+              "options": [],
+              "correct_answer": "Our goal is simple help every customer succeed from day one",
+              "explanation": "Clear, confident, inspiring close."
+            },
+            {
+              "code": "exp-m6-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "day",
+                "is",
+                "simple",
+                "one",
+                "succeed",
+                "customer",
+                "every",
+                "from",
+                "Our",
+                "goal",
+                "help"
+              ],
+              "correct_answer": "Our goal is simple help every customer succeed from day one",
+              "accepted_answers": [
+                "Our goal is simple: help every customer succeed from day one."
+              ],
+              "explanation": "Correct order: Our goal is simple help every customer succeed from day one."
+            },
+            {
+              "code": "exp-m6-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"highest-friction\": \"Most frustrating or effortful step in a journey\", \"productive within their first afternoon\": \"Concrete, relatable time-to-value goal\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "highest-friction",
+                    "right": "Most frustrating or effortful step in a journey"
+                  },
+                  {
+                    "left": "productive within their first afternoon",
+                    "right": "Concrete, relatable time-to-value goal"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

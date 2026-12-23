@@ -1,0 +1,3528 @@
+{
+  "modules": [
+    {
+      "level": "beginner",
+      "order": 1,
+      "slug": "greetings-everyday-basics",
+      "title": "Greetings & Everyday Basics",
+      "description": "Essential greetings, introductions, polite expressions, and the verb 'to be'.",
+      "lessons": [
+        {
+          "code": "beg-m1-l1",
+          "order": 1,
+          "title": "Common Greetings & Polite Phrases",
+          "lesson_type": "vocabulary",
+          "xp_reward": 10,
+          "summary": "Greet people naturally at different times of day and use everyday polite expressions.",
+          "content": {
+            "explanation": "Choose greetings that match the time of day and formality. Use 'please', 'thank you', 'excuse me', and 'sorry' to sound polite and friendly.",
+            "examples": [
+              "Good morning, nice to meet you.",
+              "Excuse me, could you help me?",
+              "Thank you very much for your time."
+            ],
+            "vocabulary": [
+              {
+                "term": "Good morning",
+                "meaning": "Greeting used before noon",
+                "example": "Good morning, everyone!"
+              },
+              {
+                "term": "Excuse me",
+                "meaning": "Polite phrase to get attention or pass by",
+                "example": "Excuse me, where is the exit?"
+              },
+              {
+                "term": "You're welcome",
+                "meaning": "Polite reply after someone says thank you",
+                "example": "Thanks for helping. — You're welcome!"
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m1-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which greeting is appropriate at 8:30 AM?",
+              "options": [
+                "Good night",
+                "Good morning",
+                "Goodbye"
+              ],
+              "correct_answer": "Good morning",
+              "explanation": "Use 'Good morning' before 12 PM."
+            },
+            {
+              "code": "beg-m1-l1-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What does 'How are you?' ask about?",
+              "options": [
+                "A person's name",
+                "A person's wellbeing",
+                "A person's address"
+              ],
+              "correct_answer": "A person's wellbeing",
+              "explanation": "'How are you?' asks how someone is feeling."
+            },
+            {
+              "code": "beg-m1-l1-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete the polite phrase: ___ you for your help.",
+              "options": [],
+              "correct_answer": "Thank",
+              "accepted_answers": [
+                "thank"
+              ],
+              "explanation": "'Thank you' expresses gratitude."
+            },
+            {
+              "code": "beg-m1-l1-e4",
+              "order": 4,
+              "question_type": "fill_blank",
+              "prompt": "Type the polite phrase to get someone's attention: ___ me, is this seat free?",
+              "options": [],
+              "correct_answer": "Excuse",
+              "accepted_answers": [
+                "excuse"
+              ],
+              "explanation": "Use 'Excuse me' to politely interrupt or get attention."
+            },
+            {
+              "code": "beg-m1-l1-e5",
+              "order": 5,
+              "question_type": "mcq",
+              "prompt": "Which is the best reply to 'Thank you so much!'?",
+              "options": [
+                "You're welcome.",
+                "Good night.",
+                "My name is Sam."
+              ],
+              "correct_answer": "You're welcome.",
+              "explanation": "'You're welcome' is the standard polite response to thanks."
+            },
+            {
+              "code": "beg-m1-l1-e6",
+              "order": 6,
+              "question_type": "listening",
+              "prompt": "Listen and type: Good morning, nice to meet you.",
+              "speech_text": "Good morning, nice to meet you.",
+              "options": [],
+              "correct_answer": "Good morning nice to meet you",
+              "accepted_answers": [
+                "Good morning, nice to meet you."
+              ],
+              "explanation": "Notice the clear pause after 'Good morning'."
+            },
+            {
+              "code": "beg-m1-l1-e7",
+              "order": 7,
+              "question_type": "speaking",
+              "prompt": "Say: Excuse me, thank you very much for your help.",
+              "speech_text": "Excuse me, thank you very much for your help.",
+              "options": [],
+              "correct_answer": "Excuse me thank you very much for your help",
+              "explanation": "Speak clearly and stress 'thank you very much'."
+            },
+            {
+              "code": "beg-m1-l1-wo1",
+              "order": 8,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "meet",
+                "you",
+                "nice",
+                "to",
+                "morning",
+                "Good"
+              ],
+              "correct_answer": "Good morning nice to meet you",
+              "accepted_answers": [
+                "Good morning, nice to meet you."
+              ],
+              "explanation": "Correct order: Good morning nice to meet you."
+            },
+            {
+              "code": "beg-m1-l1-match1",
+              "order": 9,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"Good morning\": \"Greeting used before noon\", \"Excuse me\": \"Polite phrase to get attention or pass by\", \"You're welcome\": \"Polite reply after someone says thank you\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "Good morning",
+                    "right": "Greeting used before noon"
+                  },
+                  {
+                    "left": "Excuse me",
+                    "right": "Polite phrase to get attention or pass by"
+                  },
+                  {
+                    "left": "You're welcome",
+                    "right": "Polite reply after someone says thank you"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m1-l2",
+          "order": 2,
+          "title": "Subject Pronouns & To Be",
+          "lesson_type": "grammar",
+          "xp_reward": 10,
+          "summary": "Pair I, you, he, she, it, we, and they with am, is, and are.",
+          "content": {
+            "explanation": "Use 'am' with I, 'is' with he/she/it, and 'are' with you/we/they. In everyday speech we often use contractions: I'm, she's, we're, they're.",
+            "examples": [
+              "I am ready to learn.",
+              "She is my colleague.",
+              "They are at the office."
+            ],
+            "vocabulary": [
+              {
+                "term": "I am / I'm",
+                "meaning": "First-person singular form of 'to be'",
+                "example": "I'm happy today."
+              },
+              {
+                "term": "He/She/It is",
+                "meaning": "Third-person singular form of 'to be'",
+                "example": "It is a sunny morning."
+              },
+              {
+                "term": "We/You/They are",
+                "meaning": "Plural and second-person form of 'to be'",
+                "example": "We are good friends."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m1-l2-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Complete: I ___ ready for class.",
+              "options": [],
+              "correct_answer": "am",
+              "accepted_answers": [
+                "'m"
+              ],
+              "explanation": "Always pair 'I' with 'am'."
+            },
+            {
+              "code": "beg-m1-l2-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Choose the correct form: She ___ a teacher.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "correct_answer": "is",
+              "explanation": "Use 'is' with singular third-person subjects like 'she'."
+            },
+            {
+              "code": "beg-m1-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Choose the correct form: We ___ late for the bus.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "correct_answer": "are",
+              "explanation": "Use 'are' with 'we'."
+            },
+            {
+              "code": "beg-m1-l2-e4",
+              "order": 4,
+              "question_type": "fill_blank",
+              "prompt": "Complete: My parents ___ from Jaipur.",
+              "options": [],
+              "correct_answer": "are",
+              "explanation": "'My parents' is plural (they), so use 'are'."
+            },
+            {
+              "code": "beg-m1-l2-e5",
+              "order": 5,
+              "question_type": "mcq",
+              "prompt": "Which question is correct?",
+              "options": [
+                "Is you hungry?",
+                "Are you hungry?",
+                "Am you hungry?"
+              ],
+              "correct_answer": "Are you hungry?",
+              "explanation": "Form questions by putting 'are' before 'you'."
+            },
+            {
+              "code": "beg-m1-l2-e6",
+              "order": 6,
+              "question_type": "listening",
+              "prompt": "Listen and type: She is a teacher and we are her students.",
+              "speech_text": "She is a teacher and we are her students.",
+              "options": [],
+              "correct_answer": "She is a teacher and we are her students",
+              "explanation": "Pay attention to 'is' after 'she' and 'are' after 'we'."
+            },
+            {
+              "code": "beg-m1-l2-e7",
+              "order": 7,
+              "question_type": "speaking",
+              "prompt": "Say: I am ready and they are happy to help.",
+              "speech_text": "I am ready and they are happy to help.",
+              "options": [],
+              "correct_answer": "I am ready and they are happy to help",
+              "explanation": "Keep the rhythm smooth between 'I am' and 'they are'."
+            },
+            {
+              "code": "beg-m1-l2-wo1",
+              "order": 8,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "ready",
+                "learn",
+                "to",
+                "I",
+                "am"
+              ],
+              "correct_answer": "I am ready to learn",
+              "accepted_answers": [
+                "I am ready to learn."
+              ],
+              "explanation": "Correct order: I am ready to learn."
+            },
+            {
+              "code": "beg-m1-l2-match1",
+              "order": 9,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"I am / I'm\": \"First-person singular form of 'to be'\", \"He/She/It is\": \"Third-person singular form of 'to be'\", \"We/You/They are\": \"Plural and second-person form of 'to be'\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "I am / I'm",
+                    "right": "First-person singular form of 'to be'"
+                  },
+                  {
+                    "left": "He/She/It is",
+                    "right": "Third-person singular form of 'to be'"
+                  },
+                  {
+                    "left": "We/You/They are",
+                    "right": "Plural and second-person form of 'to be'"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m1-l3",
+          "order": 3,
+          "title": "Meeting Someone New",
+          "lesson_type": "listening",
+          "xp_reward": 10,
+          "summary": "Listen to a short first-time introduction and catch key details.",
+          "content": {
+            "explanation": "When meeting someone new, listen for three facts: their name, where they are from, and what they do.",
+            "dialogue": [
+              {
+                "speaker": "Asha",
+                "line": "Hi! I'm Asha. What's your name?"
+              },
+              {
+                "speaker": "David",
+                "line": "Hello Asha, I'm David. Nice to meet you."
+              },
+              {
+                "speaker": "Asha",
+                "line": "Where are you from, David?"
+              },
+              {
+                "speaker": "David",
+                "line": "I'm from Canada, and I work as a designer."
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "Where are you from?",
+                "meaning": "Asks about a person's hometown or country",
+                "example": "Where are you from? — I'm from Pune."
+              },
+              {
+                "term": "What do you do?",
+                "meaning": "Asks about someone's job",
+                "example": "What do you do? — I'm an engineer."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m1-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Where is David from in the dialogue?",
+              "options": [
+                "India",
+                "Canada",
+                "Australia"
+              ],
+              "correct_answer": "Canada",
+              "explanation": "David says he is from Canada."
+            },
+            {
+              "code": "beg-m1-l3-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What is David's job?",
+              "options": [
+                "Teacher",
+                "Designer",
+                "Doctor"
+              ],
+              "correct_answer": "Designer",
+              "explanation": "He says he works as a designer."
+            },
+            {
+              "code": "beg-m1-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete the question: Where ___ you from?",
+              "options": [],
+              "correct_answer": "are",
+              "explanation": "Use 'are' with 'you'."
+            },
+            {
+              "code": "beg-m1-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "How do you ask politely about someone's name?",
+              "options": [
+                "Give me your name.",
+                "What is your name?",
+                "Who you?"
+              ],
+              "correct_answer": "What is your name?",
+              "explanation": "'What is your name?' is polite and natural."
+            },
+            {
+              "code": "beg-m1-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Hello, my name is David and I am from Canada.",
+              "speech_text": "Hello, my name is David and I am from Canada.",
+              "options": [],
+              "correct_answer": "Hello my name is David and I am from Canada",
+              "explanation": "Focus on the name and country."
+            },
+            {
+              "code": "beg-m1-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Hi, nice to meet you. Where are you from?",
+              "speech_text": "Hi, nice to meet you. Where are you from?",
+              "options": [],
+              "correct_answer": "Hi nice to meet you Where are you from",
+              "explanation": "Raise your voice slightly at the end of the question."
+            },
+            {
+              "code": "beg-m1-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "meet",
+                "to",
+                "you",
+                "from",
+                "are",
+                "Where",
+                "you",
+                "Hi",
+                "nice"
+              ],
+              "correct_answer": "Hi nice to meet you Where are you from",
+              "accepted_answers": [
+                "Hi, nice to meet you. Where are you from?"
+              ],
+              "explanation": "Correct order: Hi nice to meet you Where are you from."
+            },
+            {
+              "code": "beg-m1-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"Where are you from?\": \"Asks about a person's hometown or country\", \"What do you do?\": \"Asks about someone's job\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "Where are you from?",
+                    "right": "Asks about a person's hometown or country"
+                  },
+                  {
+                    "left": "What do you do?",
+                    "right": "Asks about someone's job"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m1-l4",
+          "order": 4,
+          "title": "Introducing Yourself Clearly",
+          "lesson_type": "practice",
+          "xp_reward": 12,
+          "summary": "Combine name, city, job, and one hobby into a simple self-introduction.",
+          "content": {
+            "explanation": "A strong beginner introduction takes just three short sentences: Name → City/Work → Hobby.",
+            "examples": [
+              "My name is Rohan.",
+              "I live in Delhi and I work in a bank.",
+              "In my free time, I enjoy cricket."
+            ],
+            "vocabulary": [
+              {
+                "term": "free time",
+                "meaning": "Hours when you are not working or studying",
+                "example": "I read in my free time."
+              },
+              {
+                "term": "live in",
+                "meaning": "To have your home in a city or country",
+                "example": "I live in Mumbai."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m1-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence is grammatically correct?",
+              "options": [
+                "I live on Delhi.",
+                "I live in Delhi.",
+                "I lives in Delhi."
+              ],
+              "correct_answer": "I live in Delhi.",
+              "explanation": "Use the preposition 'in' for cities and countries."
+            },
+            {
+              "code": "beg-m1-l4-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: In my ___ time, I listen to music.",
+              "options": [],
+              "correct_answer": "free",
+              "accepted_answers": [
+                "spare"
+              ],
+              "explanation": "'Free time' means leisure time."
+            },
+            {
+              "code": "beg-m1-l4-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Choose the right phrase for your job:",
+              "options": [
+                "I am an engineer.",
+                "I am engineer.",
+                "I engineer am."
+              ],
+              "correct_answer": "I am an engineer.",
+              "explanation": "Include 'a' or 'an' before singular job titles."
+            },
+            {
+              "code": "beg-m1-l4-e4",
+              "order": 4,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Nice to ___ you too!",
+              "options": [],
+              "correct_answer": "meet",
+              "explanation": "'Nice to meet you' uses the verb 'meet'."
+            },
+            {
+              "code": "beg-m1-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: I live in Delhi and I like cooking.",
+              "speech_text": "I live in Delhi and I like cooking.",
+              "options": [],
+              "correct_answer": "I live in Delhi and I like cooking",
+              "explanation": "Hear 'live in' linked together smoothly."
+            },
+            {
+              "code": "beg-m1-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: My name is Rohan and I enjoy learning English.",
+              "speech_text": "My name is Rohan and I enjoy learning English.",
+              "options": [],
+              "correct_answer": "My name is Rohan and I enjoy learning English",
+              "explanation": "Pronounce 'enjoy' clearly with stress on the second syllable."
+            },
+            {
+              "code": "beg-m1-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "is",
+                "Rohan",
+                "name",
+                "My"
+              ],
+              "correct_answer": "My name is Rohan",
+              "accepted_answers": [
+                "My name is Rohan."
+              ],
+              "explanation": "Correct order: My name is Rohan."
+            },
+            {
+              "code": "beg-m1-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"free time\": \"Hours when you are not working or studying\", \"live in\": \"To have your home in a city or country\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "free time",
+                    "right": "Hours when you are not working or studying"
+                  },
+                  {
+                    "left": "live in",
+                    "right": "To have your home in a city or country"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "beginner",
+      "order": 2,
+      "slug": "daily-routine-simple-present",
+      "title": "Daily Routine & Simple Present",
+      "description": "Talk about habits, schedules, and a typical day from morning to night.",
+      "lessons": [
+        {
+          "code": "beg-m2-l1",
+          "order": 1,
+          "title": "Simple Present Tense",
+          "lesson_type": "grammar",
+          "xp_reward": 10,
+          "summary": "Use simple present verbs for daily habits, facts, and repeated actions.",
+          "content": {
+            "explanation": "Use the base verb with I, you, we, and they. Add -s or -es with he, she, and it (e.g., works, drinks, goes, watches).",
+            "examples": [
+              "I wake up at 6:30 every day.",
+              "She drinks tea in the morning.",
+              "He watches the news at night."
+            ],
+            "vocabulary": [
+              {
+                "term": "wake up",
+                "meaning": "Stop sleeping",
+                "example": "I wake up early on weekdays."
+              },
+              {
+                "term": "habit",
+                "meaning": "Something you do regularly",
+                "example": "Reading before bed is a good habit."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m2-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Choose the correct verb: He ___ coffee every morning.",
+              "options": [
+                "drink",
+                "drinks",
+                "drinking"
+              ],
+              "correct_answer": "drinks",
+              "explanation": "Add -s to the verb with 'he'."
+            },
+            {
+              "code": "beg-m2-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: They ___ to the park on Sundays.",
+              "options": [],
+              "correct_answer": "go",
+              "explanation": "Use the base form 'go' with 'they'."
+            },
+            {
+              "code": "beg-m2-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which sentence describes a daily habit?",
+              "options": [
+                "I am walking now.",
+                "I walk every day.",
+                "I walked yesterday."
+              ],
+              "correct_answer": "I walk every day.",
+              "explanation": "'Every day' signals a repeated habit."
+            },
+            {
+              "code": "beg-m2-l1-e4",
+              "order": 4,
+              "question_type": "fill_blank",
+              "prompt": "Complete: My sister ___ (watch) movies on Friday nights.",
+              "options": [],
+              "correct_answer": "watches",
+              "explanation": "Verbs ending in -ch take -es with he/she/it."
+            },
+            {
+              "code": "beg-m2-l1-e5",
+              "order": 5,
+              "question_type": "mcq",
+              "prompt": "Which negative sentence is correct?",
+              "options": [
+                "He don't like tea.",
+                "He doesn't like tea.",
+                "He not like tea."
+              ],
+              "correct_answer": "He doesn't like tea.",
+              "explanation": "Use 'doesn't' + base verb for he/she/it."
+            },
+            {
+              "code": "beg-m2-l1-e6",
+              "order": 6,
+              "question_type": "listening",
+              "prompt": "Listen and type: She wakes up early and drinks hot tea.",
+              "speech_text": "She wakes up early and drinks hot tea.",
+              "options": [],
+              "correct_answer": "She wakes up early and drinks hot tea",
+              "explanation": "Listen carefully for the final -s sounds on 'wakes' and 'drinks'."
+            },
+            {
+              "code": "beg-m2-l1-e7",
+              "order": 7,
+              "question_type": "speaking",
+              "prompt": "Say: He works from home and walks every evening.",
+              "speech_text": "He works from home and walks every evening.",
+              "options": [],
+              "correct_answer": "He works from home and walks every evening",
+              "explanation": "Pronounce the -s in 'works' and 'walks'."
+            },
+            {
+              "code": "beg-m2-l1-wo1",
+              "order": 8,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "up",
+                "at",
+                "30",
+                "wake",
+                "every",
+                "6",
+                "day",
+                "I"
+              ],
+              "correct_answer": "I wake up at 6 30 every day",
+              "accepted_answers": [
+                "I wake up at 6:30 every day."
+              ],
+              "explanation": "Correct order: I wake up at 6 30 every day."
+            },
+            {
+              "code": "beg-m2-l1-match1",
+              "order": 9,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"wake up\": \"Stop sleeping\", \"habit\": \"Something you do regularly\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "wake up",
+                    "right": "Stop sleeping"
+                  },
+                  {
+                    "left": "habit",
+                    "right": "Something you do regularly"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m2-l2",
+          "order": 2,
+          "title": "A Day in the Life",
+          "lesson_type": "reading",
+          "xp_reward": 12,
+          "summary": "Read Mia's daily schedule and answer comprehension questions.",
+          "content": {
+            "explanation": "Look for time markers like 'at 7 AM', 'after lunch', and 'in the evening' to follow the order of events.",
+            "passage": "At 7 AM, Mia wakes up and opens the window. She drinks a glass of warm water and makes breakfast. At 8:30 AM, she takes the bus to her office. After lunch, she answers emails and meets her team. She finishes work at 6 PM and walks home. In the evening, Mia cooks dinner and reads a book before going to sleep at 10:30 PM.",
+            "examples": [
+              "At 7 AM, Mia wakes up.",
+              "She takes the bus to her office.",
+              "In the evening, she reads a book."
+            ],
+            "vocabulary": [
+              {
+                "term": "makes breakfast",
+                "meaning": "Prepares the morning meal",
+                "example": "She makes breakfast at 7:30."
+              },
+              {
+                "term": "takes the bus",
+                "meaning": "Travels by bus",
+                "example": "I take the bus to work."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m2-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does Mia do at 7 AM?",
+              "options": [
+                "She sleeps.",
+                "She wakes up.",
+                "She takes the bus."
+              ],
+              "correct_answer": "She wakes up.",
+              "explanation": "The passage says Mia wakes up at 7 AM."
+            },
+            {
+              "code": "beg-m2-l2-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "How does Mia travel to her office?",
+              "options": [
+                "By car",
+                "By bus",
+                "By train"
+              ],
+              "correct_answer": "By bus",
+              "explanation": "She takes the bus at 8:30 AM."
+            },
+            {
+              "code": "beg-m2-l2-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Mia reads a book in the ___.",
+              "options": [],
+              "correct_answer": "evening",
+              "explanation": "The story says she reads in the evening."
+            },
+            {
+              "code": "beg-m2-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "When does Mia finish work?",
+              "options": [
+                "At 5 PM",
+                "At 6 PM",
+                "At 8 PM"
+              ],
+              "correct_answer": "At 6 PM",
+              "explanation": "She finishes work at 6 PM and walks home."
+            },
+            {
+              "code": "beg-m2-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: She takes the bus to her office at eight thirty.",
+              "speech_text": "She takes the bus to her office at eight thirty.",
+              "options": [],
+              "correct_answer": "She takes the bus to her office at eight thirty",
+              "accepted_answers": [
+                "She takes the bus to her office at 8:30"
+              ],
+              "explanation": "Time expressions often use simple words like 'eight thirty'."
+            },
+            {
+              "code": "beg-m2-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: In the evening, I cook dinner and read a book.",
+              "speech_text": "In the evening, I cook dinner and read a book.",
+              "options": [],
+              "correct_answer": "In the evening I cook dinner and read a book",
+              "explanation": "Pause briefly after 'In the evening'."
+            },
+            {
+              "code": "beg-m2-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "wakes",
+                "AM",
+                "7",
+                "Mia",
+                "At",
+                "up"
+              ],
+              "correct_answer": "At 7 AM Mia wakes up",
+              "accepted_answers": [
+                "At 7 AM, Mia wakes up."
+              ],
+              "explanation": "Correct order: At 7 AM Mia wakes up."
+            },
+            {
+              "code": "beg-m2-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"makes breakfast\": \"Prepares the morning meal\", \"takes the bus\": \"Travels by bus\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "makes breakfast",
+                    "right": "Prepares the morning meal"
+                  },
+                  {
+                    "left": "takes the bus",
+                    "right": "Travels by bus"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m2-l3",
+          "order": 3,
+          "title": "Frequency Adverbs",
+          "lesson_type": "vocabulary",
+          "xp_reward": 10,
+          "summary": "Describe how often you do things with always, usually, often, sometimes, and never.",
+          "content": {
+            "explanation": "Place frequency adverbs before the main verb (I usually eat rice) but after the verb 'to be' (She is always on time).",
+            "examples": [
+              "I always brush my teeth twice a day.",
+              "We sometimes order pizza on Fridays.",
+              "He is never late for work."
+            ],
+            "vocabulary": [
+              {
+                "term": "always",
+                "meaning": "100% of the time",
+                "example": "She always smiles."
+              },
+              {
+                "term": "sometimes",
+                "meaning": "About 40–50% of the time",
+                "example": "I sometimes walk to work."
+              },
+              {
+                "term": "never",
+                "meaning": "0% of the time",
+                "example": "He never skips breakfast."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m2-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which adverb means '100% of the time'?",
+              "options": [
+                "Sometimes",
+                "Always",
+                "Often"
+              ],
+              "correct_answer": "Always",
+              "explanation": "'Always' means every single time."
+            },
+            {
+              "code": "beg-m2-l3-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Choose the natural word order:",
+              "options": [
+                "I drink always water.",
+                "I always drink water.",
+                "Always I water drink."
+              ],
+              "correct_answer": "I always drink water.",
+              "explanation": "Frequency adverbs go before the main verb."
+            },
+            {
+              "code": "beg-m2-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "He hates coffee, so he ___ drinks it.",
+              "options": [],
+              "correct_answer": "never",
+              "explanation": "'Never' means zero times."
+            },
+            {
+              "code": "beg-m2-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Where does 'usually' go with the verb 'to be'?",
+              "options": [
+                "She usually is calm.",
+                "She is usually calm.",
+                "Usually she calm is."
+              ],
+              "correct_answer": "She is usually calm.",
+              "explanation": "Put frequency adverbs after 'am/is/are'."
+            },
+            {
+              "code": "beg-m2-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: We usually eat dinner together at eight.",
+              "speech_text": "We usually eat dinner together at eight.",
+              "options": [],
+              "correct_answer": "We usually eat dinner together at eight",
+              "accepted_answers": [
+                "We usually eat dinner together at 8"
+              ],
+              "explanation": "Notice how 'usually' sits before 'eat'."
+            },
+            {
+              "code": "beg-m2-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I am always on time for morning meetings.",
+              "speech_text": "I am always on time for morning meetings.",
+              "options": [],
+              "correct_answer": "I am always on time for morning meetings",
+              "explanation": "Place 'always' right after 'I am'."
+            },
+            {
+              "code": "beg-m2-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "I",
+                "always",
+                "teeth",
+                "brush",
+                "day",
+                "my",
+                "a",
+                "twice"
+              ],
+              "correct_answer": "I always brush my teeth twice a day",
+              "accepted_answers": [
+                "I always brush my teeth twice a day."
+              ],
+              "explanation": "Correct order: I always brush my teeth twice a day."
+            },
+            {
+              "code": "beg-m2-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"always\": \"100% of the time\", \"sometimes\": \"About 40–50% of the time\", \"never\": \"0% of the time\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "always",
+                    "right": "100% of the time"
+                  },
+                  {
+                    "left": "sometimes",
+                    "right": "About 40–50% of the time"
+                  },
+                  {
+                    "left": "never",
+                    "right": "0% of the time"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m2-l4",
+          "order": 4,
+          "title": "Asking About Schedules",
+          "lesson_type": "listening",
+          "xp_reward": 12,
+          "summary": "Ask and answer simple present questions with Do and Does.",
+          "content": {
+            "explanation": "Use 'Do' with I/you/we/they and 'Does' with he/she/it. The main verb stays in its base form after Do/Does.",
+            "dialogue": [
+              {
+                "speaker": "Neha",
+                "line": "What time do you start work?"
+              },
+              {
+                "speaker": "Leo",
+                "line": "I start at nine o'clock, and I finish at five."
+              },
+              {
+                "speaker": "Neha",
+                "line": "Does your brother work near your office?"
+              },
+              {
+                "speaker": "Leo",
+                "line": "No, he works at the city hospital."
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "What time...?",
+                "meaning": "Asks for the exact hour",
+                "example": "What time do you leave home?"
+              },
+              {
+                "term": "Does he/she...?",
+                "meaning": "Question starter for third-person singular",
+                "example": "Does she play tennis?"
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m2-l4-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Complete: ___ you wake up early on weekends?",
+              "options": [],
+              "correct_answer": "Do",
+              "accepted_answers": [
+                "do"
+              ],
+              "explanation": "Use 'Do' with 'you'."
+            },
+            {
+              "code": "beg-m2-l4-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: ___ your sister drive to work?",
+              "options": [],
+              "correct_answer": "Does",
+              "accepted_answers": [
+                "does"
+              ],
+              "explanation": "Use 'Does' with 'your sister' (she)."
+            },
+            {
+              "code": "beg-m2-l4-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Choose the correct question:",
+              "options": [
+                "Does he works here?",
+                "Does he work here?",
+                "Do he work here?"
+              ],
+              "correct_answer": "Does he work here?",
+              "explanation": "After 'does', use the base verb 'work'."
+            },
+            {
+              "code": "beg-m2-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "In the dialogue, where does Leo's brother work?",
+              "options": [
+                "At a school",
+                "At the city hospital",
+                "In Leo's office"
+              ],
+              "correct_answer": "At the city hospital",
+              "explanation": "Leo says his brother works at the city hospital."
+            },
+            {
+              "code": "beg-m2-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: What time do you start work every day?",
+              "speech_text": "What time do you start work every day?",
+              "options": [],
+              "correct_answer": "What time do you start work every day",
+              "explanation": "Hear 'do you' spoken quickly together."
+            },
+            {
+              "code": "beg-m2-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Does she finish class at five o'clock?",
+              "speech_text": "Does she finish class at five o'clock?",
+              "options": [],
+              "correct_answer": "Does she finish class at five oclock",
+              "accepted_answers": [
+                "Does she finish class at 5 o'clock"
+              ],
+              "explanation": "Keep 'finish' in the base form after 'does'."
+            },
+            {
+              "code": "beg-m2-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "five",
+                "o'clock",
+                "she",
+                "Does",
+                "finish",
+                "at",
+                "class"
+              ],
+              "correct_answer": "Does she finish class at five o'clock",
+              "accepted_answers": [
+                "Does she finish class at five o'clock?"
+              ],
+              "explanation": "Correct order: Does she finish class at five o'clock."
+            },
+            {
+              "code": "beg-m2-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"What time...?\": \"Asks for the exact hour\", \"Does he/she...?\": \"Question starter for third-person singular\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "What time...?",
+                    "right": "Asks for the exact hour"
+                  },
+                  {
+                    "left": "Does he/she...?",
+                    "right": "Question starter for third-person singular"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "beginner",
+      "order": 3,
+      "slug": "numbers-time-questions",
+      "title": "Numbers, Time, Dates & Questions",
+      "description": "Tell time, say dates, share phone numbers, and ask clear WH-questions.",
+      "lessons": [
+        {
+          "code": "beg-m3-l1",
+          "order": 1,
+          "title": "Telling the Time",
+          "lesson_type": "vocabulary",
+          "xp_reward": 10,
+          "summary": "Read and say exact hours, half past, and quarter past/to.",
+          "content": {
+            "explanation": "You can say times directly (seven fifteen) or naturally (a quarter past seven). Use 'at' before clock times.",
+            "examples": [
+              "It is half past eight.",
+              "The train leaves at nine forty-five.",
+              "See you at noon."
+            ],
+            "vocabulary": [
+              {
+                "term": "half past",
+                "meaning": "30 minutes after the hour",
+                "example": "Half past six = 6:30."
+              },
+              {
+                "term": "quarter to",
+                "meaning": "15 minutes before the next hour",
+                "example": "Quarter to eight = 7:45."
+              },
+              {
+                "term": "noon",
+                "meaning": "12:00 PM (midday)",
+                "example": "We eat lunch at noon."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m3-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What time is 'half past four'?",
+              "options": [
+                "4:15",
+                "4:30",
+                "4:45"
+              ],
+              "correct_answer": "4:30",
+              "explanation": "'Half past' means 30 minutes past the hour."
+            },
+            {
+              "code": "beg-m3-l1-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What time is 'a quarter to nine'?",
+              "options": [
+                "8:45",
+                "9:15",
+                "9:45"
+              ],
+              "correct_answer": "8:45",
+              "explanation": "Fifteen minutes before nine is 8:45."
+            },
+            {
+              "code": "beg-m3-l1-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete with a preposition: The meeting starts ___ 10 AM.",
+              "options": [],
+              "correct_answer": "at",
+              "explanation": "Use 'at' for specific clock times."
+            },
+            {
+              "code": "beg-m3-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which word means 12:00 PM?",
+              "options": [
+                "Midnight",
+                "Noon",
+                "Dawn"
+              ],
+              "correct_answer": "Noon",
+              "explanation": "Noon is midday (12 PM); midnight is 12 AM."
+            },
+            {
+              "code": "beg-m3-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: The train leaves at a quarter past seven.",
+              "speech_text": "The train leaves at a quarter past seven.",
+              "options": [],
+              "correct_answer": "The train leaves at a quarter past seven",
+              "explanation": "'A quarter past seven' means 7:15."
+            },
+            {
+              "code": "beg-m3-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Excuse me, what time is it right now?",
+              "speech_text": "Excuse me, what time is it right now?",
+              "options": [],
+              "correct_answer": "Excuse me what time is it right now",
+              "explanation": "This is the most common polite way to ask the time."
+            },
+            {
+              "code": "beg-m3-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "eight",
+                "half",
+                "It",
+                "past",
+                "is"
+              ],
+              "correct_answer": "It is half past eight",
+              "accepted_answers": [
+                "It is half past eight."
+              ],
+              "explanation": "Correct order: It is half past eight."
+            },
+            {
+              "code": "beg-m3-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"half past\": \"30 minutes after the hour\", \"quarter to\": \"15 minutes before the next hour\", \"noon\": \"12:00 PM (midday)\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "half past",
+                    "right": "30 minutes after the hour"
+                  },
+                  {
+                    "left": "quarter to",
+                    "right": "15 minutes before the next hour"
+                  },
+                  {
+                    "left": "noon",
+                    "right": "12:00 PM (midday)"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m3-l2",
+          "order": 2,
+          "title": "Days, Months & Prepositions",
+          "lesson_type": "grammar",
+          "xp_reward": 10,
+          "summary": "Use in, on, and at correctly with days, months, dates, and seasons.",
+          "content": {
+            "explanation": "Use 'in' for months/years/seasons (in July, in 2026), 'on' for days and dates (on Monday, on May 5th), and 'at' for exact times (at 6 PM).",
+            "examples": [
+              "My birthday is in March.",
+              "The class is on Tuesday.",
+              "We meet at midnight."
+            ],
+            "vocabulary": [
+              {
+                "term": "weekday",
+                "meaning": "Monday through Friday",
+                "example": "I study English on weekdays."
+              },
+              {
+                "term": "weekend",
+                "meaning": "Saturday and Sunday",
+                "example": "We relax on the weekend."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m3-l2-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Complete: My birthday is ___ October.",
+              "options": [],
+              "correct_answer": "in",
+              "explanation": "Use 'in' for months."
+            },
+            {
+              "code": "beg-m3-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: The test is ___ Friday morning.",
+              "options": [],
+              "correct_answer": "on",
+              "explanation": "Use 'on' for specific days."
+            },
+            {
+              "code": "beg-m3-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which preposition goes with '2026'?",
+              "options": [
+                "at",
+                "on",
+                "in"
+              ],
+              "correct_answer": "in",
+              "explanation": "Use 'in' for years."
+            },
+            {
+              "code": "beg-m3-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which phrase is correct?",
+              "options": [
+                "on July 12th",
+                "in July 12th",
+                "at July 12th"
+              ],
+              "correct_answer": "on July 12th",
+              "explanation": "Full dates take 'on'."
+            },
+            {
+              "code": "beg-m3-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Our appointment is on Wednesday at ten.",
+              "speech_text": "Our appointment is on Wednesday at ten.",
+              "options": [],
+              "correct_answer": "Our appointment is on Wednesday at ten",
+              "accepted_answers": [
+                "Our appointment is on Wednesday at 10"
+              ],
+              "explanation": "Notice 'on' with the day and 'at' with the time."
+            },
+            {
+              "code": "beg-m3-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: My holiday starts in December on Monday.",
+              "speech_text": "My holiday starts in December on Monday.",
+              "options": [],
+              "correct_answer": "My holiday starts in December on Monday",
+              "explanation": "Keep 'in December' and 'on Monday' clear."
+            },
+            {
+              "code": "beg-m3-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "March",
+                "birthday",
+                "in",
+                "My",
+                "is"
+              ],
+              "correct_answer": "My birthday is in March",
+              "accepted_answers": [
+                "My birthday is in March."
+              ],
+              "explanation": "Correct order: My birthday is in March."
+            },
+            {
+              "code": "beg-m3-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"weekday\": \"Monday through Friday\", \"weekend\": \"Saturday and Sunday\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "weekday",
+                    "right": "Monday through Friday"
+                  },
+                  {
+                    "left": "weekend",
+                    "right": "Saturday and Sunday"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m3-l3",
+          "order": 3,
+          "title": "WH-Questions Basics",
+          "lesson_type": "grammar",
+          "xp_reward": 10,
+          "summary": "Use Who, What, Where, When, Why, and How to get exact information.",
+          "content": {
+            "explanation": "Who asks about a person, What about a thing, Where about a place, When about time, Why about a reason, and How about manner or condition.",
+            "examples": [
+              "Who is your manager?",
+              "Where is the nearest station?",
+              "Why are you smiling?"
+            ],
+            "vocabulary": [
+              {
+                "term": "Who",
+                "meaning": "Asks about a person",
+                "example": "Who called you?"
+              },
+              {
+                "term": "Why",
+                "meaning": "Asks for a reason",
+                "example": "Why is the shop closed?"
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m3-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which word asks about a place?",
+              "options": [
+                "When",
+                "Where",
+                "Who"
+              ],
+              "correct_answer": "Where",
+              "explanation": "'Where' asks for a location."
+            },
+            {
+              "code": "beg-m3-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: ___ is your favorite teacher?",
+              "options": [],
+              "correct_answer": "Who",
+              "accepted_answers": [
+                "who"
+              ],
+              "explanation": "Use 'Who' for a person."
+            },
+            {
+              "code": "beg-m3-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: ___ do you study English? — Because I want a better job.",
+              "options": [],
+              "correct_answer": "Why",
+              "accepted_answers": [
+                "why"
+              ],
+              "explanation": "The answer gives a reason, so ask 'Why'."
+            },
+            {
+              "code": "beg-m3-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which question asks for a price?",
+              "options": [
+                "How many does it cost?",
+                "How much does it cost?",
+                "Where much does it cost?"
+              ],
+              "correct_answer": "How much does it cost?",
+              "explanation": "Use 'How much' for prices."
+            },
+            {
+              "code": "beg-m3-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Where is the nearest metro station?",
+              "speech_text": "Where is the nearest metro station?",
+              "options": [],
+              "correct_answer": "Where is the nearest metro station",
+              "explanation": "Listen for the stress on 'nearest' and 'metro'."
+            },
+            {
+              "code": "beg-m3-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: When does the next bus arrive?",
+              "speech_text": "When does the next bus arrive?",
+              "options": [],
+              "correct_answer": "When does the next bus arrive",
+              "explanation": "Practice smooth falling intonation for WH-questions."
+            },
+            {
+              "code": "beg-m3-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "is",
+                "Who",
+                "manager",
+                "your"
+              ],
+              "correct_answer": "Who is your manager",
+              "accepted_answers": [
+                "Who is your manager?"
+              ],
+              "explanation": "Correct order: Who is your manager."
+            },
+            {
+              "code": "beg-m3-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"Who\": \"Asks about a person\", \"Why\": \"Asks for a reason\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "Who",
+                    "right": "Asks about a person"
+                  },
+                  {
+                    "left": "Why",
+                    "right": "Asks for a reason"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m3-l4",
+          "order": 4,
+          "title": "Reading a Clinic Appointment",
+          "lesson_type": "reading",
+          "xp_reward": 12,
+          "summary": "Read a short appointment reminder card and pull out the details.",
+          "content": {
+            "explanation": "Scan short notices for date, time, place, and what to bring.",
+            "passage": "Reminder: Your dental check-up with Dr. Patel is on Thursday, May 14th, at 11:15 AM. The clinic is on Oak Street, next to the post office. Please arrive ten minutes early and bring your photo ID. If you need to change the time, call us at 555-0148.",
+            "vocabulary": [
+              {
+                "term": "appointment",
+                "meaning": "A scheduled meeting with a doctor or professional",
+                "example": "I have an appointment at 11:15."
+              },
+              {
+                "term": "arrive early",
+                "meaning": "Get to a place before the scheduled time",
+                "example": "Please arrive ten minutes early."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m3-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What day is the appointment?",
+              "options": [
+                "Tuesday",
+                "Thursday",
+                "Friday"
+              ],
+              "correct_answer": "Thursday",
+              "explanation": "It is on Thursday, May 14th."
+            },
+            {
+              "code": "beg-m3-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Where is the clinic located?",
+              "options": [
+                "Next to the school",
+                "Next to the post office",
+                "Inside the mall"
+              ],
+              "correct_answer": "Next to the post office",
+              "explanation": "The notice says it is next to the post office."
+            },
+            {
+              "code": "beg-m3-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Please arrive ___ minutes early.",
+              "options": [],
+              "correct_answer": "ten",
+              "accepted_answers": [
+                "10"
+              ],
+              "explanation": "The card asks you to arrive ten minutes early."
+            },
+            {
+              "code": "beg-m3-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What should you bring with you?",
+              "options": [
+                "A photo ID",
+                "A lunchbox",
+                "A textbook"
+              ],
+              "correct_answer": "A photo ID",
+              "explanation": "It specifically requests your photo ID."
+            },
+            {
+              "code": "beg-m3-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Please arrive ten minutes early for your appointment.",
+              "speech_text": "Please arrive ten minutes early for your appointment.",
+              "options": [],
+              "correct_answer": "Please arrive ten minutes early for your appointment",
+              "accepted_answers": [
+                "Please arrive 10 minutes early for your appointment"
+              ],
+              "explanation": "Practice catching 'ten minutes early'."
+            },
+            {
+              "code": "beg-m3-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I need to change my appointment to Friday morning.",
+              "speech_text": "I need to change my appointment to Friday morning.",
+              "options": [],
+              "correct_answer": "I need to change my appointment to Friday morning",
+              "explanation": "Very useful phrase for phone calls."
+            },
+            {
+              "code": "beg-m3-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "to",
+                "to",
+                "I",
+                "morning",
+                "Friday",
+                "change",
+                "my",
+                "need",
+                "appointment"
+              ],
+              "correct_answer": "I need to change my appointment to Friday morning",
+              "accepted_answers": [
+                "I need to change my appointment to Friday morning."
+              ],
+              "explanation": "Correct order: I need to change my appointment to Friday morning."
+            },
+            {
+              "code": "beg-m3-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"appointment\": \"A scheduled meeting with a doctor or professional\", \"arrive early\": \"Get to a place before the scheduled time\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "appointment",
+                    "right": "A scheduled meeting with a doctor or professional"
+                  },
+                  {
+                    "left": "arrive early",
+                    "right": "Get to a place before the scheduled time"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "beginner",
+      "order": 4,
+      "slug": "food-shopping-directions",
+      "title": "Food, Shopping & Directions",
+      "description": "Order meals, ask prices, shop confidently, and follow street directions.",
+      "lessons": [
+        {
+          "code": "beg-m4-l1",
+          "order": 1,
+          "title": "Ordering at a Café",
+          "lesson_type": "listening",
+          "xp_reward": 12,
+          "summary": "Order food and drinks politely using 'I would like' and 'Can I have'.",
+          "content": {
+            "explanation": "Avoid blunt phrases like 'Give me coffee.' Instead use 'I'd like...' or 'Can I have..., please?'",
+            "dialogue": [
+              {
+                "speaker": "Barista",
+                "line": "Hi! What can I get for you today?"
+              },
+              {
+                "speaker": "Maya",
+                "line": "Can I have a medium iced latte and a cheese sandwich, please?"
+              },
+              {
+                "speaker": "Barista",
+                "line": "For here or to go?"
+              },
+              {
+                "speaker": "Maya",
+                "line": "To go, please. How much is that?"
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "for here",
+                "meaning": "Eating inside the café",
+                "example": "My order is for here."
+              },
+              {
+                "term": "to go / takeaway",
+                "meaning": "Taking food outside the café",
+                "example": "Two coffees to go, please."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m4-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence is the most polite way to order?",
+              "options": [
+                "Give me a tea.",
+                "I want tea now.",
+                "Could I have a tea, please?"
+              ],
+              "correct_answer": "Could I have a tea, please?",
+              "explanation": "'Could I have..., please?' is polite and natural."
+            },
+            {
+              "code": "beg-m4-l1-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What does 'to go' mean?",
+              "options": [
+                "To eat at the table",
+                "To take the food away",
+                "To cancel the order"
+              ],
+              "correct_answer": "To take the food away",
+              "explanation": "'To go' (or takeaway) means you carry it out."
+            },
+            {
+              "code": "beg-m4-l1-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: I would ___ a glass of water, please.",
+              "options": [],
+              "correct_answer": "like",
+              "explanation": "'I would like' is polite for requests."
+            },
+            {
+              "code": "beg-m4-l1-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What size drink did Maya order?",
+              "options": [
+                "Small",
+                "Medium",
+                "Large"
+              ],
+              "correct_answer": "Medium",
+              "explanation": "She asked for a medium iced latte."
+            },
+            {
+              "code": "beg-m4-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Can I have a cheese sandwich to go please?",
+              "speech_text": "Can I have a cheese sandwich to go, please?",
+              "options": [],
+              "correct_answer": "Can I have a cheese sandwich to go please",
+              "explanation": "Notice the polite rising tone on 'please'."
+            },
+            {
+              "code": "beg-m4-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I would like a medium coffee and the bill, please.",
+              "speech_text": "I would like a medium coffee and the bill, please.",
+              "options": [],
+              "correct_answer": "I would like a medium coffee and the bill please",
+              "explanation": "Speak calmly and finish clearly with 'please'."
+            },
+            {
+              "code": "beg-m4-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "medium",
+                "and",
+                "the",
+                "like",
+                "please",
+                "would",
+                "a",
+                "I",
+                "coffee",
+                "bill"
+              ],
+              "correct_answer": "I would like a medium coffee and the bill please",
+              "accepted_answers": [
+                "I would like a medium coffee and the bill, please."
+              ],
+              "explanation": "Correct order: I would like a medium coffee and the bill please."
+            },
+            {
+              "code": "beg-m4-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"for here\": \"Eating inside the café\", \"to go / takeaway\": \"Taking food outside the café\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "for here",
+                    "right": "Eating inside the café"
+                  },
+                  {
+                    "left": "to go / takeaway",
+                    "right": "Taking food outside the café"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m4-l2",
+          "order": 2,
+          "title": "Countable & Uncountable Food",
+          "lesson_type": "grammar",
+          "xp_reward": 12,
+          "summary": "Use a/an, some, any, many, and much correctly with food words.",
+          "content": {
+            "explanation": "Countable nouns (apples, eggs) can be plural and use 'many'. Uncountable nouns (rice, water, milk) cannot be plural and use 'much'.",
+            "examples": [
+              "There are some apples in the bowl.",
+              "How much milk do we need?",
+              "We don't have any sugar."
+            ],
+            "vocabulary": [
+              {
+                "term": "some",
+                "meaning": "Used in positive sentences for an unspecified amount",
+                "example": "I bought some bread."
+              },
+              {
+                "term": "any",
+                "meaning": "Used in negatives and questions",
+                "example": "Do we have any eggs?"
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m4-l2-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which noun is uncountable?",
+              "options": [
+                "Banana",
+                "Rice",
+                "Sandwich"
+              ],
+              "correct_answer": "Rice",
+              "explanation": "Rice is uncountable—we don't say 'two rices'."
+            },
+            {
+              "code": "beg-m4-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: How ___ water do you drink every day?",
+              "options": [],
+              "correct_answer": "much",
+              "explanation": "Use 'how much' with uncountable nouns like water."
+            },
+            {
+              "code": "beg-m4-l2-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: How ___ apples are in the bag?",
+              "options": [],
+              "correct_answer": "many",
+              "explanation": "Use 'how many' with countable plural nouns."
+            },
+            {
+              "code": "beg-m4-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Choose the right word: We don't have ___ milk left.",
+              "options": [
+                "some",
+                "any",
+                "many"
+              ],
+              "correct_answer": "any",
+              "explanation": "Use 'any' in negative sentences."
+            },
+            {
+              "code": "beg-m4-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: We need some bread and a dozen eggs.",
+              "speech_text": "We need some bread and a dozen eggs.",
+              "options": [],
+              "correct_answer": "We need some bread and a dozen eggs",
+              "explanation": "'A dozen' means twelve."
+            },
+            {
+              "code": "beg-m4-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Do you have any fresh oranges today?",
+              "speech_text": "Do you have any fresh oranges today?",
+              "options": [],
+              "correct_answer": "Do you have any fresh oranges today",
+              "explanation": "Stress 'fresh oranges' clearly."
+            },
+            {
+              "code": "beg-m4-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "the",
+                "bowl",
+                "in",
+                "are",
+                "some",
+                "apples",
+                "There"
+              ],
+              "correct_answer": "There are some apples in the bowl",
+              "accepted_answers": [
+                "There are some apples in the bowl."
+              ],
+              "explanation": "Correct order: There are some apples in the bowl."
+            },
+            {
+              "code": "beg-m4-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"some\": \"Used in positive sentences for an unspecified amount\", \"any\": \"Used in negatives and questions\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "some",
+                    "right": "Used in positive sentences for an unspecified amount"
+                  },
+                  {
+                    "left": "any",
+                    "right": "Used in negatives and questions"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m4-l3",
+          "order": 3,
+          "title": "Shopping & Asking Prices",
+          "lesson_type": "vocabulary",
+          "xp_reward": 10,
+          "summary": "Ask for sizes, colors, prices, and payment options in a store.",
+          "content": {
+            "explanation": "Use 'How much is this?' for one item and 'How much are these?' for plural items.",
+            "examples": [
+              "Do you have this shirt in medium?",
+              "Can I pay by card?",
+              "Is there a discount?"
+            ],
+            "vocabulary": [
+              {
+                "term": "try on",
+                "meaning": "Put on clothes in a shop to check the fit",
+                "example": "Can I try on this jacket?"
+              },
+              {
+                "term": "receipt",
+                "meaning": "Paper proof of payment",
+                "example": "Could I have the receipt, please?"
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m4-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "How do you ask the price of two shoes?",
+              "options": [
+                "How much is these shoes?",
+                "How much are these shoes?",
+                "How many are these shoes?"
+              ],
+              "correct_answer": "How much are these shoes?",
+              "explanation": "Use 'are' with plural 'these shoes'."
+            },
+            {
+              "code": "beg-m4-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Can I ___ on this blue jacket?",
+              "options": [],
+              "correct_answer": "try",
+              "explanation": "'Try on' means to test how clothing fits."
+            },
+            {
+              "code": "beg-m4-l3-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "What do you get as proof of payment?",
+              "options": [
+                "A receipt",
+                "A menu",
+                "A map"
+              ],
+              "correct_answer": "A receipt",
+              "explanation": "A receipt lists what you bought and paid."
+            },
+            {
+              "code": "beg-m4-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which question asks about payment?",
+              "options": [
+                "Can I pay by card?",
+                "Can I wear by card?",
+                "Can I eat by card?"
+              ],
+              "correct_answer": "Can I pay by card?",
+              "explanation": "'Pay by card' is standard in shops."
+            },
+            {
+              "code": "beg-m4-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Do you have this shirt in a larger size?",
+              "speech_text": "Do you have this shirt in a larger size?",
+              "options": [],
+              "correct_answer": "Do you have this shirt in a larger size",
+              "explanation": "Notice the polite request structure."
+            },
+            {
+              "code": "beg-m4-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Can I pay by card and get a receipt?",
+              "speech_text": "Can I pay by card and get a receipt?",
+              "options": [],
+              "correct_answer": "Can I pay by card and get a receipt",
+              "explanation": "Pronounce 'receipt' with a silent 'p'."
+            },
+            {
+              "code": "beg-m4-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "in",
+                "have",
+                "you",
+                "this",
+                "shirt",
+                "medium",
+                "Do"
+              ],
+              "correct_answer": "Do you have this shirt in medium",
+              "accepted_answers": [
+                "Do you have this shirt in medium?"
+              ],
+              "explanation": "Correct order: Do you have this shirt in medium."
+            },
+            {
+              "code": "beg-m4-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"try on\": \"Put on clothes in a shop to check the fit\", \"receipt\": \"Paper proof of payment\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "try on",
+                    "right": "Put on clothes in a shop to check the fit"
+                  },
+                  {
+                    "left": "receipt",
+                    "right": "Paper proof of payment"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m4-l4",
+          "order": 4,
+          "title": "Asking for Directions",
+          "lesson_type": "practice",
+          "xp_reward": 12,
+          "summary": "Understand go straight, turn left/right, across from, and on the corner.",
+          "content": {
+            "explanation": "Direction phrases use short action verbs: go straight, turn left, cross the street.",
+            "examples": [
+              "Go straight for two blocks.",
+              "Turn right at the traffic light.",
+              "The pharmacy is across from the bank."
+            ],
+            "vocabulary": [
+              {
+                "term": "across from",
+                "meaning": "On the opposite side of the street",
+                "example": "The café is across from the park."
+              },
+              {
+                "term": "on the corner",
+                "meaning": "Where two streets meet",
+                "example": "The bakery is on the corner."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m4-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "What does 'go straight' mean?",
+              "options": [
+                "Turn back",
+                "Keep walking forward",
+                "Stop immediately"
+              ],
+              "correct_answer": "Keep walking forward",
+              "explanation": "'Go straight' means continue without turning."
+            },
+            {
+              "code": "beg-m4-l4-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Turn ___ at the traffic light.",
+              "options": [],
+              "correct_answer": "left",
+              "accepted_answers": [
+                "right"
+              ],
+              "explanation": "Use 'left' or 'right' after 'turn'."
+            },
+            {
+              "code": "beg-m4-l4-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "If the bank is on the opposite side of the road, it is ___.",
+              "options": [
+                "inside the café",
+                "across from the café",
+                "behind the floor"
+              ],
+              "correct_answer": "across from the café",
+              "explanation": "'Across from' means on the opposite side."
+            },
+            {
+              "code": "beg-m4-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "How do you ask politely where the station is?",
+              "options": [
+                "Excuse me, how do I get to the station?",
+                "Station where?",
+                "Tell me station."
+              ],
+              "correct_answer": "Excuse me, how do I get to the station?",
+              "explanation": "'How do I get to...?' is natural and polite."
+            },
+            {
+              "code": "beg-m4-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: Go straight for two blocks and turn right.",
+              "speech_text": "Go straight for two blocks and turn right.",
+              "options": [],
+              "correct_answer": "Go straight for two blocks and turn right",
+              "accepted_answers": [
+                "Go straight for 2 blocks and turn right"
+              ],
+              "explanation": "Follow the two action steps in order."
+            },
+            {
+              "code": "beg-m4-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Excuse me, is the pharmacy near here?",
+              "speech_text": "Excuse me, is the pharmacy near here?",
+              "options": [],
+              "correct_answer": "Excuse me is the pharmacy near here",
+              "explanation": "Pronounce 'ph' as an /f/ sound in 'pharmacy'."
+            },
+            {
+              "code": "beg-m4-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "blocks",
+                "straight",
+                "Go",
+                "two",
+                "for"
+              ],
+              "correct_answer": "Go straight for two blocks",
+              "accepted_answers": [
+                "Go straight for two blocks."
+              ],
+              "explanation": "Correct order: Go straight for two blocks."
+            },
+            {
+              "code": "beg-m4-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"across from\": \"On the opposite side of the street\", \"on the corner\": \"Where two streets meet\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "across from",
+                    "right": "On the opposite side of the street"
+                  },
+                  {
+                    "left": "on the corner",
+                    "right": "Where two streets meet"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "beginner",
+      "order": 5,
+      "slug": "family-home-descriptions",
+      "title": "Family, Home & Describing People",
+      "description": "Talk about family members, rooms in your home, and simple descriptions.",
+      "lessons": [
+        {
+          "code": "beg-m5-l1",
+          "order": 1,
+          "title": "Family & Possessives",
+          "lesson_type": "vocabulary",
+          "xp_reward": 10,
+          "summary": "Use my, your, his, her, our, their, and possessive 's.",
+          "content": {
+            "explanation": "Add 's to show ownership: my brother's car, Priya's phone. Use possessive adjectives before nouns.",
+            "examples": [
+              "Her sister lives in London.",
+              "This is my father's shop.",
+              "Our house has a small garden."
+            ],
+            "vocabulary": [
+              {
+                "term": "cousin",
+                "meaning": "Child of your aunt or uncle",
+                "example": "My cousin visits every summer."
+              },
+              {
+                "term": "niece / nephew",
+                "meaning": "Daughter or son of your brother/sister",
+                "example": "My nephew is five years old."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m5-l1-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Who is your aunt's son?",
+              "options": [
+                "Your brother",
+                "Your cousin",
+                "Your nephew"
+              ],
+              "correct_answer": "Your cousin",
+              "explanation": "The child of your aunt or uncle is your cousin."
+            },
+            {
+              "code": "beg-m5-l1-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: That is ___ (my brother) bicycle.",
+              "options": [],
+              "correct_answer": "my brother's",
+              "accepted_answers": [
+                "brother's"
+              ],
+              "explanation": "Add 's to show it belongs to your brother."
+            },
+            {
+              "code": "beg-m5-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Choose the right word: Anjali loves ___ job.",
+              "options": [
+                "his",
+                "her",
+                "their"
+              ],
+              "correct_answer": "her",
+              "explanation": "Use 'her' for a female subject."
+            },
+            {
+              "code": "beg-m5-l1-e4",
+              "order": 4,
+              "question_type": "fill_blank",
+              "prompt": "Complete: We keep ___ shoes near the door.",
+              "options": [],
+              "correct_answer": "our",
+              "explanation": "The possessive adjective for 'we' is 'our'."
+            },
+            {
+              "code": "beg-m5-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: My older sister lives with her husband.",
+              "speech_text": "My older sister lives with her husband.",
+              "options": [],
+              "correct_answer": "My older sister lives with her husband",
+              "explanation": "Hear 'lives with' connected smoothly."
+            },
+            {
+              "code": "beg-m5-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Our family usually meets on Sunday afternoons.",
+              "speech_text": "Our family usually meets on Sunday afternoons.",
+              "options": [],
+              "correct_answer": "Our family usually meets on Sunday afternoons",
+              "explanation": "Keep the plural -s on 'afternoons'."
+            },
+            {
+              "code": "beg-m5-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "London",
+                "in",
+                "lives",
+                "sister",
+                "Her"
+              ],
+              "correct_answer": "Her sister lives in London",
+              "accepted_answers": [
+                "Her sister lives in London."
+              ],
+              "explanation": "Correct order: Her sister lives in London."
+            },
+            {
+              "code": "beg-m5-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"cousin\": \"Child of your aunt or uncle\", \"niece / nephew\": \"Daughter or son of your brother/sister\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "cousin",
+                    "right": "Child of your aunt or uncle"
+                  },
+                  {
+                    "left": "niece / nephew",
+                    "right": "Daughter or son of your brother/sister"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m5-l2",
+          "order": 2,
+          "title": "Rooms & There Is / There Are",
+          "lesson_type": "grammar",
+          "xp_reward": 12,
+          "summary": "Describe your home and neighborhood using there is and there are.",
+          "content": {
+            "explanation": "Use 'there is' before singular or uncountable nouns, and 'there are' before plural nouns.",
+            "examples": [
+              "There is a lamp on the desk.",
+              "There are two bedrooms in my flat.",
+              "Is there a balcony?"
+            ],
+            "vocabulary": [
+              {
+                "term": "balcony",
+                "meaning": "An outdoor platform attached to an upper floor",
+                "example": "We drink tea on the balcony."
+              },
+              {
+                "term": "quiet",
+                "meaning": "Having little noise",
+                "example": "Our street is very quiet at night."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m5-l2-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Complete: There ___ a big window in the kitchen.",
+              "options": [],
+              "correct_answer": "is",
+              "accepted_answers": [
+                "'s"
+              ],
+              "explanation": "Use 'is' with a singular noun ('a big window')."
+            },
+            {
+              "code": "beg-m5-l2-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Complete: There ___ four chairs around the table.",
+              "options": [],
+              "correct_answer": "are",
+              "explanation": "Use 'are' with plural nouns ('four chairs')."
+            },
+            {
+              "code": "beg-m5-l2-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Choose the correct question:",
+              "options": [
+                "Are there a lift?",
+                "Is there a lift?",
+                "There is a lift?"
+              ],
+              "correct_answer": "Is there a lift?",
+              "explanation": "Invert 'there is' to ask a yes/no question."
+            },
+            {
+              "code": "beg-m5-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which room is used for cooking?",
+              "options": [
+                "Bedroom",
+                "Kitchen",
+                "Bathroom"
+              ],
+              "correct_answer": "Kitchen",
+              "explanation": "Meals are prepared in the kitchen."
+            },
+            {
+              "code": "beg-m5-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: There are two bedrooms and a sunny balcony.",
+              "speech_text": "There are two bedrooms and a sunny balcony.",
+              "options": [],
+              "correct_answer": "There are two bedrooms and a sunny balcony",
+              "accepted_answers": [
+                "There are 2 bedrooms and a sunny balcony"
+              ],
+              "explanation": "Listen for 'there are' before the plural noun."
+            },
+            {
+              "code": "beg-m5-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: There is a small park near my apartment.",
+              "speech_text": "There is a small park near my apartment.",
+              "options": [],
+              "correct_answer": "There is a small park near my apartment",
+              "explanation": "Stress 'small park' and 'apartment'."
+            },
+            {
+              "code": "beg-m5-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "lamp",
+                "There",
+                "the",
+                "a",
+                "desk",
+                "is",
+                "on"
+              ],
+              "correct_answer": "There is a lamp on the desk",
+              "accepted_answers": [
+                "There is a lamp on the desk."
+              ],
+              "explanation": "Correct order: There is a lamp on the desk."
+            },
+            {
+              "code": "beg-m5-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"balcony\": \"An outdoor platform attached to an upper floor\", \"quiet\": \"Having little noise\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "balcony",
+                    "right": "An outdoor platform attached to an upper floor"
+                  },
+                  {
+                    "left": "quiet",
+                    "right": "Having little noise"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m5-l3",
+          "order": 3,
+          "title": "Describing People",
+          "lesson_type": "vocabulary",
+          "xp_reward": 12,
+          "summary": "Use everyday adjectives to describe appearance and personality.",
+          "content": {
+            "explanation": "In English, adjectives go BEFORE the noun (a kind teacher) or AFTER 'to be' (the teacher is kind).",
+            "examples": [
+              "He is tall and wears glasses.",
+              "She is friendly and patient.",
+              "They have short curly hair."
+            ],
+            "vocabulary": [
+              {
+                "term": "patient",
+                "meaning": "Calm when waiting or helping others",
+                "example": "My teacher is very patient."
+              },
+              {
+                "term": "friendly",
+                "meaning": "Kind and pleasant to talk to",
+                "example": "The neighbors are friendly."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m5-l3-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which sentence has the right adjective order?",
+              "options": [
+                "She is a teacher kind.",
+                "She is a kind teacher.",
+                "She a kind is teacher."
+              ],
+              "correct_answer": "She is a kind teacher.",
+              "explanation": "Adjectives come before the noun in English."
+            },
+            {
+              "code": "beg-m5-l3-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What is the opposite of 'shy'?",
+              "options": [
+                "Quiet",
+                "Confident",
+                "Tired"
+              ],
+              "correct_answer": "Confident",
+              "explanation": "Confident people feel comfortable speaking with others."
+            },
+            {
+              "code": "beg-m5-l3-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: My friend ___ glasses when he reads.",
+              "options": [],
+              "correct_answer": "wears",
+              "explanation": "Use the verb 'wear' for glasses, hats, and clothes."
+            },
+            {
+              "code": "beg-m5-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which describes personality rather than looks?",
+              "options": [
+                "Tall",
+                "Helpful",
+                "Curly"
+              ],
+              "correct_answer": "Helpful",
+              "explanation": "'Helpful' describes how someone behaves."
+            },
+            {
+              "code": "beg-m5-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: She is tall, friendly, and very patient.",
+              "speech_text": "She is tall, friendly, and very patient.",
+              "options": [],
+              "correct_answer": "She is tall friendly and very patient",
+              "explanation": "Three adjectives in a smooth list."
+            },
+            {
+              "code": "beg-m5-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: My neighbor is kind and always willing to help.",
+              "speech_text": "My neighbor is kind and always willing to help.",
+              "options": [],
+              "correct_answer": "My neighbor is kind and always willing to help",
+              "explanation": "Keep 'neighbor' stressed on the first syllable."
+            },
+            {
+              "code": "beg-m5-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "is",
+                "glasses",
+                "tall",
+                "and",
+                "wears",
+                "He"
+              ],
+              "correct_answer": "He is tall and wears glasses",
+              "accepted_answers": [
+                "He is tall and wears glasses."
+              ],
+              "explanation": "Correct order: He is tall and wears glasses."
+            },
+            {
+              "code": "beg-m5-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"patient\": \"Calm when waiting or helping others\", \"friendly\": \"Kind and pleasant to talk to\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "patient",
+                    "right": "Calm when waiting or helping others"
+                  },
+                  {
+                    "left": "friendly",
+                    "right": "Kind and pleasant to talk to"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m5-l4",
+          "order": 4,
+          "title": "A Note About a New Apartment",
+          "lesson_type": "reading",
+          "xp_reward": 15,
+          "summary": "Read a friendly message describing a new home.",
+          "content": {
+            "explanation": "Notice how the writer groups facts about the apartment, the furniture, and the neighborhood.",
+            "passage": "Hi Sam, I finally moved into my new apartment! It is on the third floor, so it gets plenty of sunlight in the morning. There is a cozy living room with a grey sofa, and the kitchen is small but modern. Best of all, there is a quiet park just five minutes away on foot. Come visit me next weekend!",
+            "vocabulary": [
+              {
+                "term": "cozy",
+                "meaning": "Warm, small, and comfortable",
+                "example": "It's a cozy living room."
+              },
+              {
+                "term": "plenty of",
+                "meaning": "More than enough",
+                "example": "The room gets plenty of sunlight."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m5-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Which floor is the apartment on?",
+              "options": [
+                "First floor",
+                "Third floor",
+                "Fifth floor"
+              ],
+              "correct_answer": "Third floor",
+              "explanation": "The writer moved into the third floor."
+            },
+            {
+              "code": "beg-m5-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "How is the kitchen described?",
+              "options": [
+                "Large and old",
+                "Small but modern",
+                "Dark and noisy"
+              ],
+              "correct_answer": "Small but modern",
+              "explanation": "It says 'small but modern'."
+            },
+            {
+              "code": "beg-m5-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "The park is just ___ minutes away on foot.",
+              "options": [],
+              "correct_answer": "five",
+              "accepted_answers": [
+                "5"
+              ],
+              "explanation": "The message says five minutes away."
+            },
+            {
+              "code": "beg-m5-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "What does 'cozy' mean in the message?",
+              "options": [
+                "Comfortable and warm",
+                "Cold and empty",
+                "Expensive"
+              ],
+              "correct_answer": "Comfortable and warm",
+              "explanation": "'Cozy' describes a warm, comfortable space."
+            },
+            {
+              "code": "beg-m5-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: The kitchen is small but very modern and bright.",
+              "speech_text": "The kitchen is small but very modern and bright.",
+              "options": [],
+              "correct_answer": "The kitchen is small but very modern and bright",
+              "explanation": "Notice the contrast word 'but'."
+            },
+            {
+              "code": "beg-m5-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: Come visit my new apartment next weekend.",
+              "speech_text": "Come visit my new apartment next weekend.",
+              "options": [],
+              "correct_answer": "Come visit my new apartment next weekend",
+              "explanation": "Warm, friendly tone fits invitations."
+            },
+            {
+              "code": "beg-m5-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "apartment",
+                "Come",
+                "my",
+                "next",
+                "new",
+                "weekend",
+                "visit"
+              ],
+              "correct_answer": "Come visit my new apartment next weekend",
+              "accepted_answers": [
+                "Come visit my new apartment next weekend."
+              ],
+              "explanation": "Correct order: Come visit my new apartment next weekend."
+            },
+            {
+              "code": "beg-m5-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"cozy\": \"Warm, small, and comfortable\", \"plenty of\": \"More than enough\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "cozy",
+                    "right": "Warm, small, and comfortable"
+                  },
+                  {
+                    "left": "plenty of",
+                    "right": "More than enough"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "beginner",
+      "order": 6,
+      "slug": "present-continuous-past-basics",
+      "title": "Right Now & Yesterday Basics",
+      "description": "Describe what is happening right now and share simple past events.",
+      "lessons": [
+        {
+          "code": "beg-m6-l1",
+          "order": 1,
+          "title": "Present Continuous (Now)",
+          "lesson_type": "grammar",
+          "xp_reward": 12,
+          "summary": "Use am/is/are + verb-ing for actions happening right now.",
+          "content": {
+            "explanation": "Use simple present for habits ('I cook every day') and present continuous for right now ('I am cooking now').",
+            "examples": [
+              "I am waiting at the gate.",
+              "She is talking on the phone.",
+              "They are learning English."
+            ],
+            "vocabulary": [
+              {
+                "term": "right now",
+                "meaning": "At this exact moment",
+                "example": "He is driving right now."
+              },
+              {
+                "term": "at the moment",
+                "meaning": "Currently / right now",
+                "example": "I'm busy at the moment."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m6-l1-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Look! It ___ (rain) outside.",
+              "options": [],
+              "correct_answer": "is raining",
+              "accepted_answers": [
+                "'s raining"
+              ],
+              "explanation": "'Look!' signals something happening right now."
+            },
+            {
+              "code": "beg-m6-l1-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Choose the right sentence for right now:",
+              "options": [
+                "She cooks dinner now.",
+                "She is cooking dinner now.",
+                "She cooked dinner now."
+              ],
+              "correct_answer": "She is cooking dinner now.",
+              "explanation": "Use is + verb-ing for ongoing actions."
+            },
+            {
+              "code": "beg-m6-l1-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Which word does NOT normally take -ing here?",
+              "options": [
+                "Running",
+                "Knowing",
+                "Writing"
+              ],
+              "correct_answer": "Knowing",
+              "explanation": "'Know' is a state verb—say 'I know', not 'I am knowing'."
+            },
+            {
+              "code": "beg-m6-l1-e4",
+              "order": 4,
+              "question_type": "fill_blank",
+              "prompt": "Complete: We ___ (watch) a movie at the moment.",
+              "options": [],
+              "correct_answer": "are watching",
+              "accepted_answers": [
+                "'re watching"
+              ],
+              "explanation": "Pair 'we' with 'are' + watching."
+            },
+            {
+              "code": "beg-m6-l1-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: She is talking to a customer on the phone.",
+              "speech_text": "She is talking to a customer on the phone.",
+              "options": [],
+              "correct_answer": "She is talking to a customer on the phone",
+              "explanation": "Catch 'is talking' as one smooth phrase."
+            },
+            {
+              "code": "beg-m6-l1-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I am waiting outside the main entrance right now.",
+              "speech_text": "I am waiting outside the main entrance right now.",
+              "options": [],
+              "correct_answer": "I am waiting outside the main entrance right now",
+              "explanation": "Clear everyday sentence for phone calls."
+            },
+            {
+              "code": "beg-m6-l1-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "gate",
+                "waiting",
+                "at",
+                "the",
+                "I",
+                "am"
+              ],
+              "correct_answer": "I am waiting at the gate",
+              "accepted_answers": [
+                "I am waiting at the gate."
+              ],
+              "explanation": "Correct order: I am waiting at the gate."
+            },
+            {
+              "code": "beg-m6-l1-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"right now\": \"At this exact moment\", \"at the moment\": \"Currently / right now\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "right now",
+                    "right": "At this exact moment"
+                  },
+                  {
+                    "left": "at the moment",
+                    "right": "Currently / right now"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m6-l2",
+          "order": 2,
+          "title": "Simple Past: Regular Verbs",
+          "lesson_type": "grammar",
+          "xp_reward": 12,
+          "summary": "Talk about yesterday using -ed verbs and time markers.",
+          "content": {
+            "explanation": "Regular verbs form the past by adding -ed (walked, cleaned, worked). Use 'didn't' + base verb for negatives.",
+            "examples": [
+              "I worked late yesterday.",
+              "We cleaned the house on Saturday.",
+              "She didn't call last night."
+            ],
+            "vocabulary": [
+              {
+                "term": "yesterday",
+                "meaning": "The day before today",
+                "example": "I called him yesterday."
+              },
+              {
+                "term": "last night",
+                "meaning": "The evening/night of yesterday",
+                "example": "We watched a match last night."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m6-l2-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Complete: Yesterday, I ___ (walk) to the market.",
+              "options": [],
+              "correct_answer": "walked",
+              "explanation": "Add -ed to regular verb 'walk'."
+            },
+            {
+              "code": "beg-m6-l2-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "Choose the correct negative sentence:",
+              "options": [
+                "I didn't watched TV.",
+                "I didn't watch TV.",
+                "I not watched TV."
+              ],
+              "correct_answer": "I didn't watch TV.",
+              "explanation": "After 'didn't', use the base verb 'watch'."
+            },
+            {
+              "code": "beg-m6-l2-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: She ___ (study) English for an hour last night.",
+              "options": [],
+              "correct_answer": "studied",
+              "explanation": "Change -y after a consonant to -ied."
+            },
+            {
+              "code": "beg-m6-l2-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which word signals the simple past?",
+              "options": [
+                "Usually",
+                "Last week",
+                "Right now"
+              ],
+              "correct_answer": "Last week",
+              "explanation": "'Last week' refers to a finished past time."
+            },
+            {
+              "code": "beg-m6-l2-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: We stayed home and cooked dinner last night.",
+              "speech_text": "We stayed home and cooked dinner last night.",
+              "options": [],
+              "correct_answer": "We stayed home and cooked dinner last night",
+              "explanation": "Hear the -ed ending on both 'stayed' and 'cooked'."
+            },
+            {
+              "code": "beg-m6-l2-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: I finished my homework before dinner yesterday.",
+              "speech_text": "I finished my homework before dinner yesterday.",
+              "options": [],
+              "correct_answer": "I finished my homework before dinner yesterday",
+              "explanation": "The -ed in 'finished' sounds like a soft /t/."
+            },
+            {
+              "code": "beg-m6-l2-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "worked",
+                "yesterday",
+                "I",
+                "late"
+              ],
+              "correct_answer": "I worked late yesterday",
+              "accepted_answers": [
+                "I worked late yesterday."
+              ],
+              "explanation": "Correct order: I worked late yesterday."
+            },
+            {
+              "code": "beg-m6-l2-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"yesterday\": \"The day before today\", \"last night\": \"The evening/night of yesterday\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "yesterday",
+                    "right": "The day before today"
+                  },
+                  {
+                    "left": "last night",
+                    "right": "The evening/night of yesterday"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m6-l3",
+          "order": 3,
+          "title": "Common Irregular Past Verbs",
+          "lesson_type": "vocabulary",
+          "xp_reward": 12,
+          "summary": "Master go/went, eat/ate, buy/bought, see/saw, and take/took.",
+          "content": {
+            "explanation": "Many common verbs do not take -ed in the past. Memorize them in pairs: go–went, buy–bought, come–came, have–had.",
+            "examples": [
+              "We went to the beach.",
+              "I bought fresh fruit.",
+              "He saw an old friend."
+            ],
+            "vocabulary": [
+              {
+                "term": "went",
+                "meaning": "Past tense of 'go'",
+                "example": "She went home early."
+              },
+              {
+                "term": "bought",
+                "meaning": "Past tense of 'buy'",
+                "example": "I bought a new phone."
+              },
+              {
+                "term": "took",
+                "meaning": "Past tense of 'take'",
+                "example": "We took the early train."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m6-l3-e1",
+              "order": 1,
+              "question_type": "fill_blank",
+              "prompt": "Write the past tense of 'go': Yesterday we ___ to the zoo.",
+              "options": [],
+              "correct_answer": "went",
+              "explanation": "The irregular past of 'go' is 'went'."
+            },
+            {
+              "code": "beg-m6-l3-e2",
+              "order": 2,
+              "question_type": "fill_blank",
+              "prompt": "Write the past tense of 'buy': She ___ a gift for her mom.",
+              "options": [],
+              "correct_answer": "bought",
+              "explanation": "The past of 'buy' is 'bought'."
+            },
+            {
+              "code": "beg-m6-l3-e3",
+              "order": 3,
+              "question_type": "mcq",
+              "prompt": "Choose the correct past tense of 'eat':",
+              "options": [
+                "eated",
+                "ate",
+                "eaten"
+              ],
+              "correct_answer": "ate",
+              "explanation": "'Ate' is the simple past form of 'eat'."
+            },
+            {
+              "code": "beg-m6-l3-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Choose the correct sentence:",
+              "options": [
+                "I saw him yesterday.",
+                "I seed him yesterday.",
+                "I see him yesterday."
+              ],
+              "correct_answer": "I saw him yesterday.",
+              "explanation": "The simple past of 'see' is 'saw'."
+            },
+            {
+              "code": "beg-m6-l3-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: I went to the store and bought some apples.",
+              "speech_text": "I went to the store and bought some apples.",
+              "options": [],
+              "correct_answer": "I went to the store and bought some apples",
+              "explanation": "Notice both irregular verbs: 'went' and 'bought'."
+            },
+            {
+              "code": "beg-m6-l3-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: We took the morning train and had a great day.",
+              "speech_text": "We took the morning train and had a great day.",
+              "options": [],
+              "correct_answer": "We took the morning train and had a great day",
+              "explanation": "Practice smooth flow across 'took' and 'had'."
+            },
+            {
+              "code": "beg-m6-l3-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "beach",
+                "We",
+                "went",
+                "to",
+                "the"
+              ],
+              "correct_answer": "We went to the beach",
+              "accepted_answers": [
+                "We went to the beach."
+              ],
+              "explanation": "Correct order: We went to the beach."
+            },
+            {
+              "code": "beg-m6-l3-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"went\": \"Past tense of 'go'\", \"bought\": \"Past tense of 'buy'\", \"took\": \"Past tense of 'take'\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "went",
+                    "right": "Past tense of 'go'"
+                  },
+                  {
+                    "left": "bought",
+                    "right": "Past tense of 'buy'"
+                  },
+                  {
+                    "left": "took",
+                    "right": "Past tense of 'take'"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        },
+        {
+          "code": "beg-m6-l4",
+          "order": 4,
+          "title": "Weekend Catch-Up Conversation",
+          "lesson_type": "listening",
+          "xp_reward": 15,
+          "summary": "Review Beginner skills by following a chat about last weekend.",
+          "content": {
+            "explanation": "Listen for past verbs (went, visited, stayed) and follow-up questions ('Did you...?', 'How was it?').",
+            "dialogue": [
+              {
+                "speaker": "Sara",
+                "line": "How was your weekend, Kabir?"
+              },
+              {
+                "speaker": "Kabir",
+                "line": "It was great! On Saturday I visited my grandparents."
+              },
+              {
+                "speaker": "Sara",
+                "line": "That's nice! Did you go anywhere on Sunday?"
+              },
+              {
+                "speaker": "Kabir",
+                "line": "No, I stayed home and cooked lunch with my sister."
+              }
+            ],
+            "vocabulary": [
+              {
+                "term": "How was...?",
+                "meaning": "Asks about a past experience",
+                "example": "How was your trip?"
+              },
+              {
+                "term": "stay home",
+                "meaning": "Remain at your house instead of going out",
+                "example": "We stayed home because of the rain."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "code": "beg-m6-l4-e1",
+              "order": 1,
+              "question_type": "mcq",
+              "prompt": "Who did Kabir visit on Saturday?",
+              "options": [
+                "His friends",
+                "His grandparents",
+                "His boss"
+              ],
+              "correct_answer": "His grandparents",
+              "explanation": "Kabir said he visited his grandparents on Saturday."
+            },
+            {
+              "code": "beg-m6-l4-e2",
+              "order": 2,
+              "question_type": "mcq",
+              "prompt": "What did Kabir do on Sunday?",
+              "options": [
+                "Traveled by bus",
+                "Stayed home and cooked",
+                "Went shopping"
+              ],
+              "correct_answer": "Stayed home and cooked",
+              "explanation": "He cooked lunch at home with his sister."
+            },
+            {
+              "code": "beg-m6-l4-e3",
+              "order": 3,
+              "question_type": "fill_blank",
+              "prompt": "Complete: ___ you go anywhere on Sunday?",
+              "options": [],
+              "correct_answer": "Did",
+              "accepted_answers": [
+                "did"
+              ],
+              "explanation": "Use 'Did' to form yes/no questions in the simple past."
+            },
+            {
+              "code": "beg-m6-l4-e4",
+              "order": 4,
+              "question_type": "mcq",
+              "prompt": "Which question asks about someone's past weekend?",
+              "options": [
+                "How is your weekend yesterday?",
+                "How was your weekend?",
+                "How are your weekend?"
+              ],
+              "correct_answer": "How was your weekend?",
+              "explanation": "Use past tense 'was' for a finished weekend."
+            },
+            {
+              "code": "beg-m6-l4-e5",
+              "order": 5,
+              "question_type": "listening",
+              "prompt": "Listen and type: How was your weekend did you go anywhere?",
+              "speech_text": "How was your weekend? Did you go anywhere?",
+              "options": [],
+              "correct_answer": "How was your weekend did you go anywhere",
+              "explanation": "Two classic Monday morning conversation starters."
+            },
+            {
+              "code": "beg-m6-l4-e6",
+              "order": 6,
+              "question_type": "speaking",
+              "prompt": "Say: My weekend was great, thank you for asking.",
+              "speech_text": "My weekend was great, thank you for asking.",
+              "options": [],
+              "correct_answer": "My weekend was great thank you for asking",
+              "explanation": "Natural, polite reply in everyday and work chats."
+            },
+            {
+              "code": "beg-m6-l4-wo1",
+              "order": 7,
+              "question_type": "word_order",
+              "prompt": "Arrange the words in the correct order:",
+              "options": [
+                "for",
+                "My",
+                "great",
+                "you",
+                "asking",
+                "was",
+                "weekend",
+                "thank"
+              ],
+              "correct_answer": "My weekend was great thank you for asking",
+              "accepted_answers": [
+                "My weekend was great, thank you for asking."
+              ],
+              "explanation": "Correct order: My weekend was great thank you for asking."
+            },
+            {
+              "code": "beg-m6-l4-match1",
+              "order": 8,
+              "question_type": "matching",
+              "prompt": "Match each phrase with its meaning:",
+              "options": [],
+              "correct_answer": "{\"How was...?\": \"Asks about a past experience\", \"stay home\": \"Remain at your house instead of going out\"}",
+              "metadata": {
+                "pairs": [
+                  {
+                    "left": "How was...?",
+                    "right": "Asks about a past experience"
+                  },
+                  {
+                    "left": "stay home",
+                    "right": "Remain at your house instead of going out"
+                  }
+                ]
+              },
+              "explanation": "Great job connecting each key phrase to its meaning."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
