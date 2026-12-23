@@ -1,4 +1,4 @@
-from core.utils import hash_password, now_utc
+from projects.rms.core.utils import hash_password, now_utc
 
 
 def test_health(api_client):

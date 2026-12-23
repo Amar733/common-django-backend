@@ -1,5 +1,5 @@
 from bson import ObjectId
-from core.utils import hash_password, now_utc
+from projects.rms.core.utils import hash_password, now_utc
 
 
 def _create_super_admin_and_login(api_client, db):

@@ -1,30 +1,14 @@
 from bson import ObjectId
 from django.http import JsonResponse
-from ninja import Router
 from ninja.errors import HttpError
 
-from projects.rms.apps.auth_api.schemas import LoginIn, RegisterIn
-from projects.rms.core.auth import (
-    AuthUser,
-    JWTAuth,
-    clear_session_cookie,
-    set_session_cookie,
-    sign_jwt,
-)
+from projects.rms.schemas.auth import LoginIn, RegisterIn
+from projects.rms.core.auth import AuthUser, clear_session_cookie, set_session_cookie, sign_jwt
 from projects.rms.core.db import get_db
-from projects.rms.core.utils import (
-    hash_password,
-    now_utc,
-    parse_object_id,
-    slugify_business_name,
-    verify_password,
-)
-
-router = Router(tags=["Auth"])
+from projects.rms.core.utils import hash_password, now_utc, parse_object_id, slugify_business_name, verify_password
 
 
-@router.post("/register")
-def register(request, payload: RegisterIn):
+def register_view(payload: RegisterIn) -> JsonResponse:
     db = get_db()
     normalized_email = payload.email.lower().strip()
 
@@ -139,8 +123,7 @@ def register(request, payload: RegisterIn):
     return response
 
 
-@router.post("/login")
-def login(request, payload: LoginIn):
+def login_view(payload: LoginIn) -> JsonResponse:
     db = get_db()
     normalized_email = payload.email.lower().strip()
 
@@ -217,15 +200,7 @@ def login(request, payload: LoginIn):
     return response
 
 
-@router.post("/logout")
-def logout(request):
-    response = JsonResponse({"ok": True})
-    clear_session_cookie(response)
-    return response
-
-
-@router.get("/me", auth=JWTAuth())
-def me(request):
+def me_view(request) -> dict:
     db = get_db()
     user_oid = parse_object_id(request.auth.userId, "userId")
     user = db.users.find_one({"_id": user_oid}, {"passwordHash": 0})

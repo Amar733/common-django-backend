@@ -17,12 +17,7 @@ ALLOWED_HOSTS = [
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "corsheaders",
-    "core.apps.CoreConfig",
-    "apps.auth_api",
-    "apps.admin_api",
-    "apps.tenant_api",
-    "apps.orders_api",
-    "apps.operations_api",
+    "projects.rms.core.apps.CoreConfig",
 ]
 
 MIDDLEWARE = [

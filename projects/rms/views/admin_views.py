@@ -1,18 +1,14 @@
 import re
-from ninja import Router
 from ninja.errors import HttpError
 from pymongo import DESCENDING, ReturnDocument
 
-from projects.rms.apps.admin_api.schemas import PlanPatchIn, StatusPatchIn
-from projects.rms.core.auth import JWTAuth, require_roles
+from projects.rms.schemas.admin import PlanPatchIn, StatusPatchIn
+from projects.rms.core.auth import require_roles
 from projects.rms.core.db import get_db
 from projects.rms.core.utils import now_utc, parse_object_id
 
-router = Router(auth=JWTAuth(), tags=["Super Admin"])
 
-
-@router.get("/stats")
-def get_stats(request):
+def get_stats_view(request) -> dict:
     require_roles(request, "SUPER_ADMIN")
     db = get_db()
 
@@ -21,9 +17,7 @@ def get_stats(request):
     suspended_businesses = db.businesses.count_documents({"status": "SUSPENDED"})
     total_outlets = db.outlets.count_documents({})
     total_users = db.users.count_documents({"role": {"$ne": "SUPER_ADMIN"}})
-    recent_signups = list(
-        db.businesses.find().sort("createdAt", DESCENDING).limit(5)
-    )
+    recent_signups = list(db.businesses.find().sort("createdAt", DESCENDING).limit(5))
 
     return {
         "totalBusinesses": total_businesses,
@@ -46,15 +40,7 @@ def get_stats(request):
     }
 
 
-@router.get("/businesses")
-def list_businesses(
-    request,
-    search: str = "",
-    status: str = "",
-    plan: str = "",
-    page: int = 1,
-    limit: int = 20,
-):
+def list_businesses_view(request, search: str, status: str, plan: str, page: int, limit: int) -> dict:
     require_roles(request, "SUPER_ADMIN")
     db = get_db()
 
@@ -128,8 +114,7 @@ def list_businesses(
     }
 
 
-@router.get("/businesses/{business_id}")
-def get_business_detail(request, business_id: str):
+def get_business_detail_view(request, business_id: str) -> dict:
     require_roles(request, "SUPER_ADMIN")
     db = get_db()
     biz_oid = parse_object_id(business_id, "businessId")
@@ -180,8 +165,7 @@ def get_business_detail(request, business_id: str):
     }
 
 
-@router.patch("/businesses/{business_id}/status")
-def update_business_status(request, business_id: str, payload: StatusPatchIn):
+def update_business_status_view(request, business_id: str, payload: StatusPatchIn) -> dict:
     require_roles(request, "SUPER_ADMIN")
     db = get_db()
     biz_oid = parse_object_id(business_id, "businessId")
@@ -203,8 +187,7 @@ def update_business_status(request, business_id: str, payload: StatusPatchIn):
     }
 
 
-@router.patch("/businesses/{business_id}/plan")
-def update_business_plan(request, business_id: str, payload: PlanPatchIn):
+def update_business_plan_view(request, business_id: str, payload: PlanPatchIn) -> dict:
     require_roles(request, "SUPER_ADMIN")
     db = get_db()
     biz_oid = parse_object_id(business_id, "businessId")

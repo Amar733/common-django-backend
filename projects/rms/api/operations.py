@@ -5,7 +5,7 @@ from ninja import Query, Router, Status
 from ninja.errors import HttpError
 from pymongo import ASCENDING, DESCENDING, ReturnDocument
 
-from projects.rms.apps.operations_api.schemas import (
+from projects.rms.schemas.operations import (
     AdjustStockIn,
     CustomerIn,
     CustomerPatchIn,

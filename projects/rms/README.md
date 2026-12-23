@@ -16,6 +16,7 @@ Python REST API built with **Django + Django Ninja + PyMongo**, designed as a wi
 
 ```powershell
 python manage.py seed_admin
+python manage.py seed_admin --email admin@example.com --password "StrongPassword123" --name "Super Admin"
 python manage.py seed_demo
 ```
 

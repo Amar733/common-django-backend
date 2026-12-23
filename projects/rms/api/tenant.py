@@ -4,7 +4,7 @@ from ninja import Router, Status
 from ninja.errors import HttpError
 from pymongo import ASCENDING, DESCENDING, ReturnDocument
 
-from projects.rms.apps.tenant_api.schemas import (
+from projects.rms.schemas.tenant import (
     AreaIn,
     CategoryIn,
     CategoryPatchIn,

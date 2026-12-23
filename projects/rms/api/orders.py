@@ -3,7 +3,7 @@ from ninja import Router, Status
 from ninja.errors import HttpError
 from pymongo import ASCENDING, DESCENDING, ReturnDocument
 
-from projects.rms.apps.orders_api.schemas import CreateOrderIn, KotStatusIn, SettleOrderIn
+from projects.rms.schemas.orders import CreateOrderIn, KotStatusIn, SettleOrderIn
 from projects.rms.core.auth import TenantAuth, require_roles
 from projects.rms.core.db import get_db, get_next_order_sequence
 from projects.rms.core.utils import now_utc, parse_object_id

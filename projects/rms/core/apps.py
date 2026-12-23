@@ -3,11 +3,11 @@ from django.apps import AppConfig
 
 class CoreConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "projects.rms.core"
+    name = "projects.rms"
     label = "rms_core"
 
     def ready(self):
-        from .db import get_db
+        from projects.rms.core.db import get_db
         try:
             db = get_db()
             print(f"[RMS] MongoDB connected successfully. DB: {db.name}")

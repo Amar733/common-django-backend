@@ -1,10 +1,10 @@
 from ninja import NinjaAPI
 
-from projects.rms.apps.admin_api.router import router as admin_router
-from projects.rms.apps.auth_api.router import router as auth_router
-from projects.rms.apps.operations_api.router import router as operations_router
-from projects.rms.apps.orders_api.router import router as orders_router
-from projects.rms.apps.tenant_api.router import router as tenant_router
+from projects.rms.api.admin import router as admin_router
+from projects.rms.api.auth import router as auth_router
+from projects.rms.api.operations import router as operations_router
+from projects.rms.api.orders import router as orders_router
+from projects.rms.api.tenant import router as tenant_router
 from projects.rms.core.exceptions import register_exception_handlers
 from projects.rms.core.utils import now_utc
 
