@@ -101,3 +101,59 @@ def test_tenant_isolation_and_catalog_floor_settings(api_client):
     assert patch_settings.status_code == 200
     assert patch_settings.json()["outlet"]["taxRate"] == 12
     assert patch_settings.json()["outlet"]["invoicePrefix"] == "TA"
+
+
+def test_tenant_reservation_date_filter(api_client, clean_test_db):
+    token_a = _register_tenant(api_client, "Reservation Tenant", "reservations@tenant.test")
+    token_b = _register_tenant(api_client, "Other Tenant", "other-reservations@tenant.test")
+
+    business_a = clean_test_db.businesses.find_one({"name": "Reservation Tenant"})
+    business_b = clean_test_db.businesses.find_one({"name": "Other Tenant"})
+    outlet_a = clean_test_db.outlets.find_one({"businessId": business_a["_id"]})
+    outlet_b = clean_test_db.outlets.find_one({"businessId": business_b["_id"]})
+
+    clean_test_db.reservations.insert_many(
+        [
+            {
+                "businessId": business_a["_id"],
+                "outletId": outlet_a["_id"],
+                "date": "2026-12-23",
+                "reservationTime": "19:30",
+                "customerName": "A Guest",
+                "partySize": 4,
+                "status": "CONFIRMED",
+            },
+            {
+                "businessId": business_a["_id"],
+                "outletId": outlet_a["_id"],
+                "date": "2026-12-24",
+                "reservationTime": "20:00",
+                "customerName": "Tomorrow Guest",
+                "partySize": 2,
+                "status": "PENDING",
+            },
+            {
+                "businessId": business_b["_id"],
+                "outletId": outlet_b["_id"],
+                "date": "2026-12-23",
+                "reservationTime": "21:00",
+                "customerName": "Other Guest",
+                "partySize": 6,
+                "status": "CONFIRMED",
+            },
+        ]
+    )
+
+    res = api_client.get(
+        "/api/tenant/reservations?date=2026-12-23",
+        HTTP_AUTHORIZATION=f"Bearer {token_a}",
+    )
+    assert res.status_code == 200
+    reservations = res.json()["reservations"]
+    assert [item["customerName"] for item in reservations] == ["A Guest"]
+
+    invalid = api_client.get(
+        "/api/tenant/reservations?date=23-12-2026",
+        HTTP_AUTHORIZATION=f"Bearer {token_a}",
+    )
+    assert invalid.status_code == 400

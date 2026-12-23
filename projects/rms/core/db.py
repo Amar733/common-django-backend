@@ -51,6 +51,9 @@ def ensure_indexes(db: Database | None = None) -> None:
     target.orders.create_index([("businessId", ASCENDING), ("createdAt", DESCENDING)])
     target.orders.create_index([("outletId", ASCENDING), ("orderNumber", ASCENDING)], unique=True)
     target.orders.create_index([("businessId", ASCENDING), ("status", ASCENDING)])
+    target.reservations.create_index([("businessId", ASCENDING), ("outletId", ASCENDING)])
+    target.reservations.create_index([("businessId", ASCENDING), ("date", ASCENDING)])
+    target.reservations.create_index([("businessId", ASCENDING), ("reservationDate", ASCENDING)])
     target.customers.create_index([("businessId", ASCENDING), ("phone", ASCENDING)], unique=True)
     target.ingredients.create_index([("businessId", ASCENDING), ("name", ASCENDING)])
     target.stockmovements.create_index(
