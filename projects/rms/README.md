@@ -30,6 +30,19 @@ python manage.py runserver 0.0.0.0:5001
 - Health check: `GET http://localhost:5001/api/health`
 - Interactive Swagger docs: `http://localhost:5001/api/docs`
 
+## Deploy to Render
+
+The repository includes a `render.yaml` blueprint. Deploy it as a Blueprint or
+create a Web Service with:
+
+- Root Directory: `projects/rms`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `gunicorn rms_project.wsgi:application --bind 0.0.0.0:$PORT`
+
+Set `MONGODB_URI`, `MONGODB_DB_NAME`, `JWT_SECRET`, `DJANGO_SECRET_KEY`,
+`CORS_ORIGINS`, and `ALLOWED_HOSTS` in the Render environment. The local
+`.env` file is not uploaded and cannot be used by Render.
+
 ## Run Tests
 
 ```powershell
