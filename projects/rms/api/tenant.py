@@ -15,8 +15,9 @@ from projects.rms.schemas.tenant import (
     TableIn,
     TablePatchIn,
 )
-from projects.rms.core.auth import TenantAuth, require_roles
+from projects.rms.core.auth import TenantAuth
 from projects.rms.core.db import get_db
+from projects.rms.core.permissions import require_any_permission, require_permission
 from projects.rms.core.utils import now_utc, parse_object_id
 
 router = Router(auth=TenantAuth(), tags=["Tenant"])
@@ -133,6 +134,7 @@ def _serialize_table(t: dict) -> dict:
 
 @router.get("/overview")
 def get_overview(request):
+    require_permission(request, "dashboard", "read")
     db = get_db()
     biz_oid = _biz_oid(request)
     return {
@@ -149,6 +151,7 @@ def get_sales_history(
     dateTo: str | None = None,
     status: str | None = None,
 ):
+    require_permission(request, "salesHistory", "read")
     db = get_db()
     biz_oid = _biz_oid(request)
     query: dict = {"businessId": biz_oid}
@@ -281,6 +284,7 @@ def get_sales_history(
 # ---------------- CATEGORIES ----------------
 @router.get("/categories")
 def list_categories(request):
+    require_any_permission(request, [("menu", "read"), ("pos", "read"), ("orders", "read")])
     db = get_db()
     biz_oid = _biz_oid(request)
     cats = list(
@@ -293,6 +297,7 @@ def list_categories(request):
 
 @router.post("/categories", response={201: dict})
 def create_category(request, payload: CategoryIn):
+    require_permission(request, "menu", "create")
     db = get_db()
     biz_oid = _biz_oid(request)
     now = now_utc()
@@ -311,6 +316,7 @@ def create_category(request, payload: CategoryIn):
 
 @router.patch("/categories/{category_id}")
 def update_category(request, category_id: str, payload: CategoryPatchIn):
+    require_permission(request, "menu", "update")
     db = get_db()
     biz_oid = _biz_oid(request)
     cat_oid = parse_object_id(category_id, "categoryId")
@@ -331,6 +337,7 @@ def update_category(request, category_id: str, payload: CategoryPatchIn):
 
 @router.delete("/categories/{category_id}")
 def delete_category(request, category_id: str):
+    require_permission(request, "menu", "delete")
     db = get_db()
     biz_oid = _biz_oid(request)
     cat_oid = parse_object_id(category_id, "categoryId")
@@ -343,6 +350,7 @@ def delete_category(request, category_id: str):
 # ---------------- MENU ITEMS ----------------
 @router.get("/menu-items")
 def list_menu_items(request, categoryId: str | None = None, barcode: str | None = None):
+    require_any_permission(request, [("menu", "read"), ("pos", "read"), ("orders", "read")])
     db = get_db()
     biz_oid = _biz_oid(request)
     query: dict = {"businessId": biz_oid}
@@ -362,6 +370,7 @@ def list_menu_items(request, categoryId: str | None = None, barcode: str | None 
 
 @router.post("/menu-items", response={201: dict})
 def create_menu_item(request, payload: MenuItemIn):
+    require_permission(request, "menu", "create")
     db = get_db()
     biz_oid = _biz_oid(request)
     cat_oid = parse_object_id(payload.categoryId, "categoryId")
@@ -395,6 +404,7 @@ def create_menu_item(request, payload: MenuItemIn):
 
 @router.patch("/menu-items/{item_id}")
 def update_menu_item(request, item_id: str, payload: MenuItemPatchIn):
+    require_permission(request, "menu", "update")
     db = get_db()
     biz_oid = _biz_oid(request)
     item_oid = parse_object_id(item_id, "itemId")
@@ -422,6 +432,7 @@ def update_menu_item(request, item_id: str, payload: MenuItemPatchIn):
 
 @router.patch("/menu-items/{item_id}/stock")
 def toggle_menu_item_stock(request, item_id: str, payload: StockToggleIn):
+    require_permission(request, "menu", "update")
     db = get_db()
     biz_oid = _biz_oid(request)
     item_oid = parse_object_id(item_id, "itemId")
@@ -438,6 +449,7 @@ def toggle_menu_item_stock(request, item_id: str, payload: StockToggleIn):
 
 @router.delete("/menu-items/{item_id}")
 def delete_menu_item(request, item_id: str):
+    require_permission(request, "menu", "delete")
     db = get_db()
     biz_oid = _biz_oid(request)
     item_oid = parse_object_id(item_id, "itemId")
@@ -450,6 +462,7 @@ def delete_menu_item(request, item_id: str):
 # ---------------- FLOOR AREAS & TABLES ----------------
 @router.get("/areas")
 def list_areas(request):
+    require_any_permission(request, [("tables", "read"), ("pos", "read"), ("orders", "read")])
     db = get_db()
     biz_oid = _biz_oid(request)
     areas = list(db.floorareas.find({"businessId": biz_oid}).sort("createdAt", ASCENDING))
@@ -467,6 +480,7 @@ def list_areas(request):
 
 @router.post("/areas", response={201: dict})
 def create_area(request, payload: AreaIn):
+    require_permission(request, "tables", "create")
     db = get_db()
     biz_oid = _biz_oid(request)
     name = payload.name.strip()
@@ -501,6 +515,7 @@ def create_area(request, payload: AreaIn):
 
 @router.delete("/areas/{area_id}")
 def delete_area(request, area_id: str):
+    require_permission(request, "tables", "delete")
     db = get_db()
     biz_oid = _biz_oid(request)
     area_oid = parse_object_id(area_id, "areaId")
@@ -513,6 +528,7 @@ def delete_area(request, area_id: str):
 
 @router.get("/tables")
 def list_tables(request, areaId: str | None = None):
+    require_any_permission(request, [("tables", "read"), ("pos", "read"), ("orders", "read")])
     db = get_db()
     biz_oid = _biz_oid(request)
     query: dict = {"businessId": biz_oid}
@@ -524,6 +540,7 @@ def list_tables(request, areaId: str | None = None):
 
 @router.post("/tables", response={201: dict})
 def create_table(request, payload: TableIn):
+    require_permission(request, "tables", "create")
     db = get_db()
     biz_oid = _biz_oid(request)
     area_oid = parse_object_id(payload.areaId, "areaId")
@@ -550,6 +567,7 @@ def create_table(request, payload: TableIn):
 
 @router.patch("/tables/{table_id}")
 def update_table(request, table_id: str, payload: TablePatchIn):
+    require_permission(request, "tables", "update")
     db = get_db()
     biz_oid = _biz_oid(request)
     table_oid = parse_object_id(table_id, "tableId")
@@ -585,6 +603,7 @@ def update_table(request, table_id: str, payload: TablePatchIn):
 
 @router.delete("/tables/{table_id}")
 def delete_table(request, table_id: str):
+    require_permission(request, "tables", "delete")
     db = get_db()
     biz_oid = _biz_oid(request)
     table_oid = parse_object_id(table_id, "tableId")
@@ -597,6 +616,7 @@ def delete_table(request, table_id: str):
 # ---------------- SETTINGS ----------------
 @router.get("/settings")
 def get_settings(request):
+    require_any_permission(request, [("settings", "read"), ("pos", "read"), ("orders", "read")])
     db = get_db()
     biz_oid = _biz_oid(request)
     business = db.businesses.find_one({"_id": biz_oid})
@@ -630,7 +650,7 @@ def get_settings(request):
 
 @router.patch("/settings")
 def update_settings(request, payload: SettingsPatchIn):
-    require_roles(request, "OWNER", "MANAGER")
+    require_permission(request, "settings", "update")
     db = get_db()
     biz_oid = _biz_oid(request)
     now = now_utc()

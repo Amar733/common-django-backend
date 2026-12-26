@@ -27,11 +27,43 @@ class AdjustStockIn(BaseModel):
         return v
 
 
+class CrudPermissionIn(BaseModel):
+    create: bool = False
+    read: bool = False
+    update: bool = False
+    delete: bool = False
+
+
+class RoleIn(BaseModel):
+    name: str = Field(min_length=2, max_length=60)
+    key: str | None = None
+    description: str = Field(default="", max_length=240)
+    permissions: dict[str, CrudPermissionIn]
+
+    @field_validator("key")
+    @classmethod
+    def validate_key(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        cleaned = re.sub(r"[^A-Z0-9_]+", "_", v.strip().upper()).strip("_")
+        if not cleaned:
+            return None
+        if len(cleaned) < 2 or len(cleaned) > 40:
+            raise ValueError("Role key must be between 2 and 40 characters")
+        return cleaned
+
+
+class RolePatchIn(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=60)
+    description: str | None = Field(default=None, max_length=240)
+    permissions: dict[str, CrudPermissionIn] | None = None
+
+
 class StaffIn(BaseModel):
     name: str = Field(min_length=2)
     email: str
     password: str = Field(min_length=6)
-    role: Literal["MANAGER", "CASHIER", "CHEF", "WAITER"]
+    role: str = Field(min_length=2, max_length=40)
 
     @field_validator("email")
     @classmethod
@@ -41,9 +73,22 @@ class StaffIn(BaseModel):
             raise ValueError("Invalid email")
         return cleaned
 
+    @field_validator("role")
+    @classmethod
+    def validate_role(cls, v: str) -> str:
+        return v.strip().upper()
+
 
 class StaffStatusIn(BaseModel):
-    isActive: bool
+    isActive: bool | None = None
+    role: str | None = Field(default=None, min_length=2, max_length=40)
+
+    @field_validator("role")
+    @classmethod
+    def validate_role(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        return v.strip().upper()
 
 
 class CustomerIn(BaseModel):

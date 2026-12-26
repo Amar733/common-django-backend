@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from projects.rms.core.db import get_db
 from projects.rms.core.utils import now_utc, parse_object_id
 
-UserRole = Literal["SUPER_ADMIN", "OWNER", "MANAGER", "CASHIER", "CHEF", "WAITER"]
+UserRole = str
 
 
 class AuthUser(BaseModel):

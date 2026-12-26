@@ -13,6 +13,11 @@ from projects.rms.core.auth import (
 )
 from projects.rms.core.db import get_db
 from projects.rms.core.modules import get_default_modules, resolve_business_modules
+from projects.rms.core.permissions import (
+    full_permissions,
+    get_effective_permissions,
+    get_role_display_name,
+)
 from projects.rms.core.utils import (
     hash_password,
     now_utc,
@@ -117,9 +122,11 @@ def register(request, payload: RegisterIn):
                 "name": user_doc["name"],
                 "email": user_doc["email"],
                 "role": user_doc["role"],
+                "roleName": "Owner",
                 "businessId": str(business_id),
                 "outletId": str(outlet_id),
             },
+            "permissions": full_permissions(),
             "business": {
                 "id": str(business_id),
                 "name": business_doc["name"],
@@ -189,9 +196,11 @@ def login(request, payload: LoginIn):
                 "name": user["name"],
                 "email": user["email"],
                 "role": user["role"],
+                "roleName": get_role_display_name(db, business_id_str, user["role"]),
                 "businessId": business_id_str,
                 "outletId": outlet_id_str,
             },
+            "permissions": get_effective_permissions(db, business_id_str, user["role"]),
             "business": (
                 {
                     "id": str(business_doc["_id"]),
@@ -250,15 +259,18 @@ def me(request):
         db.outlets.find_one({"_id": user["outletId"]}) if user.get("outletId") else None
     )
 
+    business_id_str = str(user["businessId"]) if user.get("businessId") else None
     return {
         "user": {
             "id": str(user["_id"]),
             "name": user["name"],
             "email": user["email"],
             "role": user["role"],
-            "businessId": str(user["businessId"]) if user.get("businessId") else None,
+            "roleName": get_role_display_name(db, business_id_str, user["role"]),
+            "businessId": business_id_str,
             "outletId": str(user["outletId"]) if user.get("outletId") else None,
         },
+        "permissions": get_effective_permissions(db, business_id_str, user["role"]),
         "business": (
             {
                 "id": str(business["_id"]),

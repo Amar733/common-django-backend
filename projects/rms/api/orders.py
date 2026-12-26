@@ -9,9 +9,10 @@ from projects.rms.schemas.orders import (
     SettleOrderIn,
     UpdateOrderIn,
 )
-from projects.rms.core.auth import TenantAuth, require_roles
+from projects.rms.core.auth import TenantAuth
 from projects.rms.core.db import get_db, get_next_order_sequence
 from projects.rms.core.modules import resolve_business_modules
+from projects.rms.core.permissions import require_any_permission, require_permission
 from projects.rms.core.utils import now_utc, parse_object_id
 
 router = Router(auth=TenantAuth(), tags=["Orders & KDS"])
@@ -61,6 +62,7 @@ def _serialize_order(o: dict) -> dict:
 
 @router.get("/orders")
 def list_orders(request, status: str | None = None):
+    require_any_permission(request, [("orders", "read"), ("salesHistory", "read")])
     db = get_db()
     biz_oid = _biz_oid(request)
     query: dict = {"businessId": biz_oid}
@@ -73,6 +75,7 @@ def list_orders(request, status: str | None = None):
 
 @router.get("/orders/{order_id}")
 def get_order(request, order_id: str):
+    require_any_permission(request, [("orders", "read"), ("salesHistory", "read")])
     db = get_db()
     biz_oid = _biz_oid(request)
     order_oid = parse_object_id(order_id, "orderId")
@@ -84,6 +87,7 @@ def get_order(request, order_id: str):
 
 @router.post("/orders", response={201: dict})
 def create_order(request, payload: CreateOrderIn):
+    require_any_permission(request, [("orders", "create"), ("pos", "create")])
     db = get_db()
     biz_oid = _biz_oid(request)
 
@@ -339,6 +343,7 @@ def create_order(request, payload: CreateOrderIn):
 
 @router.post("/orders/{order_id}/settle")
 def settle_order(request, order_id: str, payload: SettleOrderIn):
+    require_any_permission(request, [("orders", "update"), ("pos", "create")])
     db = get_db()
     biz_oid = _biz_oid(request)
     order_oid = parse_object_id(order_id, "orderId")
@@ -565,7 +570,7 @@ def _adjust_customer_stats(
 
 @router.patch("/orders/{order_id}")
 def update_order(request, order_id: str, payload: UpdateOrderIn):
-    require_roles(request, "OWNER", "MANAGER")
+    require_permission(request, "orders", "update")
     db = get_db()
     biz_oid = _biz_oid(request)
     order_oid = parse_object_id(order_id, "orderId")
@@ -846,7 +851,7 @@ def update_order(request, order_id: str, payload: UpdateOrderIn):
 
 @router.delete("/orders/{order_id}")
 def delete_order(request, order_id: str):
-    require_roles(request, "OWNER", "MANAGER")
+    require_permission(request, "orders", "delete")
     db = get_db()
     biz_oid = _biz_oid(request)
     order_oid = parse_object_id(order_id, "orderId")
@@ -882,7 +887,7 @@ def delete_order(request, order_id: str):
 
 @router.patch("/orders/{order_id}/cancel")
 def cancel_order(request, order_id: str):
-    require_roles(request, "OWNER", "MANAGER")
+    require_permission(request, "orders", "update")
     db = get_db()
     biz_oid = _biz_oid(request)
     order_oid = parse_object_id(order_id, "orderId")
@@ -907,6 +912,7 @@ def cancel_order(request, order_id: str):
 
 @router.get("/kds")
 def list_kds_tickets(request):
+    require_permission(request, "kds", "read")
     db = get_db()
     biz_oid = _biz_oid(request)
     business = db.businesses.find_one({"_id": biz_oid}, {"businessType": 1, "modules": 1})
@@ -950,6 +956,7 @@ def list_kds_tickets(request):
 
 @router.patch("/kds/{order_id}/items/{item_id}")
 def update_kds_item_status(request, order_id: str, item_id: str, payload: KotStatusIn):
+    require_permission(request, "kds", "update")
     db = get_db()
     biz_oid = _biz_oid(request)
     order_oid = parse_object_id(order_id, "orderId")
