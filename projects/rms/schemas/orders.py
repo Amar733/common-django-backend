@@ -3,6 +3,32 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 
+def _validate_delivery_date(v: str | None) -> str | None:
+    if v is None:
+        return None
+    cleaned = v.strip()
+    if not cleaned:
+        return None
+    try:
+        datetime.strptime(cleaned, "%Y-%m-%d")
+    except ValueError as exc:
+        raise ValueError("Invalid deliveryDate format. Use YYYY-MM-DD") from exc
+    return cleaned
+
+
+def _validate_delivery_time(v: str | None) -> str | None:
+    if v is None:
+        return None
+    cleaned = v.strip()
+    if not cleaned:
+        return None
+    try:
+        datetime.strptime(cleaned, "%H:%M")
+    except ValueError as exc:
+        raise ValueError("Invalid deliveryTime format. Use HH:MM") from exc
+    return cleaned
+
+
 class OrderItemIn(BaseModel):
     menuItemId: str = Field(min_length=1)
     name: str = Field(min_length=1)
@@ -24,30 +50,33 @@ class CreateOrderIn(BaseModel):
     @field_validator("deliveryDate")
     @classmethod
     def validate_delivery_date(cls, v: str | None) -> str | None:
-        if v is None:
-            return None
-        cleaned = v.strip()
-        if not cleaned:
-            return None
-        try:
-            datetime.strptime(cleaned, "%Y-%m-%d")
-        except ValueError as exc:
-            raise ValueError("Invalid deliveryDate format. Use YYYY-MM-DD") from exc
-        return cleaned
+        return _validate_delivery_date(v)
 
     @field_validator("deliveryTime")
     @classmethod
     def validate_delivery_time(cls, v: str | None) -> str | None:
-        if v is None:
-            return None
-        cleaned = v.strip()
-        if not cleaned:
-            return None
-        try:
-            datetime.strptime(cleaned, "%H:%M")
-        except ValueError as exc:
-            raise ValueError("Invalid deliveryTime format. Use HH:MM") from exc
-        return cleaned
+        return _validate_delivery_time(v)
+
+
+class UpdateOrderIn(BaseModel):
+    orderType: Literal["DINE_IN", "TAKEAWAY", "DELIVERY", "WALK_IN"] | None = None
+    tableId: str | None = None
+    customerId: str | None = None
+    discountAmount: float | None = Field(default=None, ge=0)
+    deliveryDate: str | None = None
+    deliveryTime: str | None = None
+    items: list[OrderItemIn] | None = Field(default=None, min_length=1)
+    paymentMethod: Literal["CASH", "CARD", "UPI"] | None = None
+
+    @field_validator("deliveryDate")
+    @classmethod
+    def validate_delivery_date(cls, v: str | None) -> str | None:
+        return _validate_delivery_date(v)
+
+    @field_validator("deliveryTime")
+    @classmethod
+    def validate_delivery_time(cls, v: str | None) -> str | None:
+        return _validate_delivery_time(v)
 
 
 class PaymentIn(BaseModel):

@@ -479,3 +479,234 @@ def test_clothing_variant_stock_deduction_and_barcode_lookup(api_client, clean_t
     after_sellout = api_client.get("/api/tenant/menu-items", **headers).json()["items"][0]
     assert after_sellout["totalStock"] == 0.0
     assert after_sellout["inStock"] is False
+
+
+def test_edit_and_delete_order_updates_stock_tables_customers_and_totals(
+    api_client, clean_test_db
+):
+    reg = api_client.post(
+        "/api/auth/register",
+        data={
+            "businessName": "Bill Edit Test",
+            "outletName": "Main",
+            "businessType": "DINE_IN",
+            "ownerName": "Owner",
+            "email": "edit@bill.test",
+            "password": "Password123",
+        },
+        content_type="application/json",
+    )
+    assert reg.status_code == 201
+    owner_headers = {"HTTP_AUTHORIZATION": f"Bearer {reg.json()['token']}"}
+
+    # Create cashier user to verify RBAC
+    cashier_res = api_client.post(
+        "/api/tenant/staff",
+        data={
+            "name": "Cashier User",
+            "email": "cashier@bill.test",
+            "password": "Password123",
+            "role": "CASHIER",
+        },
+        content_type="application/json",
+        **owner_headers,
+    )
+    assert cashier_res.status_code == 201
+    cashier_login = api_client.post(
+        "/api/auth/login",
+        data={"email": "cashier@bill.test", "password": "Password123"},
+        content_type="application/json",
+    )
+    cashier_headers = {"HTTP_AUTHORIZATION": f"Bearer {cashier_login.json()['token']}"}
+
+    cat = api_client.post(
+        "/api/tenant/categories",
+        data={"name": "Mains"},
+        content_type="application/json",
+        **owner_headers,
+    ).json()["category"]
+
+    dish = api_client.post(
+        "/api/tenant/menu-items",
+        data={
+            "categoryId": cat["id"],
+            "name": "Special Thali",
+            "price": 200,
+            "taxRate": 5,
+            "trackInventory": True,
+            "stockQty": 2,
+        },
+        content_type="application/json",
+        **owner_headers,
+    ).json()["item"]
+
+    area = api_client.post(
+        "/api/tenant/areas",
+        data={"name": "Hall"},
+        content_type="application/json",
+        **owner_headers,
+    ).json()["area"]
+
+    t1 = api_client.post(
+        "/api/tenant/tables",
+        data={"areaId": area["id"], "tableNumber": "T1", "capacity": 4},
+        content_type="application/json",
+        **owner_headers,
+    ).json()["table"]
+    t2 = api_client.post(
+        "/api/tenant/tables",
+        data={"areaId": area["id"], "tableNumber": "T2", "capacity": 4},
+        content_type="application/json",
+        **owner_headers,
+    ).json()["table"]
+
+    cust1 = api_client.post(
+        "/api/tenant/customers",
+        data={"name": "Amit", "phone": "9000000001"},
+        content_type="application/json",
+        **owner_headers,
+    ).json()["customer"]
+    cust2 = api_client.post(
+        "/api/tenant/customers",
+        data={"name": "Priya", "phone": "9000000002"},
+        content_type="application/json",
+        **owner_headers,
+    ).json()["customer"]
+
+    # Create order using all 2 units of stock (flips inStock -> False)
+    created = api_client.post(
+        "/api/tenant/orders",
+        data={
+            "orderType": "DINE_IN",
+            "tableId": t1["id"],
+            "customerId": cust1["id"],
+            "items": [
+                {
+                    "menuItemId": dish["id"],
+                    "name": "Special Thali",
+                    "quantity": 2,
+                    "unitPrice": 200,
+                }
+            ],
+        },
+        content_type="application/json",
+        **owner_headers,
+    )
+    assert created.status_code == 201
+    order = created.json()["order"]
+    assert order["totalAmount"] == 420.0
+
+    # Cashier cannot edit or delete
+    assert (
+        api_client.patch(
+            f"/api/tenant/orders/{order['id']}",
+            data={"discountAmount": 10},
+            content_type="application/json",
+            **cashier_headers,
+        ).status_code
+        == 403
+    )
+    assert (
+        api_client.delete(
+            f"/api/tenant/orders/{order['id']}",
+            **cashier_headers,
+        ).status_code
+        == 403
+    )
+
+    # Owner edits order: move table T1->T2, qty 2->1 (should work even though item is out of stock), add discount
+    edited = api_client.patch(
+        f"/api/tenant/orders/{order['id']}",
+        data={
+            "tableId": t2["id"],
+            "discountAmount": 50,
+            "deliveryDate": "2026-12-31",
+            "deliveryTime": "18:00",
+            "items": [
+                {
+                    "menuItemId": dish["id"],
+                    "name": "Special Thali",
+                    "quantity": 1,
+                    "unitPrice": 1,  # ignored; server uses DB price 200
+                    "notes": "Less spicy",
+                }
+            ],
+        },
+        content_type="application/json",
+        **owner_headers,
+    )
+    assert edited.status_code == 200
+    e_order = edited.json()["order"]
+    assert e_order["tableId"] == t2["id"]
+    assert e_order["subtotal"] == 200.0
+    assert e_order["discountAmount"] == 50.0
+    assert e_order["taxAmount"] == 7.5
+    assert e_order["totalAmount"] == 157.5
+    assert e_order["deliveryDate"] == "2026-12-31"
+    assert e_order["deliveryTime"] == "18:00"
+    assert e_order["items"][0]["notes"] == "Less spicy"
+
+    # Table T1 freed, T2 occupied
+    tables = {
+        t["tableNumber"]: t
+        for t in api_client.get("/api/tenant/tables", **owner_headers).json()["tables"]
+    }
+    assert tables["T1"]["status"] == "AVAILABLE"
+    assert tables["T2"]["status"] == "OCCUPIED"
+    assert tables["T2"]["activeOrderId"] == order["id"]
+
+    # Stock restored from 0 -> 1 and inStock flipped back to True
+    dish_after_edit = api_client.get("/api/tenant/menu-items", **owner_headers).json()["items"][0]
+    assert dish_after_edit["stockQty"] == 1.0
+    assert dish_after_edit["inStock"] is True
+
+    # Settle order, then edit customer & payment method on PAID bill
+    settle = api_client.post(
+        f"/api/tenant/orders/{order['id']}/settle",
+        data={"payments": [{"method": "CASH", "amount": 157.5}]},
+        content_type="application/json",
+        **owner_headers,
+    )
+    assert settle.status_code == 200
+
+    paid_edit = api_client.patch(
+        f"/api/tenant/orders/{order['id']}",
+        data={"customerId": cust2["id"], "paymentMethod": "UPI"},
+        content_type="application/json",
+        **owner_headers,
+    )
+    assert paid_edit.status_code == 200
+    assert paid_edit.json()["order"]["customerId"] == cust2["id"]
+    assert paid_edit.json()["order"]["payments"][0]["method"] == "UPI"
+
+    customers = {
+        c["name"]: c
+        for c in api_client.get("/api/tenant/customers", **owner_headers).json()["customers"]
+    }
+    assert customers["Amit"]["totalVisits"] == 0
+    assert customers["Amit"]["totalSpent"] == 0.0
+    assert customers["Priya"]["totalVisits"] == 1
+    assert customers["Priya"]["totalSpent"] == 157.5
+
+    # Delete PAID bill -> restores remaining stock (1->2), decrements Priya stats to 0, removes SALE movements
+    deleted = api_client.delete(
+        f"/api/tenant/orders/{order['id']}",
+        **owner_headers,
+    )
+    assert deleted.status_code == 200
+    assert deleted.json()["ok"] is True
+
+    assert (
+        api_client.get(f"/api/tenant/orders/{order['id']}", **owner_headers).status_code == 404
+    )
+    dish_after_del = api_client.get("/api/tenant/menu-items", **owner_headers).json()["items"][0]
+    assert dish_after_del["stockQty"] == 2.0
+    assert dish_after_del["inStock"] is True
+    assert clean_test_db.stockmovements.count_documents({"type": "SALE"}) == 0
+
+    customers_after = {
+        c["name"]: c
+        for c in api_client.get("/api/tenant/customers", **owner_headers).json()["customers"]
+    }
+    assert customers_after["Priya"]["totalVisits"] == 0
+    assert customers_after["Priya"]["totalSpent"] == 0.0
