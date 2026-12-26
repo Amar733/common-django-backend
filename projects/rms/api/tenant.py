@@ -158,16 +158,17 @@ def get_sales_history(
         query["outletId"] = outlet_oid
 
     date_filter: dict = {}
+    ist_tz = timezone(timedelta(hours=5, minutes=30))
     if dateFrom:
         try:
-            from_date = datetime.strptime(dateFrom, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-            date_filter["$gte"] = from_date
+            from_date = datetime.strptime(dateFrom, "%Y-%m-%d").replace(tzinfo=ist_tz)
+            date_filter["$gte"] = from_date.astimezone(timezone.utc)
         except ValueError:
             pass
     if dateTo:
         try:
-            to_date = datetime.strptime(dateTo, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-            date_filter["$lt"] = to_date + timedelta(days=1)
+            to_date = datetime.strptime(dateTo, "%Y-%m-%d").replace(tzinfo=ist_tz)
+            date_filter["$lt"] = (to_date + timedelta(days=1)).astimezone(timezone.utc)
         except ValueError:
             pass
     if date_filter:
@@ -237,8 +238,11 @@ def get_sales_history(
 
         created_at = order.get("createdAt")
         if hasattr(created_at, "strftime"):
-            date_value = created_at.strftime("%Y-%m-%d")
-            time_value = created_at.strftime("%H:%M")
+            if created_at.tzinfo is None:
+                created_at = created_at.replace(tzinfo=timezone.utc)
+            created_at_ist = created_at.astimezone(ist_tz)
+            date_value = created_at_ist.strftime("%Y-%m-%d")
+            time_value = created_at_ist.strftime("%H:%M")
         else:
             date_value = ""
             time_value = ""

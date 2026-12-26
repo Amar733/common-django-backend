@@ -1,4 +1,5 @@
 import threading
+from datetime import timezone
 from typing import Any
 from bson import ObjectId
 from django.conf import settings
@@ -17,7 +18,12 @@ def get_client() -> MongoClient:
     uri = settings.MONGODB_URI
     with _lock:
         if _client is None or _client_uri != uri:
-            _client = MongoClient(uri, serverSelectionTimeoutMS=5000)
+            _client = MongoClient(
+                uri,
+                serverSelectionTimeoutMS=5000,
+                tz_aware=True,
+                tzinfo=timezone.utc,
+            )
             _client_uri = uri
             _ensured_dbs.clear()
         return _client
