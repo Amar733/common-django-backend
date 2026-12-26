@@ -15,6 +15,7 @@ class OrderItemIn(BaseModel):
 class CreateOrderIn(BaseModel):
     orderType: Literal["DINE_IN", "TAKEAWAY", "DELIVERY", "WALK_IN"] = "DINE_IN"
     tableId: str | None = None
+    customerId: str | None = None
     discountAmount: float = Field(default=0, ge=0)
     deliveryDate: str | None = None
     deliveryTime: str | None = None

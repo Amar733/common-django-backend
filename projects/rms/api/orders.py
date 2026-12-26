@@ -16,6 +16,44 @@ def _biz_oid(request) -> ObjectId:
     return parse_object_id(request.auth.businessId, "businessId")
 
 
+def _serialize_order(o: dict) -> dict:
+    return {
+        "id": str(o["_id"]),
+        "orderNumber": o["orderNumber"],
+        "orderType": o.get("orderType", "DINE_IN"),
+        "status": o["status"],
+        "tableId": str(o["tableId"]) if o.get("tableId") else None,
+        "customerId": str(o["customerId"]) if o.get("customerId") else None,
+        "customerName": o.get("customerName"),
+        "customerPhone": o.get("customerPhone"),
+        "items": [
+            {
+                "id": str(i["_id"]),
+                "menuItemId": str(i["menuItemId"]),
+                "name": i["name"],
+                "variantName": i.get("variantName"),
+                "sku": i.get("sku"),
+                "barcode": i.get("barcode"),
+                "quantity": i["quantity"],
+                "unitPrice": i["unitPrice"],
+                "taxRate": i.get("taxRate"),
+                "notes": i.get("notes"),
+                "kotStatus": i.get("kotStatus", "PENDING"),
+            }
+            for i in o.get("items", [])
+        ],
+        "subtotal": o["subtotal"],
+        "discountAmount": o.get("discountAmount", 0),
+        "taxAmount": o.get("taxAmount", 0),
+        "totalAmount": o["totalAmount"],
+        "deliveryDate": o.get("deliveryDate"),
+        "deliveryTime": o.get("deliveryTime"),
+        "payments": o.get("payments", []),
+        "createdAt": o.get("createdAt"),
+        "closedAt": o.get("closedAt"),
+    }
+
+
 @router.get("/orders")
 def list_orders(request, status: str | None = None):
     db = get_db()
@@ -25,43 +63,18 @@ def list_orders(request, status: str | None = None):
         query["status"] = status
 
     orders = list(db.orders.find(query).sort("createdAt", DESCENDING).limit(100))
-    return {
-        "orders": [
-            {
-                "id": str(o["_id"]),
-                "orderNumber": o["orderNumber"],
-                "orderType": o.get("orderType", "DINE_IN"),
-                "status": o["status"],
-                "tableId": str(o["tableId"]) if o.get("tableId") else None,
-                "items": [
-                    {
-                        "id": str(i["_id"]),
-                        "menuItemId": str(i["menuItemId"]),
-                        "name": i["name"],
-                        "variantName": i.get("variantName"),
-                        "sku": i.get("sku"),
-                        "barcode": i.get("barcode"),
-                        "quantity": i["quantity"],
-                        "unitPrice": i["unitPrice"],
-                        "taxRate": i.get("taxRate"),
-                        "notes": i.get("notes"),
-                        "kotStatus": i.get("kotStatus", "PENDING"),
-                    }
-                    for i in o.get("items", [])
-                ],
-                "subtotal": o["subtotal"],
-                "discountAmount": o.get("discountAmount", 0),
-                "taxAmount": o.get("taxAmount", 0),
-                "totalAmount": o["totalAmount"],
-                "deliveryDate": o.get("deliveryDate"),
-                "deliveryTime": o.get("deliveryTime"),
-                "payments": o.get("payments", []),
-                "createdAt": o.get("createdAt"),
-                "closedAt": o.get("closedAt"),
-            }
-            for o in orders
-        ]
-    }
+    return {"orders": [_serialize_order(o) for o in orders]}
+
+
+@router.get("/orders/{order_id}")
+def get_order(request, order_id: str):
+    db = get_db()
+    biz_oid = _biz_oid(request)
+    order_oid = parse_object_id(order_id, "orderId")
+    order = db.orders.find_one({"_id": order_oid, "businessId": biz_oid})
+    if not order:
+        raise HttpError(404, "Order not found")
+    return {"order": _serialize_order(order)}
 
 
 @router.post("/orders", response={201: dict})
@@ -185,6 +198,20 @@ def create_order(request, payload: CreateOrderIn):
         if not db.diningtables.find_one({"_id": table_oid, "businessId": biz_oid}, {"_id": 1}):
             raise HttpError(400, "Selected table not found")
 
+    customer_oid = None
+    customer_name = None
+    customer_phone = None
+    if payload.customerId:
+        customer_oid = parse_object_id(payload.customerId, "customerId")
+        customer_doc = db.customers.find_one(
+            {"_id": customer_oid, "businessId": biz_oid},
+            {"name": 1, "phone": 1},
+        )
+        if not customer_doc:
+            raise HttpError(404, "Selected customer not found")
+        customer_name = customer_doc.get("name")
+        customer_phone = customer_doc.get("phone")
+
     subtotal = sum(i["unitPrice"] * i["quantity"] for i in verified_items)
     taxable = max(0.0, subtotal - payload.discountAmount)
     discount_ratio = (taxable / subtotal) if subtotal > 0 else 0.0
@@ -213,6 +240,9 @@ def create_order(request, payload: CreateOrderIn):
         "businessId": biz_oid,
         "outletId": outlet["_id"],
         "tableId": table_oid,
+        "customerId": customer_oid,
+        "customerName": customer_name,
+        "customerPhone": customer_phone,
         "createdById": parse_object_id(request.auth.userId, "userId"),
         "orderNumber": order_number,
         "orderType": payload.orderType,
@@ -299,38 +329,7 @@ def create_order(request, payload: CreateOrderIn):
             },
         )
 
-    return Status(
-        201,
-        {
-            "order": {
-                "id": str(order_doc["_id"]),
-                "orderNumber": order_doc["orderNumber"],
-                "orderType": order_doc["orderType"],
-                "status": order_doc["status"],
-                "subtotal": order_doc["subtotal"],
-                "discountAmount": order_doc["discountAmount"],
-                "taxAmount": order_doc["taxAmount"],
-                "totalAmount": order_doc["totalAmount"],
-                "deliveryDate": order_doc["deliveryDate"],
-                "deliveryTime": order_doc["deliveryTime"],
-                "items": [
-                    {
-                        "id": str(i["_id"]),
-                        "name": i["name"],
-                        "variantName": i.get("variantName"),
-                        "sku": i.get("sku"),
-                        "barcode": i.get("barcode"),
-                        "quantity": i["quantity"],
-                        "unitPrice": i["unitPrice"],
-                        "taxRate": i["taxRate"],
-                        "kotStatus": i["kotStatus"],
-                    }
-                    for i in verified_items
-                ],
-                "createdAt": order_doc["createdAt"],
-            }
-        },
-    )
+    return Status(201, {"order": _serialize_order(order_doc)})
 
 
 @router.post("/orders/{order_id}/settle")
@@ -377,6 +376,18 @@ def settle_order(request, order_id: str, payload: SettleOrderIn):
         db.diningtables.update_one(
             {"_id": order["tableId"], "businessId": biz_oid},
             {"$set": {"status": "AVAILABLE", "activeOrderId": None, "updatedAt": now}},
+        )
+
+    if order.get("customerId"):
+        db.customers.update_one(
+            {"_id": order["customerId"], "businessId": biz_oid},
+            {
+                "$inc": {
+                    "totalVisits": 1,
+                    "totalSpent": round(float(order["totalAmount"]), 2),
+                },
+                "$set": {"updatedAt": now},
+            },
         )
 
     return {"ok": True, "status": "PAID", "orderNumber": order["orderNumber"]}
