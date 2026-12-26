@@ -17,6 +17,11 @@ class CategoryPatchIn(BaseModel):
 class MenuItemVariantIn(BaseModel):
     name: str = Field(min_length=1)
     priceDelta: float = 0
+    size: str | None = None
+    color: str | None = None
+    sku: str | None = None
+    barcode: str | None = None
+    stockQty: float | None = Field(default=None, ge=0)
 
 
 class MenuItemIn(BaseModel):
@@ -27,6 +32,14 @@ class MenuItemIn(BaseModel):
     taxRate: float = Field(default=5, ge=0)
     isVeg: bool = True
     inStock: bool = True
+    brand: str | None = None
+    sku: str | None = None
+    barcode: str | None = None
+    hsnCode: str | None = None
+    mrp: float | None = Field(default=None, ge=0)
+    costPrice: float | None = Field(default=None, ge=0)
+    trackInventory: bool = False
+    stockQty: float | None = Field(default=None, ge=0)
     variants: list[MenuItemVariantIn] = Field(default_factory=list)
 
 
@@ -38,6 +51,14 @@ class MenuItemPatchIn(BaseModel):
     taxRate: float | None = Field(default=None, ge=0)
     isVeg: bool | None = None
     inStock: bool | None = None
+    brand: str | None = None
+    sku: str | None = None
+    barcode: str | None = None
+    hsnCode: str | None = None
+    mrp: float | None = Field(default=None, ge=0)
+    costPrice: float | None = Field(default=None, ge=0)
+    trackInventory: bool | None = None
+    stockQty: float | None = Field(default=None, ge=0)
     variants: list[MenuItemVariantIn] | None = None
 
 

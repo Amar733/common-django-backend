@@ -112,3 +112,31 @@ def test_validation_error_uses_error_key(api_client):
     )
     assert res.status_code == 400
     assert "error" in res.json()
+
+
+def test_clothing_business_type_and_modules(api_client):
+    reg = api_client.post(
+        "/api/auth/register",
+        data={
+            "businessName": "Urban Loom Apparel",
+            "outletName": "MG Road Store",
+            "businessType": "CLOTHING",
+            "ownerName": "Maya Retail",
+            "email": "maya@urbanloom.test",
+            "password": "Password123",
+        },
+        content_type="application/json",
+    )
+    assert reg.status_code == 201
+    biz = reg.json()["business"]
+    assert biz["businessType"] == "CLOTHING"
+    assert biz["modules"]["tables"] is False
+    assert biz["modules"]["kds"] is False
+    assert biz["modules"]["vegTag"] is False
+    assert biz["modules"]["skuBarcode"] is True
+    assert biz["modules"]["returns"] is True
+    assert biz["modules"]["variantsMode"] == "SIZE_COLOR"
+
+    me = api_client.get("/api/auth/me")
+    assert me.status_code == 200
+    assert me.json()["business"]["modules"]["variantsMode"] == "SIZE_COLOR"

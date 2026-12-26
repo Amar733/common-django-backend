@@ -1,5 +1,4 @@
 from bson import ObjectId
-from datetime import datetime, timedelta, timezone
 from ninja import Status
 from ninja.errors import HttpError
 from pymongo import ASCENDING, DESCENDING, ReturnDocument
@@ -56,25 +55,6 @@ def _serialize_table(t: dict) -> dict:
         "capacity": t.get("capacity", 4),
         "status": t.get("status", "AVAILABLE"),
         "activeOrderId": str(t["activeOrderId"]) if t.get("activeOrderId") else None,
-    }
-
-
-def _serialize_reservation(r: dict) -> dict:
-    table_id = r.get("tableId") or r.get("diningTableId")
-    customer_id = r.get("customerId")
-    return {
-        "id": str(r["_id"]),
-        "date": r.get("date") or r.get("reservationDate"),
-        "reservationTime": r.get("reservationTime") or r.get("time"),
-        "customerName": r.get("customerName") or r.get("name"),
-        "customerPhone": r.get("customerPhone") or r.get("phone"),
-        "partySize": r.get("partySize") or r.get("guests") or r.get("guestCount", 0),
-        "tableId": str(table_id) if table_id else None,
-        "customerId": str(customer_id) if customer_id else None,
-        "status": r.get("status", "PENDING"),
-        "notes": r.get("notes"),
-        "createdAt": r.get("createdAt"),
-        "updatedAt": r.get("updatedAt"),
     }
 
 
@@ -354,37 +334,6 @@ def delete_table_view(request, table_id: str) -> dict:
     if result.deleted_count == 0:
         raise HttpError(404, "Table not found")
     return {"ok": True}
-
-
-def list_reservations_view(request, date: str | None = None) -> dict:
-    db = get_db()
-    biz_oid = _biz_oid(request)
-    query: dict = {"businessId": biz_oid}
-
-    outlet_oid = _resolve_outlet_oid(db, request, biz_oid)
-    if outlet_oid:
-        query["outletId"] = outlet_oid
-
-    if date:
-        try:
-            selected = datetime.strptime(date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-        except ValueError as exc:
-            raise HttpError(400, "Invalid date format. Use YYYY-MM-DD") from exc
-
-        next_day = selected + timedelta(days=1)
-        query["$or"] = [
-            {"date": date},
-            {"reservationDate": date},
-            {"date": {"$gte": selected, "$lt": next_day}},
-            {"reservationDate": {"$gte": selected, "$lt": next_day}},
-        ]
-
-    reservations = list(
-        db.reservations.find(query).sort(
-            [("reservationTime", ASCENDING), ("createdAt", DESCENDING)]
-        )
-    )
-    return {"reservations": [_serialize_reservation(r) for r in reservations]}
 
 
 def get_settings_view(request) -> dict:

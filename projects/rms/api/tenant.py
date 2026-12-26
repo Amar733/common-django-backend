@@ -42,6 +42,49 @@ def _serialize_category(c: dict) -> dict:
     }
 
 
+def _clean_opt_str(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip()
+    return cleaned or None
+
+
+def _normalize_variant(v: dict) -> dict:
+    doc: dict = {
+        "name": str(v["name"]).strip(),
+        "priceDelta": float(v.get("priceDelta", 0) or 0),
+    }
+    size = _clean_opt_str(v.get("size"))
+    color = _clean_opt_str(v.get("color"))
+    sku = _clean_opt_str(v.get("sku"))
+    barcode = _clean_opt_str(v.get("barcode"))
+    if size is not None:
+        doc["size"] = size
+    if color is not None:
+        doc["color"] = color
+    if sku is not None:
+        doc["sku"] = sku
+    if barcode is not None:
+        doc["barcode"] = barcode
+    if v.get("stockQty") is not None:
+        doc["stockQty"] = float(v["stockQty"])
+    return doc
+
+
+def _compute_total_stock(m: dict) -> float | None:
+    if not m.get("trackInventory"):
+        return None
+    variants = m.get("variants") or []
+    variant_stocks = [
+        float(v["stockQty"]) for v in variants if v.get("stockQty") is not None
+    ]
+    if variants and variant_stocks:
+        return sum(variant_stocks)
+    if m.get("stockQty") is not None:
+        return float(m["stockQty"])
+    return None
+
+
 def _serialize_menu_item(m: dict) -> dict:
     return {
         "id": str(m["_id"]),
@@ -52,7 +95,27 @@ def _serialize_menu_item(m: dict) -> dict:
         "taxRate": m.get("taxRate", 5),
         "isVeg": m.get("isVeg", True),
         "inStock": m.get("inStock", True),
-        "variants": m.get("variants", []),
+        "brand": m.get("brand"),
+        "sku": m.get("sku"),
+        "barcode": m.get("barcode"),
+        "hsnCode": m.get("hsnCode"),
+        "mrp": m.get("mrp"),
+        "costPrice": m.get("costPrice"),
+        "trackInventory": bool(m.get("trackInventory", False)),
+        "stockQty": m.get("stockQty"),
+        "totalStock": _compute_total_stock(m),
+        "variants": [
+            {
+                "name": v.get("name", ""),
+                "priceDelta": float(v.get("priceDelta", 0) or 0),
+                "size": v.get("size"),
+                "color": v.get("color"),
+                "sku": v.get("sku"),
+                "barcode": v.get("barcode"),
+                "stockQty": v.get("stockQty"),
+            }
+            for v in m.get("variants", [])
+        ],
     }
 
 
@@ -76,6 +139,138 @@ def get_overview(request):
         "categoryCount": db.categories.count_documents({"businessId": biz_oid}),
         "menuCount": db.menuitems.count_documents({"businessId": biz_oid}),
         "tableCount": db.diningtables.count_documents({"businessId": biz_oid}),
+    }
+
+
+@router.get("/sales-history")
+def get_sales_history(
+    request,
+    dateFrom: str | None = None,
+    dateTo: str | None = None,
+    status: str | None = None,
+):
+    db = get_db()
+    biz_oid = _biz_oid(request)
+    query: dict = {"businessId": biz_oid}
+
+    outlet_oid = _resolve_outlet_oid(db, request, biz_oid)
+    if outlet_oid:
+        query["outletId"] = outlet_oid
+
+    date_filter: dict = {}
+    if dateFrom:
+        try:
+            from_date = datetime.strptime(dateFrom, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            date_filter["$gte"] = from_date
+        except ValueError:
+            pass
+    if dateTo:
+        try:
+            to_date = datetime.strptime(dateTo, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            date_filter["$lt"] = to_date + timedelta(days=1)
+        except ValueError:
+            pass
+    if date_filter:
+        query["createdAt"] = date_filter
+
+    status_filter = (status or "").strip().lower()
+    if status_filter and status_filter != "all":
+        status_map = {
+            "completed": ["PAID"],
+            "delivered": ["PAID"],
+            "cancelled": ["CANCELLED"],
+            "pending": ["OPEN", "KOT_SENT", "BILLED"],
+        }
+        mapped_statuses = status_map.get(status_filter)
+        if mapped_statuses:
+            query["status"] = {"$in": mapped_statuses}
+        else:
+            query["status"] = status.upper()
+
+    if not status_filter or status_filter == "all":
+        query["status"] = {"$in": ["PAID", "CANCELLED", "OPEN", "KOT_SENT", "BILLED"]}
+
+    orders = list(db.orders.find(query).sort("createdAt", DESCENDING).limit(500))
+
+    transactions = []
+    total_sales = 0.0
+    total_tax = 0.0
+    total_service_charge = 0.0
+
+    for order in orders:
+        total = round(float(order.get("totalAmount", 0) or 0), 2)
+        subtotal = round(float(order.get("subtotal", 0) or 0), 2)
+        tax = round(float(order.get("taxAmount", 0) or 0), 2)
+
+        total_sales += total
+        total_tax += tax
+
+        items_count = sum(int(item.get("quantity", 0) or 0) for item in order.get("items", []))
+
+        payments = order.get("payments", [])
+        payment_method = "Cash"
+        if payments:
+            method = str(payments[0].get("method", "") or "").strip()
+            if method:
+                payment_method = {
+                    "CASH": "Cash",
+                    "UPI": "UPI",
+                    "CARD": "Card",
+                    "WALLET": "Wallet",
+                }.get(method.upper(), method.title())
+
+        server_name = "Staff"
+        created_by_id = order.get("createdById")
+        if created_by_id:
+            server = db.users.find_one({"_id": created_by_id}, {"name": 1})
+            if server and server.get("name"):
+                server_name = server["name"]
+
+        raw_status = str(order.get("status", "")).upper()
+        display_status = {
+            "PAID": "completed",
+            "CANCELLED": "cancelled",
+            "BILLED": "pending",
+            "KOT_SENT": "pending",
+            "OPEN": "pending",
+        }.get(raw_status, raw_status.lower())
+
+        created_at = order.get("createdAt")
+        if hasattr(created_at, "strftime"):
+            date_value = created_at.strftime("%Y-%m-%d")
+            time_value = created_at.strftime("%H:%M")
+        else:
+            date_value = ""
+            time_value = ""
+
+        transactions.append({
+            "id": str(order["_id"]),
+            "orderNo": order.get("orderNumber", ""),
+            "date": date_value,
+            "time": time_value,
+            "customerName": order.get("customerName") or "Walk-in Customer",
+            "items": items_count,
+            "subtotal": subtotal,
+            "tax": tax,
+            "serviceCharge": 0.0,
+            "total": total,
+            "paymentMethod": payment_method,
+            "status": display_status,
+            "serverName": server_name,
+        })
+
+    total_transactions = len(transactions)
+    average_order = total_sales / total_transactions if total_transactions else 0.0
+
+    return {
+        "transactions": transactions,
+        "summary": {
+            "totalSales": round(total_sales, 2),
+            "totalTransactions": total_transactions,
+            "averageOrderValue": round(average_order, 2),
+            "totalTax": round(total_tax, 2),
+            "totalServiceCharge": round(total_service_charge, 2),
+        },
     }
 
 
@@ -143,12 +338,20 @@ def delete_category(request, category_id: str):
 
 # ---------------- MENU ITEMS ----------------
 @router.get("/menu-items")
-def list_menu_items(request, categoryId: str | None = None):
+def list_menu_items(request, categoryId: str | None = None, barcode: str | None = None):
     db = get_db()
     biz_oid = _biz_oid(request)
     query: dict = {"businessId": biz_oid}
     if categoryId:
         query["categoryId"] = parse_object_id(categoryId, "categoryId")
+    if barcode and barcode.strip():
+        code = barcode.strip()
+        query["$or"] = [
+            {"barcode": code},
+            {"sku": code},
+            {"variants.barcode": code},
+            {"variants.sku": code},
+        ]
     items = list(db.menuitems.find(query).sort("createdAt", DESCENDING))
     return {"items": [_serialize_menu_item(m) for m in items]}
 
@@ -165,14 +368,20 @@ def create_menu_item(request, payload: MenuItemIn):
         "businessId": biz_oid,
         "categoryId": cat_oid,
         "name": payload.name.strip(),
-        "description": payload.description.strip() if payload.description else None,
+        "description": _clean_opt_str(payload.description),
         "price": payload.price,
         "taxRate": payload.taxRate,
         "isVeg": payload.isVeg,
         "inStock": payload.inStock,
-        "variants": [
-            {"name": v.name.strip(), "priceDelta": v.priceDelta} for v in payload.variants
-        ],
+        "brand": _clean_opt_str(payload.brand),
+        "sku": _clean_opt_str(payload.sku),
+        "barcode": _clean_opt_str(payload.barcode),
+        "hsnCode": _clean_opt_str(payload.hsnCode),
+        "mrp": payload.mrp,
+        "costPrice": payload.costPrice,
+        "trackInventory": payload.trackInventory,
+        "stockQty": payload.stockQty,
+        "variants": [_normalize_variant(v.model_dump()) for v in payload.variants],
         "createdAt": now,
         "updatedAt": now,
     }
@@ -190,13 +399,11 @@ def update_menu_item(request, item_id: str, payload: MenuItemPatchIn):
         updates["categoryId"] = parse_object_id(updates["categoryId"], "categoryId")
     if "name" in updates and updates["name"] is not None:
         updates["name"] = updates["name"].strip()
-    if "description" in updates and updates["description"] is not None:
-        updates["description"] = updates["description"].strip()
+    for field_name in ("description", "brand", "sku", "barcode", "hsnCode"):
+        if field_name in updates:
+            updates[field_name] = _clean_opt_str(updates[field_name])
     if "variants" in updates and updates["variants"] is not None:
-        updates["variants"] = [
-            {"name": v["name"].strip(), "priceDelta": v["priceDelta"]}
-            for v in updates["variants"]
-        ]
+        updates["variants"] = [_normalize_variant(v) for v in updates["variants"]]
     updates["updatedAt"] = now_utc()
 
     item = db.menuitems.find_one_and_update(
@@ -381,58 +588,6 @@ def delete_table(request, table_id: str):
     if result.deleted_count == 0:
         raise HttpError(404, "Table not found")
     return {"ok": True}
-
-
-# ---------------- RESERVATIONS ----------------
-def _serialize_reservation(r: dict) -> dict:
-    table_id = r.get("tableId") or r.get("diningTableId")
-    customer_id = r.get("customerId")
-    return {
-        "id": str(r["_id"]),
-        "date": r.get("date") or r.get("reservationDate"),
-        "reservationTime": r.get("reservationTime") or r.get("time"),
-        "customerName": r.get("customerName") or r.get("name"),
-        "customerPhone": r.get("customerPhone") or r.get("phone"),
-        "partySize": r.get("partySize") or r.get("guests") or r.get("guestCount", 0),
-        "tableId": str(table_id) if table_id else None,
-        "customerId": str(customer_id) if customer_id else None,
-        "status": r.get("status", "PENDING"),
-        "notes": r.get("notes"),
-        "createdAt": r.get("createdAt"),
-        "updatedAt": r.get("updatedAt"),
-    }
-
-
-@router.get("/reservations")
-def list_reservations(request, date: str | None = None):
-    db = get_db()
-    biz_oid = _biz_oid(request)
-    query: dict = {"businessId": biz_oid}
-
-    outlet_oid = _resolve_outlet_oid(db, request, biz_oid)
-    if outlet_oid:
-        query["outletId"] = outlet_oid
-
-    if date:
-        try:
-            selected = datetime.strptime(date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-        except ValueError as exc:
-            raise HttpError(400, "Invalid date format. Use YYYY-MM-DD") from exc
-
-        next_day = selected + timedelta(days=1)
-        query["$or"] = [
-            {"date": date},
-            {"reservationDate": date},
-            {"date": {"$gte": selected, "$lt": next_day}},
-            {"reservationDate": {"$gte": selected, "$lt": next_day}},
-        ]
-
-    reservations = list(
-        db.reservations.find(query).sort(
-            [("reservationTime", ASCENDING), ("createdAt", DESCENDING)]
-        )
-    )
-    return {"reservations": [_serialize_reservation(r) for r in reservations]}
 
 
 # ---------------- SETTINGS ----------------

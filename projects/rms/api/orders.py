@@ -6,6 +6,7 @@ from pymongo import ASCENDING, DESCENDING, ReturnDocument
 from projects.rms.schemas.orders import CreateOrderIn, KotStatusIn, SettleOrderIn
 from projects.rms.core.auth import TenantAuth, require_roles
 from projects.rms.core.db import get_db, get_next_order_sequence
+from projects.rms.core.modules import resolve_business_modules
 from projects.rms.core.utils import now_utc, parse_object_id
 
 router = Router(auth=TenantAuth(), tags=["Orders & KDS"])
@@ -38,8 +39,11 @@ def list_orders(request, status: str | None = None):
                         "menuItemId": str(i["menuItemId"]),
                         "name": i["name"],
                         "variantName": i.get("variantName"),
+                        "sku": i.get("sku"),
+                        "barcode": i.get("barcode"),
                         "quantity": i["quantity"],
                         "unitPrice": i["unitPrice"],
+                        "taxRate": i.get("taxRate"),
                         "notes": i.get("notes"),
                         "kotStatus": i.get("kotStatus", "PENDING"),
                     }
@@ -49,6 +53,8 @@ def list_orders(request, status: str | None = None):
                 "discountAmount": o.get("discountAmount", 0),
                 "taxAmount": o.get("taxAmount", 0),
                 "totalAmount": o["totalAmount"],
+                "deliveryDate": o.get("deliveryDate"),
+                "deliveryTime": o.get("deliveryTime"),
                 "payments": o.get("payments", []),
                 "createdAt": o.get("createdAt"),
                 "closedAt": o.get("closedAt"),
@@ -71,7 +77,13 @@ def create_order(request, payload: CreateOrderIn):
     if not outlet:
         raise HttpError(400, "Outlet not found")
 
-    tax_rate = float(outlet.get("taxRate", 5))
+    business = db.businesses.find_one({"_id": biz_oid}, {"businessType": 1, "modules": 1})
+    modules = resolve_business_modules(business)
+    kds_enabled = bool(modules.get("kds", True))
+    tables_enabled = bool(modules.get("tables", True))
+    item_level_tax = bool(modules.get("itemLevelTax", True))
+
+    outlet_tax_rate = float(outlet.get("taxRate", 5))
     menu_oids = [parse_object_id(item.menuItemId, "menuItemId") for item in payload.items]
     db_menu_items = list(
         db.menuitems.find({"_id": {"$in": menu_oids}, "businessId": biz_oid})
@@ -79,6 +91,8 @@ def create_order(request, payload: CreateOrderIn):
     menu_map = {str(m["_id"]): m for m in db_menu_items}
 
     verified_items = []
+    stock_deductions: list[dict] = []
+    requested_by_key: dict[tuple[str, str | None], int] = {}
     for item in payload.items:
         db_item = menu_map.get(item.menuItemId)
         if not db_item:
@@ -87,35 +101,103 @@ def create_order(request, payload: CreateOrderIn):
             raise HttpError(400, f"{db_item['name']} is currently out of stock")
 
         variant_delta = 0.0
+        matched_variant = None
         if item.variantName:
             for variant in db_item.get("variants", []):
                 if variant.get("name") == item.variantName:
+                    matched_variant = variant
                     variant_delta = float(variant.get("priceDelta", 0))
                     break
 
+        if db_item.get("trackInventory"):
+            if matched_variant is not None and matched_variant.get("stockQty") is not None:
+                key = (str(db_item["_id"]), matched_variant["name"])
+                new_requested = requested_by_key.get(key, 0) + item.quantity
+                available = float(matched_variant["stockQty"])
+                if new_requested > available:
+                    raise HttpError(
+                        400,
+                        f"Insufficient stock for {db_item['name']} ({matched_variant['name']})",
+                    )
+                requested_by_key[key] = new_requested
+                stock_deductions.append(
+                    {
+                        "menuItemId": db_item["_id"],
+                        "variantName": matched_variant["name"],
+                        "quantity": item.quantity,
+                        "mode": "variant",
+                    }
+                )
+            elif db_item.get("stockQty") is not None:
+                key = (str(db_item["_id"]), None)
+                new_requested = requested_by_key.get(key, 0) + item.quantity
+                available = float(db_item["stockQty"])
+                if new_requested > available:
+                    raise HttpError(
+                        400,
+                        f"Insufficient stock for {db_item['name']}",
+                    )
+                requested_by_key[key] = new_requested
+                stock_deductions.append(
+                    {
+                        "menuItemId": db_item["_id"],
+                        "variantName": None,
+                        "quantity": item.quantity,
+                        "mode": "item",
+                    }
+                )
+
         unit_price = max(0.0, float(db_item["price"]) + variant_delta)
+        line_tax_rate = (
+            float(db_item["taxRate"])
+            if item_level_tax and db_item.get("taxRate") is not None
+            else outlet_tax_rate
+        )
+        line_sku = (
+            (matched_variant.get("sku") if matched_variant else None)
+            or db_item.get("sku")
+        )
+        line_barcode = (
+            (matched_variant.get("barcode") if matched_variant else None)
+            or db_item.get("barcode")
+        )
         verified_items.append(
             {
                 "_id": ObjectId(),
                 "menuItemId": db_item["_id"],
                 "name": db_item["name"],
                 "variantName": item.variantName,
+                "sku": line_sku,
+                "barcode": line_barcode,
                 "quantity": item.quantity,
                 "unitPrice": unit_price,
+                "taxRate": line_tax_rate,
                 "notes": item.notes,
-                "kotStatus": "PENDING",
+                "kotStatus": "PENDING" if kds_enabled else "NONE",
             }
         )
 
     table_oid = None
     if payload.tableId:
+        if not tables_enabled:
+            raise HttpError(400, "Tables are disabled for this business")
         table_oid = parse_object_id(payload.tableId, "tableId")
         if not db.diningtables.find_one({"_id": table_oid, "businessId": biz_oid}, {"_id": 1}):
             raise HttpError(400, "Selected table not found")
 
     subtotal = sum(i["unitPrice"] * i["quantity"] for i in verified_items)
     taxable = max(0.0, subtotal - payload.discountAmount)
-    tax_amount = round((taxable * tax_rate) / 100.0, 2)
+    discount_ratio = (taxable / subtotal) if subtotal > 0 else 0.0
+    if item_level_tax:
+        tax_amount = round(
+            sum(
+                (i["unitPrice"] * i["quantity"] * discount_ratio * i["taxRate"]) / 100.0
+                for i in verified_items
+            ),
+            2,
+        )
+    else:
+        tax_amount = round((taxable * outlet_tax_rate) / 100.0, 2)
     total_amount = round(taxable + tax_amount, 2)
 
     prefix = outlet.get("invoicePrefix") or "INV"
@@ -134,18 +216,76 @@ def create_order(request, payload: CreateOrderIn):
         "createdById": parse_object_id(request.auth.userId, "userId"),
         "orderNumber": order_number,
         "orderType": payload.orderType,
-        "status": "KOT_SENT",
+        "status": "KOT_SENT" if kds_enabled else "OPEN",
         "items": verified_items,
         "subtotal": subtotal,
         "discountAmount": payload.discountAmount,
         "taxAmount": tax_amount,
         "totalAmount": total_amount,
+        "deliveryDate": payload.deliveryDate,
+        "deliveryTime": payload.deliveryTime,
         "payments": [],
         "closedAt": None,
         "createdAt": now,
         "updatedAt": now,
     }
     db.orders.insert_one(order_doc)
+
+    # Auto-deduct tracked product/variant stock and record SALE movements.
+    touched_item_ids: set[ObjectId] = set()
+    for ded in stock_deductions:
+        qty = float(ded["quantity"])
+        if ded["mode"] == "variant":
+            db.menuitems.update_one(
+                {
+                    "_id": ded["menuItemId"],
+                    "businessId": biz_oid,
+                    "variants.name": ded["variantName"],
+                },
+                {
+                    "$inc": {"variants.$.stockQty": -qty},
+                    "$set": {"updatedAt": now},
+                },
+            )
+        else:
+            db.menuitems.update_one(
+                {"_id": ded["menuItemId"], "businessId": biz_oid},
+                {"$inc": {"stockQty": -qty}, "$set": {"updatedAt": now}},
+            )
+        touched_item_ids.add(ded["menuItemId"])
+        db.stockmovements.insert_one(
+            {
+                "_id": ObjectId(),
+                "businessId": biz_oid,
+                "menuItemId": ded["menuItemId"],
+                "variantName": ded["variantName"],
+                "orderId": order_doc["_id"],
+                "orderNumber": order_number,
+                "type": "SALE",
+                "quantity": -qty,
+                "notes": f"Sale {order_number}",
+                "createdAt": now,
+            }
+        )
+
+    for item_oid in touched_item_ids:
+        updated_item = db.menuitems.find_one({"_id": item_oid, "businessId": biz_oid})
+        if not updated_item or not updated_item.get("trackInventory"):
+            continue
+        variants = updated_item.get("variants") or []
+        variant_stocks = [
+            float(v["stockQty"]) for v in variants if v.get("stockQty") is not None
+        ]
+        remaining = (
+            sum(variant_stocks)
+            if variants and variant_stocks
+            else float(updated_item.get("stockQty") or 0)
+        )
+        if remaining <= 0 and updated_item.get("inStock", True):
+            db.menuitems.update_one(
+                {"_id": item_oid, "businessId": biz_oid},
+                {"$set": {"inStock": False, "updatedAt": now}},
+            )
 
     if table_oid:
         db.diningtables.update_one(
@@ -171,12 +311,18 @@ def create_order(request, payload: CreateOrderIn):
                 "discountAmount": order_doc["discountAmount"],
                 "taxAmount": order_doc["taxAmount"],
                 "totalAmount": order_doc["totalAmount"],
+                "deliveryDate": order_doc["deliveryDate"],
+                "deliveryTime": order_doc["deliveryTime"],
                 "items": [
                     {
                         "id": str(i["_id"]),
                         "name": i["name"],
+                        "variantName": i.get("variantName"),
+                        "sku": i.get("sku"),
+                        "barcode": i.get("barcode"),
                         "quantity": i["quantity"],
                         "unitPrice": i["unitPrice"],
+                        "taxRate": i["taxRate"],
                         "kotStatus": i["kotStatus"],
                     }
                     for i in verified_items
@@ -265,6 +411,9 @@ def cancel_order(request, order_id: str):
 def list_kds_tickets(request):
     db = get_db()
     biz_oid = _biz_oid(request)
+    business = db.businesses.find_one({"_id": biz_oid}, {"businessType": 1, "modules": 1})
+    if not resolve_business_modules(business).get("kds", True):
+        return {"tickets": []}
     active_kot_statuses = ("PENDING", "PREPARING", "READY")
 
     orders = list(

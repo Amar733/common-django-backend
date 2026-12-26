@@ -12,6 +12,7 @@ from projects.rms.core.auth import (
     sign_jwt,
 )
 from projects.rms.core.db import get_db
+from projects.rms.core.modules import get_default_modules, resolve_business_modules
 from projects.rms.core.utils import (
     hash_password,
     now_utc,
@@ -50,6 +51,7 @@ def register(request, payload: RegisterIn):
             "name": payload.businessName.strip(),
             "slug": slug,
             "businessType": payload.businessType,
+            "modules": get_default_modules(payload.businessType),
             "currency": "INR",
             "plan": "TRIAL",
             "status": "ACTIVE",
@@ -123,6 +125,7 @@ def register(request, payload: RegisterIn):
                 "name": business_doc["name"],
                 "slug": business_doc["slug"],
                 "businessType": business_doc["businessType"],
+                "modules": business_doc["modules"],
                 "plan": business_doc["plan"],
                 "status": business_doc["status"],
             },
@@ -195,6 +198,7 @@ def login(request, payload: LoginIn):
                     "name": business_doc["name"],
                     "slug": business_doc["slug"],
                     "businessType": business_doc.get("businessType", "DINE_IN"),
+                    "modules": resolve_business_modules(business_doc),
                     "plan": business_doc.get("plan", "TRIAL"),
                     "status": business_doc.get("status", "ACTIVE"),
                 }
@@ -261,6 +265,7 @@ def me(request):
                 "name": business["name"],
                 "slug": business["slug"],
                 "businessType": business.get("businessType", "DINE_IN"),
+                "modules": resolve_business_modules(business),
                 "currency": business.get("currency", "INR"),
                 "gstNumber": business.get("gstNumber"),
                 "plan": business.get("plan", "TRIAL"),

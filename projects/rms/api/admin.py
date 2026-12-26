@@ -6,6 +6,7 @@ from pymongo import DESCENDING, ReturnDocument
 from projects.rms.schemas.admin import PlanPatchIn, StatusPatchIn
 from projects.rms.core.auth import JWTAuth, require_roles
 from projects.rms.core.db import get_db
+from projects.rms.core.modules import VALID_BUSINESS_TYPES, resolve_business_modules
 from projects.rms.core.utils import now_utc, parse_object_id
 
 router = Router(auth=JWTAuth(), tags=["Super Admin"])
@@ -52,6 +53,7 @@ def list_businesses(
     search: str = "",
     status: str = "",
     plan: str = "",
+    businessType: str = "",
     page: int = 1,
     limit: int = 20,
 ):
@@ -76,6 +78,9 @@ def list_businesses(
         query_filter["status"] = status
     if plan in ("TRIAL", "STARTER", "GROWTH", "ENTERPRISE"):
         query_filter["plan"] = plan
+    business_type = businessType.strip().upper()
+    if business_type in VALID_BUSINESS_TYPES:
+        query_filter["businessType"] = business_type
 
     businesses = list(
         db.businesses.find(query_filter)
@@ -147,6 +152,7 @@ def get_business_detail(request, business_id: str):
             "name": business["name"],
             "slug": business["slug"],
             "businessType": business.get("businessType", "DINE_IN"),
+            "modules": resolve_business_modules(business),
             "phone": business.get("phone"),
             "gstNumber": business.get("gstNumber"),
             "currency": business.get("currency", "INR"),

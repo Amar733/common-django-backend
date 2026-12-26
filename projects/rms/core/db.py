@@ -45,15 +45,17 @@ def ensure_indexes(db: Database | None = None) -> None:
     target.users.create_index([("businessId", ASCENDING)])
     target.categories.create_index([("businessId", ASCENDING), ("sortOrder", ASCENDING)])
     target.menuitems.create_index([("businessId", ASCENDING), ("categoryId", ASCENDING)])
+    target.menuitems.create_index([("businessId", ASCENDING), ("barcode", ASCENDING)], sparse=True)
+    target.menuitems.create_index([("businessId", ASCENDING), ("sku", ASCENDING)], sparse=True)
+    target.menuitems.create_index(
+        [("businessId", ASCENDING), ("variants.barcode", ASCENDING)], sparse=True
+    )
     target.floorareas.create_index([("businessId", ASCENDING), ("outletId", ASCENDING)])
     target.diningtables.create_index([("businessId", ASCENDING), ("areaId", ASCENDING)])
     target.diningtables.create_index([("businessId", ASCENDING)])
     target.orders.create_index([("businessId", ASCENDING), ("createdAt", DESCENDING)])
     target.orders.create_index([("outletId", ASCENDING), ("orderNumber", ASCENDING)], unique=True)
     target.orders.create_index([("businessId", ASCENDING), ("status", ASCENDING)])
-    target.reservations.create_index([("businessId", ASCENDING), ("outletId", ASCENDING)])
-    target.reservations.create_index([("businessId", ASCENDING), ("date", ASCENDING)])
-    target.reservations.create_index([("businessId", ASCENDING), ("reservationDate", ASCENDING)])
     target.customers.create_index([("businessId", ASCENDING), ("phone", ASCENDING)], unique=True)
     target.ingredients.create_index([("businessId", ASCENDING), ("name", ASCENDING)])
     target.stockmovements.create_index(

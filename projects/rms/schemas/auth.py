@@ -8,7 +8,7 @@ _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 class RegisterIn(BaseModel):
     businessName: str = Field(min_length=2)
     outletName: str = Field(min_length=2)
-    businessType: Literal["DINE_IN", "CAFE", "QSR", "CLOUD_KITCHEN"] = "DINE_IN"
+    businessType: Literal["DINE_IN", "CAFE", "QSR", "CLOUD_KITCHEN", "CLOTHING"] = "DINE_IN"
     ownerName: str = Field(min_length=2)
     email: str
     phone: str | None = None
