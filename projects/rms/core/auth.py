@@ -76,25 +76,46 @@ def extract_token(request: HttpRequest) -> str | None:
     return None
 
 
+def _session_cookie_flags() -> tuple[bool, str]:
+    samesite = getattr(
+        settings,
+        "RMS_SESSION_COOKIE_SAMESITE",
+        "Lax" if settings.DEBUG else "None",
+    )
+    secure = getattr(
+        settings,
+        "RMS_SESSION_COOKIE_SECURE",
+        (not settings.DEBUG) or (samesite.lower() == "none"),
+    )
+    return bool(secure), samesite
+
+
 def set_session_cookie(response: HttpResponse, token: str) -> None:
     """Set foodu_session HTTP-only cookie matching Express backend options."""
+    secure, samesite = _session_cookie_flags()
     response.set_cookie(
         key=settings.SESSION_COOKIE_NAME,
         value=token,
         max_age=7 * 24 * 60 * 60,
         path="/",
-        secure=not settings.DEBUG,
+        secure=secure,
         httponly=True,
-        samesite="Lax",
+        samesite=samesite,
     )
 
 
 def clear_session_cookie(response: HttpResponse) -> None:
     """Clear foodu_session cookie on logout."""
-    response.delete_cookie(
+    secure, samesite = _session_cookie_flags()
+    response.set_cookie(
         key=settings.SESSION_COOKIE_NAME,
+        value="",
+        max_age=0,
+        expires="Thu, 01 Jan 1970 00:00:00 GMT",
         path="/",
-        samesite="Lax",
+        secure=secure,
+        httponly=True,
+        samesite=samesite,
     )
 
 

@@ -80,6 +80,11 @@ MONGODB_URI = os.getenv('MONGODB_URI', 'mongodb://localhost:27017/foodu_saas')
 MONGODB_DB_NAME = os.getenv('MONGODB_DB_NAME', 'foodu_saas')
 JWT_SECRET = os.getenv('JWT_SECRET', '')
 SESSION_COOKIE_NAME = 'foodu_session'
+RMS_SESSION_COOKIE_SAMESITE = os.getenv(
+    'SESSION_COOKIE_SAMESITE',
+    'Lax' if DEBUG else 'None',
+)
+RMS_SESSION_COOKIE_SECURE = (not DEBUG) or (RMS_SESSION_COOKIE_SAMESITE.lower() == 'none')
 
 STATIC_URL = '/static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
